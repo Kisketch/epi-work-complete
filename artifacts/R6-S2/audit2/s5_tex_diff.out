@@ -1,0 +1,40 @@
+new sha256 661e5330673b4c3cd197b1902ea49badf959c8faec71b891c130e1072150457e
+Sections 2-7 identical to 7b86f4e: True 43288 43288
+statement thm:A identical: True
+statement thm:B identical: True
+Subsec W-empty identical: True
+Ex calib identical: True
+Ex e identical up to \allowbreak: True
+NEG CONTROL (altered text detected): True
+dup labels [] undef refs set() undef cites set() uncited bib set()
+references to removed label cor:half: 1
+duplicate tags []
+used tags without definition: []
+\chi           [(8, 58), (10, 3)]
+\zeta          [(8, 24)]
+\mu            [(8, 46)]
+\gamma         [(1, 1), (8, 146)]
+\hat\gamma     [(8, 54)]
+\Phi           [(8, 12)]
+\Gamma         [(9, 64)]
+\varphi        [(9, 44)]
+\psi           [(9, 43)]
+\Psi           [(9, 15)]
+\Delta         [(9, 5)]
+\omega         [(9, 42)]
+\lambda        [(7, 9), (10, 9)]
+\tau           [(5, 10), (6, 23)]
+\sg            [(10, 12)]
+\mathcal N     [(10, 19)]
+\hat\beta      [(1, 6), (10, 25), (12, 7)]
+\kappa         [(1, 8), (10, 7), (11, 4), (12, 4), (13, 1)]
+\Omega         [(1, 10)]
+\Lambda        [(6, 6), (12, 1)]
+h_n            [(9, 28), (10, 43)]
+Z_n            [(9, 7)]
+U_i            [(9, 3)]
+V_i            [(9, 4)]
+I_n            [(10, 10)]
+\bar n         [(9, 12)]
+\tilde n       [(9, 9)]
+COMPLETED s5_tex_diff
