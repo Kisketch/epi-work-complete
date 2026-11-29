@@ -1,0 +1,31 @@
+trials per source: 3000
+(1)(2)                   checked   288000  failures 0
+(11)(12)(13)             checked    84749  failures 0
+(3)(4)                   checked   288000  failures 0
+(5)                      checked    68663  failures 0
+(7)                      checked   288000  failures 0
+(8)                      checked   288000  failures 0
+7.3                      checked    16477  failures 0
+LOC1                     checked    15625  failures 0
+LOC2a M3<7/12            checked     7313  failures 0
+LOC2a M3>=7/12           checked    39892  failures 0
+LOC2b                    checked    34628  failures 0
+LOC3 j=1 k=1             checked     3316  failures 0
+LOC3 j=1 k=2             checked     1306  failures 0
+LOC3 j=1 k=3             checked     1191  failures 0
+LOC3 j=2 k=1             checked     1354  failures 0
+LOC3 j=2 k=2             checked     3925  failures 0
+LOC3 j=2 k=3             checked     1358  failures 0
+LOC3 j=3 k=1             checked     1215  failures 0
+LOC3 j=3 k=2             checked     1374  failures 0
+LOC3 j=3 k=3             checked     1438  failures 0
+S2 construction          checked   111000  failures 0
+m integer                checked   306000  failures 0
+min of exact max|z| seen in LOC1: ~0.662182773 (decimal for display only)
+min of exact max|z| seen in LOC2b: ~0.577350270 (decimal for display only)
+min of exact max|z| seen in LOC3: ~0.651802375 (decimal for display only)
+negative control, raised threshold: LOC1 < 7/10  violations 4 (must be > 0)
+negative control, raised threshold: LOC2b < 3/5  violations 10038 (must be > 0)
+negative control, raised threshold: LOC3 < 2/3   violations 522 (must be > 0)
+TOTAL failures: 0
+PROVER-CHECK-COMPLETE
