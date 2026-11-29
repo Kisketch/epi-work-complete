@@ -54,8 +54,19 @@
 | B23 | **新颖性：Perron / 非齐次 Lagrange 型结构** | 按 R7-T3(a)(b)（strategist 推导，未审），块内权重 $\lambda_i(W)=K/(c_ic_i')$ 恰好是 Perron 局部表达式 $[w_i;w_{i-1},\dots]+[0;w_{i+1},\dots]$ 的有限词版本。经典理论中，Lagrange 谱的值就是这一表达式沿 $i$ 取上确界。$m^*(W)$ 则是“模 1 Dirichlet 解群中的非零挠点”上 $\max_i\lambda_i\lVert x_i\rVert$ 的极小值，形态上属于非齐次 Lagrange/Markov 型问题。与之相近、可能已经覆盖 $\nu_{\inf}$、$(w,1,w)$ 族公式或 $m^*\ge1/2$ 的文献方向有：非齐次不定二元二次型的极小值（Barnes–Swinnerton-Dyer 一系，以及 Cusick–Flahive 专著的相关章节；均凭记忆列出，**作者、卷、页与内容全部未核到**），以及 prior_art.md b.2 第 2 条中已定位、但未打开的 Pinner 与 Paudel–Pinner 关于非齐次常数 $\rho(\alpha)$ 的工作。在完成专门检索之前，不能判断 R7 的组合结论是否只是经典结果换了写法 | R7-T1、T2、T5、T7（以及 R6-S7）的类别 1 表述 | strategist 推导（R7-T3）；prior_art.md (b.2) #2、(c) 末条；论文稿 Scope 节“No literature search was made for $m^*(W)\ge1/2$” |
 | B24 | **单指标论证的天花板；有限搜索不能判定下确界** | (i) R6-S7 Step 6 只选一个指标 $j$（满足 $c_j\le2\lvert u\rvert<c_{j+1}$），把该处代价下界写成 $\lvert u\rvert/c_j\ge1/2$。论证中没有任何一步排除等号情形 $c_j=2\lvert u\rvert$（strategist 对证明的读法，未审），所以只细化这一个指标的论证，不可能得到高于 1/2 的常数。要改进 1/2（R7-T1），必须同时耦合至少两个指标，例如经递推 (R)(L) 把 $j$ 与 $j-1$ 联系起来，或者使用整体结构（R7-T3(b)）。(ii) 有限词集合无限，有限搜索只能给出 $\nu_{\inf}$ 的**上**界与反例证书，既不能证实 T1，也不能判定 T2（非可达性）或 $\nu_{\inf}$ 的精确值 | 只细化 R6-S7 Step 6 的 T1 证明；用数值“确定”$\nu_{\inf}$ 或判定 T2 | strategist 读 artifacts/R6-S2/paper_draft.tex §thmB Step 6；R6-S7 证明 |
 
+## R8 Step 1 strategist 追加（2026-11-29；旁支轨，PROBLEM.md §4b）
+
+以下障碍只针对旁支路线 E（PLAN_GRAPH §R8 旁支轨），与 ROOT 无关。三条都是 strategist 纸面分析，未经 skeptic 复核，没有使用代码验证。B1–B24 均未改动。
+
+| 编号 | 障碍 | 精确内容 | 被它挡住的路线 | 来源 |
+|---|---|---|---|---|
+| B25 | **一切无理数：单指标三角不等式的上限是 1/3** | 引理 0 型论证只在一个缺陷处使用 $1\le\lvert m_n\rvert\le\tau S_n$，其中 $S_n=\theta_{n-1}+a_{n+1}\theta_n+\theta_{n+1}$。strategist 推导（R8-U0(b)(c)）：$S_n<3$，但上确界为 3。例如 $\alpha=[0;A_1,1,A_2,1,\dots]$、$A_k\to\infty$ 时，在大部分商处 $S_n\to3$。因此，只看单个指标、不使用邻近递推约束的论证最多得到 $\tau=1/3$。**这只说明方法有上限，不说明 $\kappa_*=1/3$**：上例属于块词 $(1)$ 的块 Hurwitz 类，由 R6-S2 与 $\nu((1))=1$ 得 $c^*(\alpha)=1$ | 只改引理 0 常数就想超过 1/3 的路线 | strategist 推导；proofs/R6-S2.md 引理 0、D2；research/r7_prior_work_20261129.md §2.2 |
+| B26 | **有限词的左边界不能搬到一般无理数** | R7-T1 的步 3–4 依赖 $X_0=0$：由此可以取**第一个**非零缺陷，并且该缺陷左侧恰有 $X_j=c_jX_1$。对一般 $(\alpha,\beta)$，若 $\beta\notin\mathbb Z\alpha+\mathbb Z$，则有无穷多个非零缺陷（R8-U0(a)），但一般无法在左侧得到零边界；β 的有限初始段也不能提供这样的边界。反过来，把双侧结构截成有限词，会引入端点代价，所以也不能由 $\kappa_*$ 的上界推出 $\nu_{\inf}$ 的同一上界。若 R8-U4(a) 通过审计，则 $\kappa_*\le1/\sqrt3<2/3\le\nu_{\inf}$，于是“把 2/3 搬到一切无理数”在**陈述层面**就是假的，不只是证明方法不适用 | 把 R7-T1 直接推广到一切无理数；假设 $\kappa_*=\nu_{\inf}$ | strategist 推导；proofs/R7-T1.md 步 3–4；PLAN_GRAPH R8-U4、R8-U7 |
+| B27 | **一致常数：有限计算、局部证书与临界点的限制** | (i) 周期–挠点证书（R8-U3，待审）只给 $\kappa_*$ 的**上界**。本项目没有证明周期–挠点对足以逼近 $\kappa_*$，所以没有找到更小的证书**不能**给出下界。(ii) 局部窗口**不可行**可以给下界，但必须有审计过的归约、严格区间或精确算术、对所有参数的完整覆盖，以及对无界字母的闭区间处理。局部窗口**可行**不给出反例，因为局部解不一定能延拓。(iii) 若 R8-U4(a) 成立，则 $\tau\ge1/\sqrt3$ 时任何这样的窗口都可行。有限个 $\tau_0<1/\sqrt3$ 的证书只能得到 $\kappa_*\ge\max\tau_0$，不能得到 $\kappa_*\ge1/\sqrt3$，后者需要符号论证。(iv) 用浮点数计算 $\max_{n\le M}R_n$，既不能确定 limsup，也不能确定不等式是否严格 | 用有限搜索或浮点计算“确定” $\kappa_*$；把局部窗口可行当作 U5 的反例 | strategist 推导 |
+
 ## 变更记录
 - 2026-11-27：初版 B1–B12（R6 bootstrap，由总控从仓库记录整理；尚未经 strategist 复核）。
 - 2026-11-27（R6 Step 1 strategist）：复核 B1–B12。B8、B9、B12 标 `[SUPERSEDED]`，修正版为 B13（阶乘判据只针对斜率 −1；“同难度”降为启发式）、B14（“非有效”不是障碍原因，改为尺度与类型错配）、B15（必要/充分条件的标签方向更正，并标出 $\pi\in S$ 一支属类别 2）。新增 B16（可数集分离/迁移）、B17（校准，来自 Toy T1）、B18（CM 点）、B19（乘性分离）。B16–B19 中的推导均为纸面分析，待 skeptic 复核。
 - 2026-11-27 R6 旁支 Step 1 strategist：新增 B20（有界型解耦失效）、B21（Hurwitz 非齐次常数文献先例未核）、B22（具体常数连分数输入缺失），只针对旁支路线 C，与 ROOT 无关；B1–B19 未改动。
 - 2026-11-28（R7 Step 1 strategist）：新增 B23（Perron / 非齐次 Lagrange 型结构带来的新颖性障碍，书目未核到）与 B24（单指标论证天花板；有限搜索不能判定下确界）。两条都只针对旁支路线 D，与 ROOT 无关；B1–B22 未改动。
+- 2026-11-29 R8 Step 1 strategist：新增 B25（单指标论证的上限 1/3）、B26（有限词左边界不能迁移）、B27（有限计算、局部证书与临界点的限制）。三条都只针对旁支路线 E，与 ROOT 无关，待 skeptic 复核；B1–B24 未改动。
