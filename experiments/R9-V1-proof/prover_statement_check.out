@@ -1,0 +1,12 @@
+statement sha256: da820622d3b76b7c6c1cc771e39b8bee01ecf9ef3a2692de827c13d55caf57fc bytes: 2359
+statement ends with newline: True
+copied block sha256: da820622d3b76b7c6c1cc771e39b8bee01ecf9ef3a2692de827c13d55caf57fc bytes: 2359
+[ok] copy equals statement byte for byte: True (expected True)
+[ok] banned words found in proof text: False (expected False)
+[ok] draft-in-progress marker present: False (expected False)
+[ok] NEG-CONTROL altered copy (first '2' -> '3') accepted as equal: False (expected False)
+[ok] NEG-CONTROL altered sign (first beta_0 -> -beta_0) accepted as equal: False (expected False)
+[ok] NEG-CONTROL inserted banned word detected: True (expected True)
+banned words found: []
+[GAP-k] markers in proof text: []
+PROVER_STATEMENT_CHECK_DONE ALL_AS_EXPECTED

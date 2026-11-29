@@ -1,0 +1,15 @@
+baseline F2: ({'eq': 0, 'odd': 0, 'even': 0}, set(), 0, 0, 127046) baseline F3: ({}, 80864) baseline F1 term: []
+C1: reported={'F2.eq@beta0': True, 'F3.d@1/2': True} must-not-report={} extra: F2 {'eq': 97740, 'odd': 97740, 'even': 342}; F3 ({'d': 688, 'e_union': 396, 'e_coset-': 196, 'e_coset+': 200}, 80864); F3@beta0 ['e_coset+', 'e_union']; F1 term bad k count=200 => MATCHES
+C2: reported={'F1.term@k=0': True, 'F3.e_coset@beta0': True} must-not-report={'F2.eq': False, 'F2.odd': False, 'F2.even': False, 'F3.d': False, 'F3.e_union': False} extra: F2 entries=127216 {'eq': 0, 'odd': 0, 'even': 0}; F3 n=80864 {'e_coset-': 136, 'e_coset+': 136}; F3@beta0 ['e_coset+', 'e_coset-']; F1 bad k count=200/200 => MATCHES
+C3: reported={'F1.term@k=1': True} must-not-report={'F1.term@k=0': False} extra: bad k count=199/200; good k=[0] => MATCHES
+C4: reported={'F2.eq@beta0': True, 'F2.eq@every L!=0 sample': True} must-not-report={'F2.eq@L=0 samples': False} extra: L!=0 entries reported 127046/127046; L=0 entries reported 0/170; {'eq': 127046, 'odd': 127046, 'even': 44486} => MATCHES
+C5: reported={'g0.weight': True, 'F2.eq@beta0': True} must-not-report={} extra: g0 bad n=401/401; F2@beta0 ['eq', 'even', 'odd']; F2 {'eq': 94190, 'odd': 127046, 'even': 44486} => MATCHES
+C6: reported={'F2.even@beta0': True} must-not-report={} extra: F2 {'eq': 0, 'odd': 0, 'even': 546}; F2@beta0 ['even'] => MATCHES
+C7: reported={'F3.e_coset@beta0': True} must-not-report={} extra: F3@beta0 ['e_coset+', 'e_union']; F3 ({'e_union': 460, 'e_coset-': 228, 'e_coset+': 232}, 80864) => MATCHES
+E1 flip sigma in Xi_1^sigma: reported={'F3.e_coset@beta0': True} must-not-report={'F3.d': False, 'F3.e_union': False} extra: n=80864 {'e_coset-': 136, 'e_coset+': 136} => MATCHES
+E2 use 1/2 in place of beta0 in the beta-side sets: reported={'F3.f@1/2': True} must-not-report={} extra: F3@1/2 ['e_coset+', 'e_coset-', 'e_union', 'f']; F3 ({'f': 244, 'e_union': 380, 'e_coset-': 312, 'e_coset+': 312}, 80864) => MATCHES
+E3 interval check under C1 and under C2: reported={'at least one rigorous violation for each of the 16 samples': True} must-not-report={} extra: {'C1': {'violations per sample (of 101)': [100, 100, 100, 101, 99, 100, 99, 101, 100, 100, 100, 101, 99, 100, 99, 100], 'inconclusive': 0}, 'C2': {'violations per sample (of 101)': [100, 100, 100, 100, 100, 100, 100, 99, 100, 99, 100, 101, 99, 99, 99, 99], 'inconclusive': 0}} => MATCHES
+E4 parity mismatch in F2 (even-index limsup in place of odd-index limsup, own weight): reported={'at least one sample != beta0': True} must-not-report={'beta0 (a miss: both parities give 1/3 there)': False} extra: reported at 126580/127216 entries => MATCHES
+controls matching registry: 11 of 11
+seconds=15.97
+=== DONE run_controls ===

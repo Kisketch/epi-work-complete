@@ -1,0 +1,4 @@
+terms checked: 401 | eq. (4) mismatches: 0 | skeptic formula mismatches: 0
+negative control, even sign flipped: mismatches 201 of 401 (expected 201, every even n)
+negative control, odd sign flipped: mismatches 200 of 401 (expected 200, every odd n)
+=== DONE commander_s1_eq4: ALL PASS ===

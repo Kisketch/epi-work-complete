@@ -1,0 +1,40 @@
+PASS  CF of sqrt3 matches (4.1)  (effective n=124)
+CAUGHT  NC: CF of sqrt2 against the same pattern 
+PASS  (5.2) q,p odd  (effective n=61)
+PASS  (5.3) q,p even  (effective n=61)
+PASS  (5.4) q_2k=q_2k+1-q_2k-1, k>=0  (effective n=61)
+PASS  delta odd formula and >0  (effective n=61)
+PASS  delta even formula and >0  (effective n=61)
+PASS  signs: odd q*sqrt3-p=-tau^(k+1), even=(sqrt3-1)tau^k  (effective n=61)
+CAUGHT  NC: delta even with exponent 2k instead of 2k+1 
+PASS  (a) coefficient q_2k+1 - c*theta^k = -tau^(k+1)/(2sqrt3)  (effective n=61)
+CAUGHT  NC: (a) theta missing from phi 
+CAUGHT  NC: (a) parity shift: q_2k paired with theta^k 
+CAUGHT  NC: (a) exponent shift: theta^(k+1) 
+PASS  (b)/(c) periodic classes m<=24: even max <= 2*odd max  (effective n=4900)
+      classes with odd max 0: 24; with 0<even<2*odd: 4770; with even>odd: 1304
+PASS  zero case present  (effective n=24)
+CAUGHT  NC: (b) with factor 1 in place of 2 (even max <= odd max) violations=1304
+      beta_0: even max=1/3, odd max=1/6, K/sqrt3=1/3
+PASS  (a) | ||q_2k+1 b||-||xi theta^k|| | <= |b|tau^(k+1)/(2sqrt3)  (effective n=572)
+PASS  (9.1) exact triangle bound incl. k=0  (effective n=572)
+CAUGHT  NC: (9.1) with the q_2k-1 term dropped violations=339
+PASS  (c) Lambda: ||q_n b|| <= |u||q_n sqrt3-p_n|  (effective n=972)
+PASS  (d) both directions  (effective n=2401)
+PASS  (e) sigma=+1 both directions (positives=16)  (effective n=2401)
+PASS  (e) sigma=-1 both directions (positives=16)  (effective n=2401)
+      members of Lambda: 25
+PASS  (12.1) phi(beta_0)=(1+sqrt3)/12 exactly  (effective n=1)
+PASS  (11.2) theta and tau on u*sqrt3+v  (effective n=441)
+CAUGHT  NC: (e) sigma negated, sigma=+1 mismatches=32
+CAUGHT  NC: (e) sigma negated, sigma=-1 mismatches=32
+CAUGHT  NC: (e) theta missing, sigma=+1 mismatches=32
+CAUGHT  NC: (e) theta missing, sigma=-1 mismatches=32
+      INFO theta missing: (d) mismatches=0, union-only (e) mismatches=0, (e) with sigma swapped mismatches=0,0
+PASS  (f) beta_0, -beta_0, 2beta_0 not in Lambda  (effective n=3)
+PASS  (f) XB, -XB, 2XB not in Xi_0  (effective n=3)
+PASS  (f) no grid point lies in two beta-side cosets  (effective n=57)
+PASS  (f) no image point lies in two Xi-side cosets  (effective n=57)
+CAUGHT  NC: (f) 2*beta not in Lambda test on beta=1/2 
+negative controls caught: 12/12; failures: 0
+AUDIT_EXACT COMPLETE

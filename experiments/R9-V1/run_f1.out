@@ -1,0 +1,22 @@
+exact odd identity (spec form): k=0..199, samples=200, mismatches=0
+exact coefficient form with c=theta/(2sqrt3): k=0..199, samples=200, mismatches=0
+exact q_2k=q_2k+1-q_2k-1: k=0..199, samples=200, mismatches=0
+interval (sqrt2)                k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval (sqrt2)+beta0          k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval -(sqrt2)               k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval -(sqrt2)+beta0         k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval (sqrt5)                k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval (sqrt5)+beta0          k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval -(sqrt5)               k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval -(sqrt5)+beta0         k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval (cbrt2)                k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval (cbrt2)+beta0          k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval -(cbrt2)               k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval -(cbrt2)+beta0         k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval (sqrt2+sqrt3)          k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval (sqrt2+sqrt3)+beta0    k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=100 maxbits=512
+interval -(sqrt2+sqrt3)         k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval -(sqrt2+sqrt3)+beta0   k=0..100: pass=101 viol=[] inconclusive=[] effective(rhs<1/2)=101 maxbits=512
+interval totals: samples=16 pairs=1616 {'pass': 1616, 'viol': 0, 'inc': 0, 'eff': 1615} maxbits=512
+seconds=0.45
+=== DONE run_f1 ===

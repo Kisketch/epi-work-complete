@@ -1,0 +1,26 @@
+R9-V1 audit2 lemma checks; python 3.13.5
+PASS j01_descent: valid=841 failures=0  
+PASS j02_id14: valid=11 failures=0  
+PASS j03_min: valid=1947 failures=0  
+PASS j04_tri: valid=3245 failures=0 equality cases in (2.3):184 
+PASS j05_shift: valid=800 failures=0 prepended value 9 exceeds every term 
+PASS j06_subadd: valid=800 failures=0 strict cases:132 
+PASS j07_scale: valid=2400 failures=0 c=0 cases:800 
+PASS j08_weight: valid=7200 failures=0 pointwise bound used in (3.6), includes w=0 and negative w_k 
+PASS j09_parity: valid=800 failures=0 E>O:355 O>E:374 
+PASS j10_complete_quotients: valid=120 failures=0  
+PASS j11_lemma51: valid=16000 failures=0 200 random initial pairs 
+PASS j12_small: valid=2653 failures=0  
+== negative controls (exceptions not counted) ==
+L01 descent identity with a^2=2b^2 | detected by: j01_descent(841/841) | all other checks miss it | errors: none
+L02 (sqrt3-1)^2=tau | detected by: j02_id14(1/11) | all other checks miss it | errors: none
+L03 (2.3) as equality | detected by: j04_tri(465/3245) | all other checks miss it | errors: none
+L04 (3.3) as equality | detected by: j06_subadd(132/800) | all other checks miss it | errors: none
+L05 (3.5) with negative c | detected by: j07_scale(658/800) | all other checks miss it | errors: none
+L06 (3.7) even branch only | detected by: j09_parity(374/800) | all other checks miss it | errors: none
+L07 a_{2k}=1 | detected by: j10_complete_quotients(29/120) | all other checks miss it | errors: none
+L08 trace 3 recurrence in Lemma 5.1 | detected by: j11_lemma51(15392/16000) | all other checks miss it | errors: none
+L09 line 192 sign of v q_n | detected by: j12_small(1638/2653) | all other checks miss it | errors: none
+baseline all pass: True
+every control detected: True
+AUDIT_LEMMAS_COMPLETE

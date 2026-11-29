@@ -1,0 +1,22 @@
+exact odd identity (spec form): k=0..199, samples=200, mismatches=0
+exact coefficient form with c=theta/(2sqrt3): k=0..199, samples=200, mismatches=0
+exact q_2k=q_2k+1-q_2k-1: k=0..199, samples=200, mismatches=0
+interval (sqrt2)                k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval (sqrt2)+beta0          k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval -(sqrt2)               k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval -(sqrt2)+beta0         k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval (sqrt5)                k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval (sqrt5)+beta0          k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval -(sqrt5)               k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval -(sqrt5)+beta0         k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval (cbrt2)                k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval (cbrt2)+beta0          k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval -(cbrt2)               k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval -(cbrt2)+beta0         k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval (sqrt2+sqrt3)          k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval (sqrt2+sqrt3)+beta0    k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=10 maxbits=64
+interval -(sqrt2+sqrt3)         k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval -(sqrt2+sqrt3)+beta0   k=0..10: pass=11 viol=[] inconclusive=[] effective(rhs<1/2)=11 maxbits=64
+interval totals: samples=16 pairs=176 {'pass': 176, 'viol': 0, 'inc': 0, 'eff': 175} maxbits=64
+seconds=0.02
+=== DONE run_f1 ===

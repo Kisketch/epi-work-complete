@@ -1,0 +1,7 @@
+N=12 reached, entries=506, seconds=0.0
+entries by kind: {'grid': 650, 'coset+1': 49, 'coset-1': 49, 'lattice': 98} total= 846 distinct beta= 672
+mismatches: {'eq': 0, 'odd': 0, 'even': 0} first: []
+entries with L=0: 110 (lattice entries=110; L=0 but not in Lambda=0); L!=0: 736; equality in (b) with L!=0: 132
+largest K period=36, largest L period=18
+seconds=0.03
+=== DONE run_f2 ===

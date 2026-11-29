@@ -1,0 +1,4 @@
+entries rechecked=846, comparisons=2538, mismatches=0, tolerance=10^-40
+largest period among them (in n)=36, window length=240; window covers at least one period: True
+seconds=36.41
+=== DONE f2_defcheck ===
