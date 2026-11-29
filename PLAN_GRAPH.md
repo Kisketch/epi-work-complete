@@ -38,8 +38,8 @@
 | R8-U1 | 一切无理数 $c^*(\alpha)\ge1/3$（只改引理 0 步 0.2 的常数） | 旁支（S） | `L0_CONJECTURE` | 待定（简单的常数改进，预期 5） | 本文件 §R8 旁支轨 |
 | R8-U2 | 一切无理数 $c^*(\alpha)\le1$ | 旁支（S） | `L0_CONJECTURE` | 待定（预期 5） | 本文件 §R8 旁支轨 |
 | R8-U3 | 最终周期 α 与挠点 β 的精确公式：$\mathcal K_\alpha(\beta)$ 是有限个代数数的最大值，与 $1/\sqrt3$ 的比较化为整数不等式 | 旁支（S），工具引理 | `L1_TESTED`（2026-11-29 R8 Step 2：独立推导，并按定义精确核对 1451 组样本；升 L2 仍须正式证明和单独审计） | 5（预期） | 本文件 §R8 旁支轨 |
-| R8-U4 | $c^*(\sqrt3)=1/\sqrt3$，由 $\beta=(3-\sqrt3)/6$ 取到；从而 $\kappa_*\le1/\sqrt3$ | 旁支（S） | `L2_AUDITED`（2026-11-29：(a) 由 proofs/R8-U4a.md 证明，PASSED_L2；(b) 是已审的 U5 在 $\alpha=\sqrt3$ 处的特例，没有另外审计；未形式化） | 候选（需文献核查） | 本文件 §R8 旁支轨 |
-| R8-U5 | **一致下界猜想**：对一切无理 α，$c^*(\alpha)\ge1/\sqrt3$；**当前瓶颈** | 旁支（S） | `L2_AUDITED`（2026-11-29 R8 Step 4：隔离 skeptic 审计 proofs/R8-U5.md，首审 PASSED_L2；步 6 的核验**不算完全盲审**，见“R8 Step 4 结果”；未形式化，未做文献检索） | 候选（需文献核查） | 本文件 §R8 旁支轨；“当前主攻” |
+| R8-U4 | $c^*(\sqrt3)=1/\sqrt3$，由 $\beta=(3-\sqrt3)/6$ 取到；从而 $\kappa_*\le1/\sqrt3$ | 旁支（S） | `L3_FORMALIZED`（2026-11-29：(a) PASSED_L2；Lean `R8.U4a`、`cstarReal_sqrt3`、`kappaStar_eq`、`pin_U4a`、`pin_kappa`；CI 运行 46258792789；文献：√3 处的取值应按 Akiyama–Kaneko 推论 4.2 的推论处理，换算**未审计**，建议类别 5） | 候选（需文献核查） | 本文件 §R8 旁支轨 |
+| R8-U5 | **一致下界猜想**：对一切无理 α，$c^*(\alpha)\ge1/\sqrt3$；**当前瓶颈** | 旁支（S） | `L3_FORMALIZED`（2026-11-29：首审 PASSED_L2（步 6 不算完全盲审）；Lean `R8.U5_irrational`、`pin_U5`，临界情形由 `R8.Sol.letter_two` 机器检查；CI 运行 46258792789（head 0fc25fb）的全量构建和 siege 门禁通过；文献：R8 专项负搜索未见一致下界的先例，B21、B23 未清） | 候选（需文献核查） | 本文件 §R8 旁支轨；“当前主攻” |
 | R8-U6 | 后备：对一切无理 α，$c^*(\alpha)\ge1/2$（U5 的较弱形式） | 旁支（S） | `L0_CONJECTURE` | 候选（需文献核查） | 本文件 §R8 旁支轨 |
 | R8-U7 | $\kappa_*$ 与 $\nu_{\inf}$：(a) $\kappa_*\le\nu_{\inf}$；(b) 若 U4 的上界成立，则 $\kappa_*<\nu_{\inf}$ | 旁支（S） | `L0_CONJECTURE` | 待定（既有结果与 U4 的合成） | 本文件 §R8 旁支轨 |
 | R8-U8 | Akiyama–Kaneko 换算：$\mathcal K_{\alpha_b}(\beta)=\sqrt{b^2+4}\,\limsup_n\lVert\xi\theta^n\rVert$；以其推论 4.4 为条件，$b\ge3$ 时 $c^*(\alpha_b)=b/\sqrt{b^2+4}$ | 旁支（S） | `L0_CONJECTURE` | 5（预期；原文待核） | 本文件 §R8 旁支轨 |
@@ -461,7 +461,7 @@ graph TD
 
 ## 当前主攻
 
-- `[BOTTLENECK]`：**R8-U5**（一致下界猜想：对**每个**无理数 α 和**每个** $\beta\in\mathbb R\setminus(\mathbb Z\alpha+\mathbb Z)$，$\limsup_n\lVert q_n\beta\rVert/(q_n|q_n\alpha-p_n|)\ge1/\sqrt3$；方向：旁支 S；状态 `L2_AUDITED`；2026-11-29 R8 Step 1 strategist 从 R7-T1 移交，R7-T1 保留 `L3_FORMALIZED`）。陈述是无条件的，不依赖 Akiyama–Kaneko 换算（U8）。
+- `[BOTTLENECK]`：**R8-U5**（一致下界猜想：对**每个**无理数 α 和**每个** $\beta\in\mathbb R\setminus(\mathbb Z\alpha+\mathbb Z)$，$\limsup_n\lVert q_n\beta\rVert/(q_n|q_n\alpha-p_n|)\ge1/\sqrt3$；方向：旁支 S；状态 `L3_FORMALIZED`；2026-11-29 R8 Step 1 strategist 从 R7-T1 移交，R7-T1 保留 `L3_FORMALIZED`）。陈述是无条件的，不依赖 Akiyama–Kaneko 换算（U8）。
 
 **选择理由（Hardest-Case First）**
 1. **范围最大，最容易被证伪。** U5 对 α 没有限制，部分商有界或无界都包括在内。只要一个周期–挠点对满足 $\mathcal K<1/\sqrt3$，就能用整数证书否定它；词长、字母和 $N$ 都有很大的搜索空间。U5 把下界定在 U4 的候选上界上，中间没有余量。
@@ -810,6 +810,19 @@ graph TD
 - **论文**：artifacts/R6-S2/paper_draft.tex 在 Scope 一节把“$1/4$ 对一切无理数是否最佳”列为开放问题。上述 L2 结果给出否定回答，但论文未改。改稿前应先做文献核查，并决定是否先形式化。
 - **新颖性**：本轮没有检索，B21、B23 未清。类别只写“候选（需文献核查）”，不得写“新”“首次”。与 $e+\pi$ 的无理性无关。
 
+## R8 形式化与文献核查（2026-11-29；证据：formal/R8.log、research/r8_prior_work_20261129.md）
+
+- **R8-U4、R8-U5 升为 `L3_FORMALIZED`**：CI 运行 46258792789（head 0fc25fb），全量构建 9405 jobs，siege 门禁通过。总控在日志中逐条核对了 47 条 R8 结果，公理都恰为 [propext, Classical.choice, Quot.sound]。PR #14 已合并。$\kappa_*=c^*(\sqrt3)=1/\sqrt3$ 及能取到，也已形式化。
+- **重要先例：Akiyama–Kaneko（arXiv:1911.06170）推论 4.2，取 $b=4$、$\theta=2+\sqrt3$。** 按报告 §2.2 的换算（**未审计**），它给出 $c^*(\sqrt3)=1/\sqrt3$、$\beta_0$ 取等，并给出 √3 处的取等陪集和次小值，比 R8-U4 更强。第一轮检索（research/r7_prior_work_20261129.md）漏掉了这一推论。
+  - 所以 $c^*(\sqrt3)=1/\sqrt3$ 和取等点**不得**写成新结果；建议类别为 5。
+  - 上界 $\kappa_*\le1/\sqrt3$ 也可由 AK 推出。AK **没有**推出对一切无理数的下界，所以不能写成“AK 证明了 $\kappa_*=1/\sqrt3$”。
+  - AK 的内容来自 WebFetch 转述，正式引用前须由人对照原文。
+- **一致下界（R8-U5）**：没有找到先例。这**只是负搜索**，不等于不存在先例。建议类别为“1 的候选”，最终类别未定。若把“$1/\sqrt3$ 是最佳一致常数”作为候选新内容，依据只有 U5。
+- **首要文献缺口：Stewart 1981 定理 3。** 目前只有 KL Remark 3 的内部转述（logs/evidence/Q-R3-01_stewart.md）。若转述准确，有界型时似乎可推出 $c^*\ge1/2$（推导**未审计**）。这个常数小于 $1/\sqrt3$，但原文没有核到，不能排除原文另有更强的结论。**因此不得写“此前最好的下界是 1/4”。** KL 1991 原文、MathSciNet 和 zbMATH 在本轮也没有核到。B21、B23 **未清**。
+- **待审计**：$\theta=2+\sqrt3$ 的换算，以及报告中的推广（$b\ge4$ 时 $c^*([1;\overline{1,b-2}])$ 的公式）。审计前都**不得引用**。没有解决 AK 列出的开放问题，$b=1,2$ 的下界也没有核验。
+- **论文待改（尚未改）**：(1) R6-S2 稿要讨论 AK（常数部分商类，以及审计后的 √3 换算）；(2) 删去“1/4 是否为最佳一致常数”这个开放问题，并准确说明 R7、R8 的结果；(3) 上述限制要同步写入摘要、引言、先例和局限各节。投稿前还要人工核对 Stewart、KL 和 AK 原文。
+- 与 $e+\pi$ 的无理性无关。
+
 ## 变更记录
 - 2026-11-27：初版（R6 bootstrap，总控整理既有结果；不含新数学）。
 - 2026-11-27（R6 Step 1 strategist）：新增节点 R6-N1…N4，全部为 `L0_CONJECTURE`；新增 Toy T0/T1/T2、路线 A/B 及其 PASS/NOT-REPEAT 声明；以 R6-N4 替换瓶颈占位说明，全图只保留一个瓶颈标记，并把文件头规则中的字面标记改写为文字描述，避免出现两个标记；N6、N-R0 的依据栏补注 B1/B16 与 D17；新增虚线边语义。本轮判断：没有能绕过 B1 的路线，瓶颈按“失败代价最高”选取，理由见“当前主攻”。
@@ -843,3 +856,4 @@ graph TD
 - 2026-11-29（总控）：R8-U5、R8-U3 升为 `L1_TESTED`（类别 4 / 待正式证明）；记录规格更正 F1–F3；P3 结论未审计，不得引用。
 - 2026-11-29（总控）：R8-U4 的 (a) 部分通过审计（PASSED_L2），得 $\kappa_*\le c^*(\sqrt3)\le1/\sqrt3$；节点整体仍为 L0，等 U5 的审计结果。新增 DEAD_ENDS D21。
 - 2026-11-29（总控）：R8-U5 升为 `L2_AUDITED`（首审 PASSED_L2；步 6 不算完全盲审，已记录），R8-U4 升为 `L2_AUDITED`；合并得 $\kappa_*=1/\sqrt3$（L2）。触发人工检查点 3。
+- 2026-11-29（总控）：R8-U4、R8-U5 升为 `L3_FORMALIZED`（CI 46258792789，PR #14）；记录 AK 推论 4.2 的先例（换算未审）和 Stewart 1981 的文献缺口。

@@ -430,3 +430,5 @@ of the checked dependency chain (their axioms are included in the lists above).
   theorems; each of the three forms is proved separately.
 - Not formalized and not claimed: uniqueness of the extremal pair, a gap above 1/sqrt(3), c*(x) for any
   other x, nu_inf, nodes U0-U3 and U6-U10 as separate statements, anything about e+pi or novelty.
+
+CI build of record: GitHub Actions run 46258792789 (PR #14, head 0fc25fb, lean-audit.yml), conclusion success; full lake build 9405 jobs; all 47 R8 gate results exactly [propext, Classical.choice, Quot.sound] (checked one by one in the log); SIEGE AXIOM GATE PASSED.
