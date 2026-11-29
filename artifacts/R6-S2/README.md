@@ -1,7 +1,7 @@
 # artifacts/R6-S2 — paper draft (NON-CANONICAL)
 
 **Status:** non-canonical draft, not for citation or submission. Written 2026-11-28; revised 2026-11-29.
-**The 2026-11-29 revision (NEW-6 to NEW-14) has NOT been audited.**
+**Audit status of the 2026-11-29 revision (NEW-6 to NEW-14):** one isolated internal audit on 2026-11-29 (`audit2/`; verdict MINOR_FIX) covered version `661e5330`. **The corrections made afterwards have not been reviewed yet** (see "Repair round 1" below). There has been no external review.
 **Unrelated to e+π:** nothing here bears on the irrationality of e+π or of π.
 
 ## Files
@@ -12,13 +12,14 @@
 | `check_tex.py` | static checker: `\ref`/`\label`, `\cite`/`\bibitem`, environment pairing, brace/`$`/`\[ \]` balance, placeholder and NEW-k listing |
 | `prior_art.md` | LOG-ONLY record of the 2026-11-28 prior-art check |
 | `audit_*.py`, `audit_*.out` | scripts and outputs of the isolated audit of the **2026-11-28** version (not of this revision) |
+| `audit2/` | notes, scripts and outputs of the isolated audit of version `661e5330` (2026-11-29); not edited by the author |
 | `compile_colab.log` | compile record of the 2026-11-28 version |
 | `README.md` | this file |
 
 ## Compilation and static checks
 
 - **2026-11-28 version** (commit 7a68b8a): compiled on Colab (`compile_colab.log`): 18 pages, 0 errors, 0 warnings. The same source compiled locally on 2026-11-29 gives 0 errors, 0 overfull boxes and 18 pages.
-- **2026-11-29 revision**: compiled locally, `pdflatex` run 3 times with `-interaction=nonstopmode -no-shell-escape` (pdfTeX 3.141592653-2.6-1.40.26, TeX Live 2025/dev/Debian). Result: 36 pages, 0 errors, 0 undefined references or citations, 0 multiply defined labels, 0 overfull boxes, and 10 underfull-box messages. All packages were already installed. The PDF was not copied into the repository. There was no PDF viewer or renderer on the machine, so the layout was checked **only from the log**, not by eye.
+- **2026-11-29 revision** (version `661e5330`; the version after repair round 1 gives the same results): compiled locally, `pdflatex` run 3 times with `-interaction=nonstopmode -no-shell-escape` (pdfTeX 3.141592653-2.6-1.40.26, TeX Live 2025/dev/Debian). Result: 36 pages, 0 errors, 0 undefined references or citations, 0 multiply defined labels, 0 overfull boxes, and 10 underfull-box messages. All packages were already installed. The PDF was not copied into the repository. There was no PDF viewer or renderer on the machine, so the layout was checked **only from the log**, not by eye.
 - `python3 artifacts/R6-S2/check_tex.py artifacts/R6-S2/paper_draft.tex`: RESULT OK, 0 errors. There are 10 warnings, all for section, subsection or lemma labels that are never referenced.
 
 ## Results in the draft and where they come from
@@ -32,19 +33,21 @@
 | Cor `cor:twothirds` | c\*(α)=ν(W) > 2/3 for each block-Hurwitz α (single block word); the infimum over all of them is ≥ 2/3 | proofs/R7-T1.md Step 9 (with Thm A); the infimum sentence was added here | Lean `R7T1.cstar_gt` (same CI run); the infimum sentence is not a separate Lean theorem |
 | Thm D(i) (`thm:D`), Section 9 | K_α(β) ≥ 1/√3 for every irrational α and every β ∉ Zα+Z, so c\*(α) ≥ 1/√3 | proofs/R8-U5.md Steps 1–8 | L3_FORMALIZED (CI 46258792789). The audit of Step 6 was not fully blind; Lean `R8.Sol.letter_two` checks that case |
 | Thm D(ii), Subsections 10.1–10.3 | at √3 and β̂=(3−√3)/6: \|R_n − 1/√3\| < 1/(2q_n) for every n≥0; K = 1/√3 | proofs/R8-U4a.md Steps 1–7.1 | L3_FORMALIZED (CI 46258792789) |
-| Thm D(iii), Subsection 10.4 | c\*(√3)=1/√3, attained at β̂; κ_\*=1/√3, attained at √3 | combination written here (NEW-9) from R8-U5 Step 8 and R8-U4a Step 7.2 | not audited separately; Lean `R8.cstarReal_sqrt3`, `cstarReal_sqrt3_attained`, `kappaStar_eq`, `kappaStar_attained_sqrt3` |
+| Thm D(iii), Subsection 10.4 | c\*(√3)=1/√3, attained at β̂; κ_\*=1/√3, attained at √3 | combination written here (NEW-9) from R8-U5 Step 8 and R8-U4a Step 7.2 | no audit separate from the audit of this version; Lean `R8.cstarReal_sqrt3`, `cstarReal_sqrt3_attained`, `kappaStar_eq`, `kappaStar_attained_sqrt3` |
 | §11.2 numerics | ν(5,1,5)=5/6, the 5890-word table and others; v(r) of a 41-letter word | experiments/R6-S2/\*.out; experiments/R7-T1/prover_record.out | category 4 (finite exact computation) |
 | Conversion formula at √3 (Subsection 1.1 only) | K_{√3}(β) = 2√3·limsup‖ξ(2+√3)^k‖, ξ=(2+√3)β/(2√3) | proofs/R9-V1-statement.md (c) | L2_AUDITED, suggested category 3, not formalized. The proof is not reproduced, and no proof here uses it |
 
 `proofs/R6-S2-remarks.md` was **not** used (it is marked "not audited, must not be cited"). Project node R9-V2 (`L0_CONJECTURE`) was **not** used either. The older draft `artifacts/THM-0005/paper_draft.tex` is used for style, for four bibliography entries (KL, Larcher, BDS, Stewart), and for its Proposition 9 (expansion of (e−1)/2) as an input. The Larcher entry was updated in this revision.
 
-## Revision of 2026-11-29 (NOT AUDITED)
+## Revision of 2026-11-29
+
+This section describes version `661e5330`. Later changes are listed under "Repair round 1".
 
 ### What did not change
 
 A script compared the old and new files. The following parts are **byte-identical**, including all cross-references, so **no cross-reference edits were made in them**: the statements of Theorems A and B; Section 2 (definitions); Section 3 (preliminaries); Section 4 (Lemma 0 and Corollary `cor:0`); Section 5 (Lemma S1 and its proof); Section 6 (proof of Theorem A); Section 7 (proof of Theorem B); and the text from Example `ex:calib` to Remark `rem:W-empty` (NEW-2, NEW-3). NEW-1 and NEW-5 lie in Sections 2–6.
 
-The only change in NEW-4 (Example `ex:e`) is the line-break hint `\allowbreak` inside the displayed digits of e. It does not change the printed symbols. The wider section number ("Example 11.4") had made the line about 5.7pt too long. This layout change has not been audited.
+The only change in NEW-4 (Example `ex:e`) is the line-break hint `\allowbreak` inside the displayed digits of e. It does not change the printed symbols. The wider section number ("Example 11.4") had made the line about 5.7pt too long. The audit of 2026-11-29 noted this change when it compared the versions.
 
 ### New material
 
@@ -78,13 +81,13 @@ Sections 8, 9 and 10 are new, so the examples are now Section 11, the Lean secti
 | Subsection 1.1 | "No result of P2, P2E or D5 is used in the proofs of Theorems A and B" → "Theorems A–D" | checked: Sections 8–10 do not use them |
 | Numerics | "Whether inf ν(W) exceeds 1/2 is open" removed. 891/1270 is now only an example, compared with the table minimum 12/17. Upper bound 149729481594/215600073119 added | Theorem C; newer record. The table minimum stays as a statement about that table |
 | Scope | "Is 1/2 sharp?" replaced by the bounds 2/3 ≤ inf ν(W) ≤ 149729481594/215600073119 (the upper bound is category 4). The question whether 1/4 is sharp over all irrational α was removed | Theorem C, and Theorem D |
-| Scope, "Nothing about π or e+π" | Theorem D added to the description of what the theorems are about. The disclaimer about e+π and π is unchanged | Theorem D covers all irrational α, not only block-Hurwitz numbers |
+| Scope, "Nothing about π or e+π" | Theorem D added to the description of what the theorems are about. The disclaimer about e+π and π was unchanged in `661e5330`; see item 4 of "Repair round 1" | Theorem D covers all irrational α, not only block-Hurwitz numbers |
 | Scope, "Single block word" | now limited to Theorem A and `cor:twothirds` | same reason |
 | Lean, "not machine-checked" | the item on `cor:half` removed | **no longer true**: `R7T1.cstar_gt` proves the replacement corollary |
 | Lean, "Statement alignment" heading | now names the records for each theorem | it named only the R6-S2 blueprint |
 | `Larcher` entry | initial, DOI and source note added; the "not re-checked" note removed | the R8 report records these fields as checked on the JKU record page (via a paraphrase) |
 | `Stewart` entry | "content of its Theorem 3 is known only third-hand" added | R8 report; logs/evidence/Q-R3-01_stewart.md |
-| TODO comments | updated; they now list the AK, Stewart and KL checks and the pending audit. An AI-use TODO was added | current state |
+| TODO comments | updated; they now list the AK, Stewart and KL checks and the audit status. An AI-use TODO was added | current state |
 
 ### Renamings (source → paper)
 
@@ -145,7 +148,7 @@ Sections 8, 9 and 10 are new, so the examples are now Section 11, the Lean secti
 
 `κ_*` keeps its project name; it is not the κ of [D5], and the introduction says so. The macro `\sg` was added to the preamble. The sources use other symbols not listed here only in remarks and evidence sections, which were not translated.
 
-### Detail added, moved or left out compared with the sources (please audit)
+### Detail added, moved or left out compared with the sources
 
 No step of the proofs was left out, and no PROOF-ISSUE was found in the source proofs.
 
@@ -161,9 +164,9 @@ No step of the proofs was left out, and no PROOF-ISSUE was found in the source p
 ### Literature wording used
 
 - **Akiyama–Kaneko (arXiv:1911.06170):** known only through machine-generated paraphrases, with no human comparison. **The paper makes no attribution of the √3 value, and it makes no novelty claim for c\*(√3)=1/√3 or its attainment.** The conversion (R9-V1) is described with its status. The combined deduction (R9-V2) is described as neither written out nor audited. The wording suggested in Section 6 of the R8 report was not used. Journal volume, pages and DOI were not checked, so they are not given.
-- **Theorem D(i):** "not found in the literature consulted (a negative search only)" and "category-1 candidate (negative search only)", with the final category undetermined. The optimality of 1/√3 depends on the value at √3, and no novelty is claimed for that value.
-- **Stewart 1981:** known third-hand only. Its criterion and anything derived from it are not stated, and the paper makes no comparison with earlier lower bounds.
-- **Theorem B:** category 1 or 5, undetermined. **Theorem C and `cor:twothirds`:** category-1 candidates only, final category undetermined. The search was negative, and weak for finite continuants.
+- **Theorem D(i):** "not found in the literature consulted (a negative search only)". Status: "Candidate, pending a literature check. A search report suggested 'category-1 candidate (negative search only)'; this has not been adopted, and the final category is undetermined." The optimality of 1/√3 depends on the value at √3, and no novelty is claimed for that value.
+- **Stewart 1981:** known third-hand only. The paper may contain stronger lower bounds (possibly as large as, or larger than, 1/√3), results for general α, or statements about optimality; we could not determine this. Its criterion and anything derived from it are not stated, and the draft makes no comparison with earlier lower bounds.
+- **Theorem B:** category 1 or 5, undetermined. **Theorem C and `cor:twothirds`:** "Final category undetermined; the search report suggested 'category-1 candidate (negative search only)', but the literature check is incomplete." The search was negative, and weak for finite continuants.
 - **Category of Theorem D(ii) and of the value at √3:** category 5 has been suggested; the final category is undetermined.
 
 ### Numerical statements
@@ -171,6 +174,29 @@ No step of the proofs was left out, and no PROOF-ISSUE was found in the source p
 - For the 41-letter word, W, K, r and v(r) were copied from `experiments/R7-T1/prover_record.out`; the decimal 0.694478 comes from PLAN_GRAPH.md "R7 Step 4 结果". v(r) is exact by definition. "v(r) = m\*(W)" rests on algorithm B alone and is labelled that way. The upper bound on inf ν(W) uses only ν(W) = min(1, m\*(W)) ≤ v(r).
 - The unfinished R7 Colab search (2 of 250 restarts) is not cited.
 - The author of this revision also recomputed K and v(r), and spot-checked the displayed identities as printed here, with exact arithmetic. These scripts are in the session's temporary directory, not in the repository. They are finite checks (category 4), not an audit.
+
+## Repair round 1 after the internal audit (2026-11-29)
+
+**None of these corrections has been reviewed yet.** The audit covered version `661e5330` (commit 3a2228b) and returned MINOR_FIX. It reported no mathematical gap in the printed proofs of Theorems C and D, Corollary `cor:twothirds` and Remark `rem:no-extension`. It was not a blind derivation: the auditor had seen the theorem statements and the status of the source proofs. No theorem statement changed in this round, and no new mathematics was added. The only changes inside proofs are the wording changes in item 10.
+
+| Item | Correction in `paper_draft.tex` |
+|---|---|
+| 1 | Categories of Theorems A, C and D(i), of `cor:twothirds` and of κ_\* reworded (end of Subsection 1.1, and "Classification" in the scope section). The suggestions in the search reports are now described as suggestions that have not been adopted or are incomplete. For Theorem A, the entry in the node table is quoted. Theorem B is unchanged (1 or 5, undetermined). The README agrees. |
+| 2 | Stewart 1981: what the paper may contain is stated more broadly (Subsection 1.1 and the TODO comment; also in the README). |
+| 3 | The description of the 2026-11-28 audit was rewritten (scope section, "Parts checked only internally"). It no longer says that the audit found NEW-5 correct. The README agrees. The coordinator then replaced the printed labels NEW-1 to NEW-5, which readers can't look up, with references to the items themselves. |
+| 4 | "What is not claimed" and "Nothing about π or e+π" now refer only to π and e+π. |
+| 5 | Lean section: where the facts of Step 1 of Section 9 are proved. Checked against `R8U5Lower.lean` and `R8U5Local.lean`. `Sys.params` is the product form of the formula for θ_n. `Sys.S_eq` is the summed form used for (U4), so it does not state the formulas for θ_{n±1} separately. |
+| 6 | Search of 28 November: "abstracts where available" → "abstracts queried for only 7" (`prior_art.md`, line 121). |
+| 7 | Abstract: added that the search was weak for the finite-word inequalities, and that the full text of Kraaikamp and Liardet was not opened in these searches. |
+| 8 | Lean section: "Step 9" → Step 9 of the proof of Proposition `prop:upper`. |
+| 9 | **Applied by the coordinator with different wording.** The auditor's sentence was too broad: the deduction of c\*(α) ≥ 1/4 and the comparison of the two definitions of θ_n are not in the summary in [D5]. The text now says that only the descriptions of KL's Theorem 1 and of the works of Larcher, BDS and Stewart repeat that summary, and that the other two points are added here. |
+| 10 | "Defect": μ_j is now called the defect at j (Section 8, Step 2); the title of Step 2 in Section 9 now says "infinitely many n with m_n ≠ 0"; Remark `rem:no-extension` refers to the meaning in Section 9. |
+| 11 | Scope item "Not audited in this version" renamed "Internal audit of this version", and its description of the audit replaced. The sentence about Theorem D(iii) now says "no audit separate from the audit of this version". The comments on NEW-6 to NEW-14 and the TODO comment were updated. The README agrees. |
+| Optional | `rem:no-extension` cites (F3) for uniqueness. The audit record of R9-V1 is given in full (Subsection 1.1). The list of sources not searched or not obtained is marked as incomplete. The Larcher entry names research.jku.at. The scope section repeats that the check of Step 6 in the audit for D(i) was not fully blind. The comments on NEW-1, NEW-2 and NEW-4, and the comment introducing NEW-1 to NEW-5, agree with the text. |
+
+**Sections 2–7.** The only change is the comment on NEW-1 in Section 2 ("not audited" → "audit status: Section sec:scope"), which is not printed. Everything printed in Sections 2–7 is unchanged.
+
+**Use of "defect" elsewhere.** The numerics subsection still says "finitely supported defect patterns". Here "defect" means the integers m_n used by the script, not the meaning in Section 8 or Section 9. This older text was left unchanged (coordinator's decision), because the script's m_n need not come from nearest integers.
 
 ## Earlier material: NEW-1 to NEW-5
 
@@ -180,7 +206,7 @@ No step of the proofs was left out, and no PROOF-ISSUE was found in the source p
 - **NEW-4** Example `ex:e`: c\*(e)=1, **conditional** on the classical expansion e=[2;1,2,1,1,4,1,1,6,…] (not proved here; source not verified).
 - **NEW-5** Two editorial additions requested by the v2 audit (D(m,−1)=q_m in Lemma D3; "for k=1 the sum is empty" in (d3)) and Remark `rem:lean-route` (comparison with the Lean proof route, from formal/R6_S2_blueprint.md §7.3).
 
-**Audit status (this revision does not change it).** Since commit 7a68b8a, the paper has said that NEW-1 to NEW-5 were checked in one isolated internal audit on 2026-11-28 and have had no external review. The older version of this README, and some older comments in the `.tex` file, still called them "not audited" and left the relabelling to the coordinator. The main agent should resolve this mismatch. Remaining comments in the `.tex` file: `NEW-1 (not audited)`, `NEW-2 … (not audited)` and `NEW-4 (not audited)`.
+**Audit status.** NEW-1 to NEW-5 were covered by one isolated internal audit on 2026-11-28 (`audit_*`; verdict MINOR_FIX; changes made afterwards). It is recorded as finding NEW-1 to NEW-4 correct (Example `ex:e` as a conditional statement). No such finding is recorded for NEW-5 (Remark `rem:lean-route` and the two editorial additions). There has been no external review. The comments in the `.tex` file that still said "not audited" now refer to the scope section.
 
 ## Revision after the isolated audit (2026-11-28, VERDICT MINOR_FIX) — history
 
@@ -202,7 +228,7 @@ All 14 audit items and the 3 overfull boxes reported by the Colab trial compile 
 - the NEW-5 items added to the unaudited list;
 - the overfull boxes (display for the long word, `align*` for the Lean statement, display for the axiom list).
 
-That audit found NEW-1 to NEW-4 correct (NEW-4 as a conditional statement).
+That audit is recorded as finding NEW-1 to NEW-4 correct (NEW-4 as a conditional statement). No such finding is recorded for NEW-5.
 
 ## Prior art of 2026-11-28 (kept)
 
@@ -218,13 +244,13 @@ That audit found NEW-1 to NEW-4 correct (NEW-4 as a conditional statement).
 - `% PLACEHOLDER-BIB` (Example `ex:e` and the end of the bibliography): a verified original source for e=[2;1,2,1,1,4,1,1,6,…]. Not verified.
 - Author data (`[Author name]`, affiliation, e-mail), acknowledgements, MSC codes, keywords and an AI-use statement.
 - A human comparison of Akiyama–Kaneko (the arXiv original and the published version) with the paraphrases, followed by a decision on attributing the value at √3. Its journal fields and the list of works citing it are also missing.
-- The full text of Stewart 1981 (Theorem 3); KL 1991 (Theorem 1 and Remark 3); Komatsu's theorem formulas.
+- The full text of Stewart 1981 (Theorem 3), which may contain stronger lower bounds (possibly as large as, or larger than, 1/√3), results for general α, or statements about optimality; KL 1991 (Theorem 1 and Remark 3); Komatsu's theorem formulas.
 - MathSciNet and zbMATH searches, and a dedicated search on finite continuants.
-- Internal audit of NEW-6 to NEW-14 (**pending**; the main agent will then update the "Not audited in this version" item in the scope section), external review, and a human check of all proofs.
+- A review of the corrections in "Repair round 1" (not done yet), external review, and a human check of all proofs.
 
 ## Not done
 
-- No audit of this revision, and no external review of any part.
+- No review of the corrections made after the 2026-11-29 audit, and no external review of any part.
 - No visual check of the PDF layout.
 - No literature search during this revision (no web access). All prior-art information comes from the project's internal reports. They are all negative searches.
 - Lean builds were not re-run. CI run numbers, job counts and axiom lists come from formal/R6_S2.log, formal/R6_S7.log, formal/R7_T1.log and formal/R8.log.
