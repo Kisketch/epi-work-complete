@@ -1,0 +1,17 @@
+=== R-B(i): (U,M,V), U,V letters<=5 len<=3 (156 words each incl. empty) ===
+  words evaluated: 170352; of which K<=2e6 also by A: 151566; A/B mismatches: 0 []
+  nu<2/3: 0 [];  nu<891/1270: 0 []
+  overall min: 30004/40005 (~0.750006) W=(1, 10000, 3, 1, 3) r=3
+  M=     6: min nu=336/445 (~0.755056) at W=(4, 1, 2, 6, 2, 1, 4);  #(U,V) with nu(U,M,V)<min(nu U,nu V): 12849;  max Delta=0.142857 at (U,V)=((), (1, 2)) nu=6/7 min=1
+  M=    10: min nu=34/45 (~0.755556) at W=(1, 10, 3, 1, 3);  #(U,V) with nu(U,M,V)<min(nu U,nu V): 10370;  max Delta=0.090909 at (U,V)=((), (1, 2)) nu=10/11 min=1
+  M=    20: min nu=64/85 (~0.752941) at W=(1, 20, 3, 1, 3);  #(U,V) with nu(U,M,V)<min(nu U,nu V): 9835;  max Delta=0.047619 at (U,V)=((), (1, 2)) nu=20/21 min=1
+  M=    50: min nu=154/205 (~0.751220) at W=(1, 50, 3, 1, 3);  #(U,V) with nu(U,M,V)<min(nu U,nu V): 11657;  max Delta=0.019608 at (U,V)=((), (1, 2)) nu=50/51 min=1
+  M=   100: min nu=304/405 (~0.750617) at W=(1, 100, 3, 1, 3);  #(U,V) with nu(U,M,V)<min(nu U,nu V): 12463;  max Delta=0.009901 at (U,V)=((), (1, 2)) nu=100/101 min=1
+  M=  1000: min nu=3004/4005 (~0.750062) at W=(1, 1000, 3, 1, 3);  #(U,V) with nu(U,M,V)<min(nu U,nu V): 12625;  max Delta=0.000999 at (U,V)=((), (1, 2)) nu=1000/1001 min=1
+  M= 10000: min nu=30004/40005 (~0.750006) at W=(1, 10000, 3, 1, 3);  #(U,V) with nu(U,M,V)<min(nu U,nu V): 12625;  max Delta=0.000100 at (U,V)=((), (1, 2)) nu=10000/10001 min=1
+  T7 flags (Delta_1e4>0.01 and Delta_1e4>=Delta_1e3/2): 0
+=== R-B(ii): (U,M,V,M',X), U,V,X letters<=3 len<=2 (13 words each incl. empty), M,M' in {10,100,1000} ===
+  words evaluated: 19773; of which K<=2e6 also by A: 14020; A/B mismatches: 0
+  nu<2/3: 0;  nu<891/1270: 0
+  overall min: 116/129 (~0.899225) W=(10, 1, 3, 10, 1, 2) r=101
+elapsed 1205.9s
