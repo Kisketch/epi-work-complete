@@ -1,0 +1,21 @@
+tau=11/20 a=a>=20 nodes=117 leaves=115 depth=2 fails=0 0.0s
+tau=11/20 a=1 nodes=175 leaves=172 depth=3 fails=0 0.0s
+tau=11/20 a=2 nodes=755 leaves=742 depth=4 fails=0 0.1s
+tau=11/20 a=3 nodes=1683 leaves=1654 depth=5 fails=0 0.2s
+tau=11/20 a=4 nodes=2205 leaves=2167 depth=5 fails=0 0.3s
+tau=11/20 a=5 nodes=2031 leaves=1996 depth=4 fails=0 0.2s
+tau=11/20 a=6 nodes=1915 leaves=1882 depth=4 fails=0 0.2s
+tau=11/20 a=7 nodes=2031 leaves=1996 depth=4 fails=0 0.2s
+tau=11/20 a=8 nodes=2495 leaves=2452 depth=4 fails=0 0.3s
+tau=11/20 a=9 nodes=2727 leaves=2680 depth=4 fails=0 0.3s
+tau=11/20 a=10 nodes=2843 leaves=2794 depth=4 fails=0 0.3s
+tau=11/20 a=11 nodes=2901 leaves=2851 depth=4 fails=0 0.3s
+tau=11/20 a=12 nodes=2843 leaves=2794 depth=4 fails=0 0.3s
+tau=11/20 a=13 nodes=2901 leaves=2851 depth=4 fails=0 0.2s
+tau=11/20 a=14 nodes=2959 leaves=2908 depth=4 fails=0 0.2s
+tau=11/20 a=15 nodes=2901 leaves=2851 depth=4 fails=0 0.2s
+tau=11/20 a=16 nodes=2959 leaves=2908 depth=4 fails=0 0.2s
+tau=11/20 a=17 nodes=2959 leaves=2908 depth=4 fails=0 0.2s
+tau=11/20 a=18 nodes=2901 leaves=2851 depth=4 fails=0 0.2s
+tau=11/20 a=19 nodes=2901 leaves=2851 depth=4 fails=0 0.2s
+P3-GEN-COMPLETE tau=11/20 A0=20 B=20 nodes=45202 leaves=44423 maxdepth=5 undecided=0

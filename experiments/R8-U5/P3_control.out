@@ -1,0 +1,4 @@
+tau=578/1000 a=2 maxdepth 6 undecided 1 first: [[1, 2, 1], [1, 2, 1], False, False]
+tau=578/1000 a=2 maxdepth 10 undecided 1 first: [[1, 2, 1, 2, 1], [1, 2, 1, 2, 1], False, False]
+tau=578/1000 a=2 maxdepth 14 undecided 1 first: [[1, 2, 1, 2, 1, 2, 1], [1, 2, 1, 2, 1, 2, 1], False, False]
+P3-CONTROL-COMPLETE: feasible as required

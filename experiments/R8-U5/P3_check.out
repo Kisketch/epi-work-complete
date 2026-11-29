@@ -1,0 +1,9 @@
+P3_1_2.json.gz sha256 ff0757fa721acd24: VALID tau=1/2 A0=20 B=20 roots=20 splits=237 leaves=13529 (empty-interval 52) maxdepth=4
+   negative tests rejected: missing root True, missing child True, invalid triple True, tau=578/1000 True
+P3_11_20.json.gz sha256 1740bff9bd206176: VALID tau=11/20 A0=20 B=20 roots=20 splits=779 leaves=44423 (empty-interval 52) maxdepth=5
+   negative tests rejected: missing root True, missing child True, invalid triple True, tau=578/1000 True
+P3_57_100.json.gz sha256 7035d9f72d91beee: VALID tau=57/100 A0=20 B=20 roots=20 splits=1284 leaves=73208 (empty-interval 52) maxdepth=7
+   negative tests rejected: missing root True, missing child True, invalid triple True, tau=578/1000 True
+P3_577_1000.json.gz sha256 0b2f592e3c2efde3: VALID tau=577/1000 A0=20 B=20 roots=20 splits=1642 leaves=93614 (empty-interval 52) maxdepth=11
+   negative tests rejected: missing root True, missing child True, invalid triple True, tau=578/1000 True
+P3-CHECK-COMPLETE
