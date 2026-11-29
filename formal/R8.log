@@ -1,0 +1,432 @@
+# formal/R8.log — R8-U5, R8-U4 and kappa_* = 1/sqrt(3): Lean 4 build and axiom audit
+# Date: 2026-11-29. Role: formalizer. Input: proofs/R8-U5.md, proofs/R8-U4a.md (both PASSED_L2).
+# No PROOF-ISSUE found. Side branch; unrelated to the irrationality of e+pi.
+
+## Files and SHA-256 (repo copy = formal/ copy = native copy, checked with cmp)
+repo HEAD when built (the new files are uncommitted): c159d5f7d0adbc7275b7ab2c4003a76b1a71780e
+epi_formal/EpiFormal/R8U5Local.lean = formal/R8_U5_local.lean (698 lines)  39d13e41b016c14b9abda5eb2a1a1012c97f2a1c0842ab21f9f4e204f82ffccd
+epi_formal/EpiFormal/R8U5Lower.lean = formal/R8_U5_lower.lean (174 lines)  418054f5248d5619140c9602dc09e4a7d37dd755dfb64764eeb4320a95502cae
+epi_formal/EpiFormal/R8U4Sqrt3.lean = formal/R8_U4_sqrt3.lean (377 lines)  8ae4d3e5f3bfaf9952078517cf0e2d6995e16d8cee50534c8fdc1e917d403b82
+epi_formal/EpiFormal/R8Kappa.lean = formal/R8_kappa.lean (247 lines)  09d0278e49dcfd99b9c6f8fb25176da9fb9ce814f1fbda0a4344106058bd3515
+epi_formal/AuditR8.lean = formal/R8_audit.lean (247 lines)  ccbdeafed52642b194feaa149975820d4160112bd6554eb1ce286f1a4c062287
+Toolchain: Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Project  : ~/epi_native/epi_formal. cmp against the repo: lakefile.toml, lake-manifest.json,
+           lean-toolchain, R6S7Mstar, R6S2Kl, R6S2Blocks, R6S2Realize, R6S2Localize byte-identical
+           (these five are all the project modules the new files depend on).
+Imports  : R8U5Local: EpiFormal.R6S7Mstar (only for its Mathlib imports; no declaration of it is used).
+           R8U5Lower: R8U5Local, R6S2Localize. R8U4Sqrt3: R6S2Localize. R8Kappa: R8U5Lower, R8U4Sqrt3.
+
+## Statements first
+scratch/R8_stmt.lean (native copy only, not in the repo): 17 planned statements type-checked with
+placeholder proofs before any proof was written. `lake env lean`, exit code 0, 17 placeholder warnings.
+No planned statement was weakened. Differences from that file: U5 was renamed KL_ge; U4a states
+KL (cfDigits sqrt3) and KL_beta0 states the same value for a3 (equal by cfDigits_sqrt3). Added later:
+cfDigits_spec, cfEquiv, cstarReal_eq, cstarReal_unfold, kappaStar_eq_sequences, cstar_ge, kappaStar_ge,
+U4a_upper, cstarReal_sqrt3_attained, kappaStar_attained_sqrt3, KL_isLeast and the sanity theorems.
+
+## Failed and superseded runs (recorded for honesty; none required a change of statement)
+1. scratch/R8U5Local.lean, run 1: `lake env lean`, exit code 1. Parse error in a line break of an
+   nlinarith hint list (alg_letter_two_sides), with two follow-up errors. Reformatted; run 2 exit code 0.
+   Error lines:
+scratch/R8U5Local.lean:61:16: error: unexpected identifier; expected ']'
+scratch/R8U5Local.lean:61:6: error: typeclass instance problem is stuck
+scratch/R8U5Local.lean:46:82: error: unsolved goals
+   Run 3 (first version with the sequence part): exit code 0, two unused-simp-argument warnings,
+   removed. Run 4: exit code 0 after these removals, and after the imports were changed to
+   EpiFormal.R6S7Mstar and Mathlib.Tactic.FieldSimp.
+   Run 5: exit code 0 after removing the redundant import Mathlib.Tactic.FieldSimp.
+2. EpiFormal/R8U4Sqrt3.lean, run 1: `lake env lean`, exit code 1. norm_num could not prove
+   Nat.Prime 3 under the narrow imports, so irrational_sqrt3 and the two theorems depending on it
+   listed sorryAx. Replaced by Nat.prime_three; deprecated lemma names replaced. Run 2 exit code 0.
+   Error lines:
+EpiFormal/R8U4Sqrt3.lean:47:26: error: unsolved goals
+'R8.irrational_sqrt3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'R8.beta0_notMem' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'R8.sanity_hypotheses' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+3. AuditR8.lean, run 1: `lake env lean`, exit code 1 (proofs of pin_U5 and pin_kappa: a failed
+   rewrite with the equality arrow, and the unknown name iInf2_congr). Only the proofs were changed,
+   plus the bracketing and binder names of one example in part 3. Run 2 exit code 0. Error lines:
+AuditR8.lean:180:8: error: invalid `▸` notation, expected result type of cast is 
+AuditR8.lean:220:10: error(lean.unknownIdentifier): Unknown identifier `iInf₂_congr`
+AuditR8.lean:223:10: error(lean.unknownIdentifier): Unknown identifier `iInf₂_congr`
+'pin_U5' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'pin_kappa' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+4. lake build EpiFormal.R8U5Lower and (twice) EpiFormal.R8Kappa during development: exit code 0.
+5. A clean rebuild of the four modules was done twice. After the first one (exit code 0), one
+   docstring sentence of R8U5Lower was reworded (a line began with the word "axioms", which matched
+   the pattern ^axiom). The second one is Build 1 below and is the final version.
+6. verification/verify_repo_integrity.py was run once in the repo (after copying the Lean files, before
+   this log was written): exit code 0, "ALL REPOSITORY INTEGRITY CHECKS PASSED.", "379 Lean files /
+   0 escape hits". Side effect: the script rewrites the tracked file verification/verify_repo_integrity.log
+   (374 -> 379 Lean files, one line). The formalizer had not expected this; that file was restored with
+   `git restore` after its diff was inspected. CI runs the script on its own checkout.
+
+## Build 1 (final version): clean lake build of the four modules (NOT the full project build)
+The R8* build products were deleted first, so the four modules were compiled from source.
+The other 2001 jobs come from existing build products.
+$ cd ~/epi_native/epi_formal && rm -f .lake/build/lib/lean/EpiFormal/R8* .lake/build/ir/EpiFormal/R8*
+$ timeout 580 lake build EpiFormal.R8U5Local EpiFormal.R8U5Lower EpiFormal.R8U4Sqrt3 EpiFormal.R8Kappa
+exit code: 0
+(excerpt: "Built" lines, axiom lines of the new modules, last line; the warnings of the four new
+modules are 20 x "missing space in the source", a style linter; nothing else)
+ℹ [2002/2005] Built EpiFormal.R8U4Sqrt3 (3.2s)
+info: EpiFormal/R8U4Sqrt3.lean:364:0: 'R8.a3_isCF' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U4Sqrt3.lean:365:0: 'R8.sqrt3_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U4Sqrt3.lean:366:0: 'R8.irrational_sqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U4Sqrt3.lean:367:0: 'R8.alpha_a3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U4Sqrt3.lean:368:0: 'R8.beta0_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U4Sqrt3.lean:369:0: 'R8.pq_a3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U4Sqrt3.lean:370:0: 'R8.classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U4Sqrt3.lean:371:0: 'R8.q_beta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U4Sqrt3.lean:372:0: 'R8.bound_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U4Sqrt3.lean:373:0: 'R8.bound_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U4Sqrt3.lean:374:0: 'R8.R_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U4Sqrt3.lean:375:0: 'R8.R_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U4Sqrt3.lean:376:0: 'R8.KL_beta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U4Sqrt3.lean:377:0: 'R8.sanity_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2003/2005] Built EpiFormal.R8U5Local (4.9s)
+info: EpiFormal/R8U5Local.lean:674:0: 'R8.tau_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:675:0: 'R8.alg_letter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:676:0: 'R8.alg_letter_two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:677:0: 'R8.alg_identity5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:678:0: 'R8.alg_letter_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:679:0: 'R8.alg_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:680:0: 'R8.alg_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:681:0: 'R8.alg_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:682:0: 'R8.Sys.params' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:683:0: 'R8.Sys.S_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:684:0: 'R8.Sol.m_abs_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:685:0: 'R8.Sol.letter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:686:0: 'R8.Sol.letter_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:687:0: 'R8.Sol.letter_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:688:0: 'R8.Sys.rebuild_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:689:0: 'R8.Sys.rebuild_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:690:0: 'R8.Sys.jump_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:691:0: 'R8.Sys.jump_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:692:0: 'R8.Sys.ratio_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:693:0: 'R8.Sys.ratio_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:694:0: 'R8.Sol.coeff_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:695:0: 'R8.Sol.three_defects_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:696:0: 'R8.Sol.three_defects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Local.lean:697:0: 'R8.Sol.next_defect' depends on axioms: [propext, Quot.sound]
+info: EpiFormal/R8U5Local.lean:698:0: 'R8.Sol.defects_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2004/2005] Built EpiFormal.R8U5Lower (1.7s)
+info: EpiFormal/R8U5Lower.lean:168:0: 'R8.abs_eps_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Lower.lean:169:0: 'R8.q_mul_abs_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Lower.lean:170:0: 'R8.sys_of_isCF' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Lower.lean:171:0: 'R8.mem_lattice_of_defects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Lower.lean:172:0: 'R8.mem_lattice_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Lower.lean:173:0: 'R8.KL_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8U5Lower.lean:174:0: 'R8.cstar_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2005/2005] Built EpiFormal.R8Kappa (1.4s)
+info: EpiFormal/R8Kappa.lean:223:0: 'R8.cfDigits_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:224:0: 'R8.cfSeq_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:225:0: 'R8.eq_cfDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:226:0: 'R8.cfDigits_isCF' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:227:0: 'R8.alpha_cfDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:228:0: 'R8.irrational_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:229:0: 'R8.cfEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:230:0: 'R8.cstarReal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:231:0: 'R8.cstarReal_unfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:232:0: 'R8.kappaStar_eq_sequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:233:0: 'R8.U5_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:234:0: 'R8.U5_irrational_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:235:0: 'R8.cstarReal_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:236:0: 'R8.kappaStar_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:237:0: 'R8.cfDigits_sqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:238:0: 'R8.U4a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:239:0: 'R8.U4a_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:240:0: 'R8.cstarReal_sqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:241:0: 'R8.cstarReal_sqrt3_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:242:0: 'R8.kappaStar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:243:0: 'R8.kappaStar_attained_sqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:244:0: 'R8.kappaStar_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:245:0: 'R8.KL_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:246:0: 'R8.sanity_U5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R8Kappa.lean:247:0: 'R8.sanity_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2005 jobs).
+
+## Build 2 (final version): lake env lean on each file (full output)
+$ cd ~/epi_native/epi_formal && timeout 580 lake env lean EpiFormal/R8U5Local.lean
+exit code: 0
+'R8.tau_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.alg_letter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.alg_letter_two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.alg_identity5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.alg_letter_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.alg_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.alg_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.alg_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sys.params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sys.S_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sol.m_abs_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sol.letter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sol.letter_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sol.letter_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sys.rebuild_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sys.rebuild_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sys.jump_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sys.jump_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sys.ratio_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sys.ratio_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sol.coeff_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sol.three_defects_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sol.three_defects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sol.next_defect' depends on axioms: [propext, Quot.sound]
+'R8.Sol.defects_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ cd ~/epi_native/epi_formal && timeout 580 lake env lean EpiFormal/R8U5Lower.lean
+exit code: 0
+'R8.abs_eps_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.q_mul_abs_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.sys_of_isCF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.mem_lattice_of_defects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.mem_lattice_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.KL_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cstar_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ cd ~/epi_native/epi_formal && timeout 580 lake env lean EpiFormal/R8U4Sqrt3.lean
+exit code: 0
+'R8.a3_isCF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.sqrt3_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.irrational_sqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.alpha_a3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.beta0_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.pq_a3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.q_beta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.bound_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.bound_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.R_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.R_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.KL_beta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.sanity_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ cd ~/epi_native/epi_formal && timeout 580 lake env lean EpiFormal/R8Kappa.lean
+exit code: 0
+'R8.cfDigits_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cfSeq_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.eq_cfDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cfDigits_isCF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.alpha_cfDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.irrational_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cfEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cstarReal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cstarReal_unfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.kappaStar_eq_sequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.U5_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.U5_irrational_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cstarReal_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.kappaStar_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cfDigits_sqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.U4a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.U4a_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cstarReal_sqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cstarReal_sqrt3_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.kappaStar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.kappaStar_attained_sqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.kappaStar_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.KL_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.sanity_U5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.sanity_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ cd ~/epi_native/epi_formal && timeout 580 lake env lean AuditR8.lean
+exit code: 0
+'R8.alg_letter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.alg_letter_two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.alg_letter_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.alg_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sol.letter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sol.letter_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sol.letter_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sol.three_defects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.Sol.defects_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.sys_of_isCF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.mem_lattice_of_defects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.mem_lattice_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.KL_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cstar_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.a3_isCF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.alpha_a3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.beta0_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.R_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.KL_beta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cfDigits_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.eq_cfDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cfDigits_isCF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.alpha_cfDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.irrational_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cfEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cstarReal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cstarReal_unfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.kappaStar_eq_sequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.U5_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.U5_irrational_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cstarReal_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.kappaStar_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cfDigits_sqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.U4a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.U4a_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cstarReal_sqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.cstarReal_sqrt3_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.kappaStar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.kappaStar_attained_sqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.kappaStar_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.KL_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.sanity_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.sanity_U5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R8.sanity_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pin_U5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pin_U4a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pin_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+(The pins and examples in AuditR8.lean type-check: its output has 47 lines, all of them axiom lines,
+and no error or warning.)
+
+## Axiom tiers
+- Lean core axioms: propext, Quot.sound
+- Classical whitelist: Classical.choice
+- Project-added axioms: none
+All 47 lines of AuditR8.lean are exactly [propext, Classical.choice, Quot.sound]. Of the 71 lines printed
+by the modules themselves, 70 are the same and one is a proper subset:
+'R8.Sol.next_defect' depends on axioms: [propext, Quot.sound]   (not in AuditR8.lean, not in the gate)
+
+## Scan for forbidden constructs (code and comments of the five files)
+$ grep -nE '\bsorry\b|\badmit\b' EpiFormal/R8*.lean AuditR8.lean
+no hits (grep exit code 1)
+$ grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom|set_option|implemented_by|unsafe|\bextern\b|\bopaque\b|\bpartial\b' EpiFormal/R8*.lean AuditR8.lean
+5 hits, all of them the mathematical term "partial quotients" in comments:
+EpiFormal/R8U4Sqrt3.lean:6:`proofs/R8-U4a.md`. `a3` is the sequence of partial quotients (1) of the manuscript. This module
+EpiFormal/R8U4Sqrt3.lean:21:/-- partial quotients of `√3 = [1; 1, 2, 1, 2, …]` -/
+EpiFormal/R8U5Local.lean:169:/-- The continued-fraction facts used by the local argument: `A` are the partial quotients,
+EpiFormal/R8Kappa.lean:7:`R6S2.KL` and `R6S2.cstar` take a sequence of partial quotients; R8-U5 and `κ_*` are about
+EpiFormal/R8Kappa.lean:34:/-- the partial quotients given by the regular continued fraction algorithm on `x` -/
+$ grep -nE '\bpartial[[:space:]]+def\b' EpiFormal/R8*.lean AuditR8.lean
+no hits (grep exit code 1)
+
+## Do the pins detect changes? (mutation test on scratch copies of AuditR8.lean only)
+Each mutant is AuditR8.lean with one change in a pin; exit 1 = rejected. The control is unchanged.
+A rejection shows only that the existing proof does not prove the mutated statement. It does not show
+that the mutated statement is false. The test was run before the docstring change in item 5;
+AuditR8.lean itself has not changed since.
+M0_control_unchanged exit 0 | errors 0 | 
+M1_U5_constant_1/sqrt2 exit 1 | errors 1 | scratch/R8_mut.lean:179:2: error: Type mismatch
+M2_U5_limsup_to_liminf exit 1 | errors 1 | scratch/R8_mut.lean:179:43: error: Application type mismatch: The argument
+M3_U5_drop_beta_condition exit 1 | errors 1 | scratch/R8_mut.lean:179:33: error: Application type mismatch: The argument
+M4_U5_wrong_algorithm exit 1 | errors 1 | scratch/R8_mut.lean:179:56: error: Application type mismatch: The argument
+M5_U5_wrong_P0 exit 1 | errors 1 | scratch/R8_mut.lean:179:56: error: Application type mismatch: The argument
+M6_U5_drop_irrational exit 1 | errors 2 | scratch/R8_mut.lean:179:28: error: Application type mismatch: The argument
+M7_U4a_constant_1/2 exit 1 | errors 2 | scratch/R8_mut.lean:191:69: error: Application type mismatch: The argument
+M8_U4a_other_beta exit 1 | errors 4 | scratch/R8_mut.lean:191:3: error: Application type mismatch: The argument
+M9_kappa_sup_over_x exit 1 | errors 1 | scratch/R8_mut.lean:222:4: error: Type mismatch
+M10_kappa_constant exit 1 | errors 1 | scratch/R8_mut.lean:221:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+M11_def_lattice_no_v exit 1 | errors 1 | scratch/R8_mut.lean:88:57: error: Type mismatch
+M12_def_theta_drop_q exit 1 | errors 1 | scratch/R8_mut.lean:82:54: error: Type mismatch
+M13_def_cstar_no_compl exit 1 | errors 1 | scratch/R8_mut.lean:95:74: error: Type mismatch
+M14_def_kappa_only_sqrt3 exit 1 | errors 1 | scratch/R8_mut.lean:104:46: error: Type mismatch
+M15_def_KL_liminf exit 1 | errors 1 | scratch/R8_mut.lean:92:85: error: Type mismatch
+M16_def_q_recurrence exit 1 | errors 1 | scratch/R8_mut.lean:67:68: error: Type mismatch
+M17_def_cfDigits_ceil exit 1 | errors 1 | scratch/R8_mut.lean:100:48: error: Type mismatch
+
+Script (run from ~/epi_native/epi_formal; it only writes scratch/R8_mut.lean):
+    import subprocess
+    src=open('AuditR8.lean',encoding='utf-8').read()
+    iu=src.index('theorem pin_U5'); ia=src.index('theorem pin_U4a'); ik=src.index('theorem pin_kappa')
+    ie=src.index('-- the pins themselves')
+    def within(lo,hi,a,b,count=1):
+        seg=src[lo:hi]; assert a in seg,(a,)
+        return src[:lo]+seg.replace(a,b,count)+src[hi:]
+    muts={
+     'M0_control_unchanged':src,
+     'M1_U5_constant_1/sqrt2':within(iu,ia,'ENNReal.ofReal (1 / √3) ≤','ENNReal.ofReal (1 / √2) ≤'),
+     'M2_U5_limsup_to_liminf':within(iu,ia,'≤ limsup','≤ liminf'),
+     'M3_U5_drop_beta_condition':within(iu,ia,'(¬ ∃ u v : ℤ, β = u * x + v)','(True)'),
+     'M4_U5_wrong_algorithm':within(iu,ia,'1 / (z m - ⌊z m⌋)','(z m - ⌊z m⌋)'),
+     'M5_U5_wrong_P0':within(iu,ia,'P 0 = ⌊z 0⌋','P 0 = ⌊z 0⌋ + 1'),
+     'M6_U5_drop_irrational':within(iu,ia,'Irrational x →','True →'),
+     'M7_U4a_constant_1/2':within(ia,ik,'atTop = ENNReal.ofReal (1 / √3)','atTop = ENNReal.ofReal (1 / 2)'),
+     'M8_U4a_other_beta':within(ia,ik,'(3 - √3) / 6','(2 - √3) / 6',99),
+     'M9_kappa_sup_over_x':within(ik,ie,'(⨅ x ∈ {x : ℝ | Irrational x}','(⨆ x ∈ {x : ℝ | Irrational x}'),
+     'M10_kappa_constant':within(ik,ie,'= ENNReal.ofReal (1 / √3) ∧\n    Irrational','= ENNReal.ofReal (1 / 2) ∧\n    Irrational'),
+     'M11_def_lattice_no_v':src.replace('example : R6S2.lattice x = {β | ∃ u v : ℤ, β = u * x + v}','example : R6S2.lattice x = {β | ∃ u v : ℤ, β = u * x}'),
+     'M12_def_theta_drop_q':src.replace('example : R6S2.theta a n =\n    (R6S2.q a n : ℝ) * |','example : R6S2.theta a n =\n    |'),
+     'M13_def_cstar_no_compl':src.replace('β = u * R6S2.alpha a + v})ᶜ, R6S2.KL a β','β = u * R6S2.alpha a + v}), R6S2.KL a β'),
+     'M14_def_kappa_only_sqrt3':src.replace('example : R8.kappaStar = ⨅ x ∈ {x : ℝ | Irrational x}','example : R8.kappaStar = ⨅ x ∈ {x : ℝ | x = √3}'),
+     'M15_def_KL_liminf':src.replace('example : R6S2.KL a β = limsup','example : R6S2.KL a β = liminf'),
+     'M16_def_q_recurrence':src.replace('example : R6S2.q a (n+2) = a (n+2) *','example : R6S2.q a (n+2) = a (n+1) *'),
+     'M17_def_cfDigits_ceil':src.replace('example : R8.cfDigits x n = ⌊R6S2.cfSeq x n⌋','example : R8.cfDigits x n = ⌈R6S2.cfSeq x n⌉'),
+    }
+    for k,s in muts.items():
+        if not k.startswith('M0'): assert s!=src,k
+        open('scratch/R8_mut.lean','w',encoding='utf-8').write(s)
+        r=subprocess.run(['lake','env','lean','scratch/R8_mut.lean'],capture_output=True,text=True,timeout=120)
+        errs=[l for l in (r.stdout+r.stderr).splitlines() if 'error' in l]
+        print(k,'exit',r.returncode,'| errors',len(errs),'|',errs[0][:110] if errs else '',flush=True)
+
+## Local trial of the CI gate logic (bash; the workflow file was not changed)
+Run in the repo's epi_formal/ directory on the final output of AuditR8.lean:
+gate exit code 0; last line: R8 GATE PASSED (47 theorems)
+With the saved AuditR7T1 output concatenated: passed. Negative controls (sorryAx inserted in the line of
+R8.Sol.letter_two; the line of R8.kappaStar_eq removed): AXIOM GATE FAILED for the expected name in both.
+No gated name contains an apostrophe, so no special shell quoting is needed. pin_U5, pin_U4a and
+pin_kappa are root-level names declared in AuditR8.lean.
+Script:
+    #!/bin/bash
+    # usage: r8_gate.sh <log>   (cwd = epi_formal/ of the repo); same matching logic as lean-audit.yml
+    set -eo pipefail
+    BASE='[propext, Classical.choice, Quot.sound]'
+    for f in EpiFormal/R8U5Local.lean EpiFormal/R8U5Lower.lean EpiFormal/R8U4Sqrt3.lean \
+             EpiFormal/R8Kappa.lean AuditR8.lean; do
+      if grep -nE '\bsorry\b|\badmit\b' "$f"; then echo "sorry/admit in $f"; exit 1; fi
+    done
+    n=0
+    for thm in R8.alg_letter_one R8.alg_letter_two_sides R8.alg_letter_two R8.alg_three \
+               R8.Sol.letter_one R8.Sol.letter_two R8.Sol.letter_ge_three R8.Sol.three_defects \
+               R8.Sol.defects_finite R8.sys_of_isCF R8.mem_lattice_of_defects R8.mem_lattice_of_le \
+               R8.KL_ge R8.cstar_ge R8.a3_isCF R8.alpha_a3 R8.beta0_notMem R8.R_bound R8.KL_beta0 \
+               R8.cfDigits_spec R8.eq_cfDigits R8.cfDigits_isCF R8.alpha_cfDigits \
+               R8.irrational_alpha R8.cfEquiv R8.cstarReal_eq R8.cstarReal_unfold \
+               R8.kappaStar_eq_sequences R8.U5_irrational R8.U5_irrational_any R8.cstarReal_ge \
+               R8.kappaStar_ge R8.cfDigits_sqrt3 R8.U4a R8.U4a_upper R8.cstarReal_sqrt3 \
+               R8.cstarReal_sqrt3_attained R8.kappaStar_eq R8.kappaStar_attained_sqrt3 \
+               R8.kappaStar_attained R8.KL_isLeast R8.sanity_hypotheses R8.sanity_U5 \
+               R8.sanity_constant pin_U5 pin_U4a pin_kappa; do
+      line=$(grep -F "'$thm' depends on axioms:" "$1" || true)
+      echo "$line"
+      [ "$line" = "'$thm' depends on axioms: $BASE" ] || { echo "AXIOM GATE FAILED for $thm"; exit 1; }
+      n=$((n+1))
+    done
+    echo "R8 GATE PASSED ($n theorems)"
+
+## Where steps 6 and 7 are proved (file R8U5Local.lean; index k there is n-1 in the manuscript)
+Step 6: alg_letter_two_sides (6.1); Sol.letter_two (6.2, 6.3, assembly); alg_identity5 (identity (5));
+alg_letter_two (6.4: 2+s <= 6 tau and S <= (2+s)/2 give 1 <= 3 tau^2, against 3 tau^2 < 1).
+Step 7: Sys.rebuild_left/right (7), Sys.jump_P/jump_R (8), Sol.coeff_const (9),
+Sol.three_defects_one ((11)-(13), assembly), Sys.ratio_E/ratio_Q (7.3), alg_abs, alg_side,
+alg_three (7.4-7.6), Sol.neg and Sol.three_defects (sign change, all three letters >= 3),
+Sol.next_defect and Sol.defects_finite (choice of three consecutive defects).
+
+## Scope of the pins in AuditR8.lean
+Part 1: rfl pins for IsCF, alpha (its series), theta, dist0, lattice, KL, cstar, cfSeq, cfDigits,
+cstarReal, kappaStar, a3, beta0; p and q by initial values and recurrence (q_1 and p_1 by the lemmas
+q_one and p_one, the rest by rfl).
+In addition alpha = lim p_n/q_n (R6S2.tendsto_conv), dist0 = least distance to an integer (R6S2.dist0_isLeast).
+Part 2: pin_U5, pin_U4a, pin_kappa mention no project definition. pin_U5 and pin_U4a quantify over all
+z, P, Q satisfying the equations of the algorithm and of the convergents; pin_kappa does so for all
+irrational x at once. An example shows that these equations have a solution for every real x.
+Part 3: sequence form of U5, cstarReal_ge, R_bound, uniqueness of the expansion (as an iff),
+irrationality of alpha a, kappa_* = 1/sqrt(3) and its attainment.
+Not unfolded: Mathlib notions only (Irrational, round, floor, limsup, iInf, ENNReal.ofReal, Real.sqrt).
+Reused from the R6-S2 audit: the lemmas of R6S2Kl/R6S2Realize/R6S2Localize themselves, which are part
+of the checked dependency chain (their axioms are included in the lists above).
+
+## Not done
+- The full `lake build` of the project was NOT run locally (6 GB RAM; the native copy is not the full repo
+  tree: GeneralDichotomy.lean is missing, EscapeReduction.lean and FlintHills.lean differ). CI has not
+  been run on these files. No CI run number exists yet.
+- The workflow lean-audit.yml has no R8 gate yet (the formalizer must not edit it). Its `lake build`
+  uses the glob EpiFormal.+, which covers the four modules, but AuditR8.lean is not run there yet.
+- The equivalences "for all beta <-> c* >= 1/sqrt3 <-> kappa_* >= 1/sqrt3" are not stated as iff
+  theorems; each of the three forms is proved separately.
+- Not formalized and not claimed: uniqueness of the extremal pair, a gap above 1/sqrt(3), c*(x) for any
+  other x, nu_inf, nodes U0-U3 and U6-U10 as separate statements, anything about e+pi or novelty.
