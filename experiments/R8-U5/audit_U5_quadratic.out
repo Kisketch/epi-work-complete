@@ -1,0 +1,49 @@
+(a) step 1
+(b) step 2
+(c),(d) finite-window prediction and sharpness search
+  period (1,): smallest late-window max |z_n| over n=40..63, d<=8: 0.745355992 at (u,w,d)=(0, 1, 3)
+  period (2,): smallest late-window max |z_n| over n=40..63, d<=8: 0.707106781 at (u,w,d)=(1, 1, 4)
+  period (3,): smallest late-window max |z_n| over n=40..63, d<=8: 1.201850425 at (u,w,d)=(0, 1, 3)
+  period (4,): smallest late-window max |z_n| over n=40..63, d<=8: 1.118033989 at (u,w,d)=(0, 1, 4)
+  period (1, 2): smallest late-window max |z_n| over n=40..63, d<=8: 0.577350269 at (u,w,d)=(4, 1, 6)
+  period (1, 3): smallest late-window max |z_n| over n=40..63, d<=8: 0.654653671 at (u,w,d)=(5, 1, 7)
+  period (1, 4): smallest late-window max |z_n| over n=40..63, d<=8: 0.707106781 at (u,w,d)=(6, 1, 8)
+  period (2, 3): smallest late-window max |z_n| over n=40..63, d<=8: 0.774596669 at (u,w,d)=(1, 4, 5)
+  period (1, 1, 2): smallest late-window max |z_n| over n=40..63, d<=8: 1.054092553 at (u,w,d)=(2, 2, 3)
+  period (1, 2, 2): smallest late-window max |z_n| over n=40..63, d<=8: 0.878051853 at (u,w,d)=(0, 1, 7)
+  period (1, 1, 3): smallest late-window max |z_n| over n=40..63, d<=8: 1.030776406 at (u,w,d)=(1, 0, 2)
+  period (1, 2, 3): smallest late-window max |z_n| over n=40..63, d<=8: 1.013793755 at (u,w,d)=(1, 3, 4)
+  period (3, 1, 1, 3): smallest late-window max |z_n| over n=40..63, d<=8: 1.282182097 at (u,w,d)=(0, 1, 3)
+  period (1, 2, 1, 4): smallest late-window max |z_n| over n=40..63, d<=8: 0.912870929 at (u,w,d)=(5, 1, 6)
+  period (5,): smallest late-window max |z_n| over n=40..63, d<=8: 1.077032961 at (u,w,d)=(0, 1, 5)
+  period (1, 6): smallest late-window max |z_n| over n=40..63, d<=8: 0.968245837 at (u,w,d)=(0, 1, 8)
+  overall smallest: (0.5773502691904501, (1, 2), (4, 1, 6))  1/sqrt3 = 0.5773502691896257
+counts:
+  (a) indices: 1225
+  (b) defect-free steps: 8800
+  (b) lattice points recovered: 196
+  (b) non-lattice beta: 343
+  (c) triples: 68292
+  (c) windows letter<=2: 30493
+  a_1=1 (q_0=q_1): 25
+  alpha: 49
+  alpha<0: 29
+  ties: 5666
+  v=1: 25
+negative controls (each must be >0):
+  (1) with minus: 1176
+  (2) with minus: 1225
+  (c) triples with 1/3 -> 0.34: 49
+  (c) with 1/3 -> 0.34: 53
+  alpha_{n+1}eps_n - eps_{n-1}=0: 1176
+  det with (-1)^(n+1): 1225
+  eps_n >= 0 without (-1)^n: 637
+  late defects required for LATTICE beta too: 196
+  m_n integral with a_{n+1}+1: 18333
+  recovery with det sign flipped: 195
+  theta_n without v: 1127
+  v<1 for all n>=1: 25
+  y_j = ... - u eps_j: 8710
+  |y|<=49/100: 19761
+failures = 0
+AUDIT_U5_QUADRATIC DONE ALL PASS
