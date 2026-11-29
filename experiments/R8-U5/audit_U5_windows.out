@@ -1,0 +1,81 @@
+  (1,2)^inf, start index 13, 3 alternating defects: 3t*^2-1 = 7.237e-08
+  (1,2)^inf, start index 17, 4 alternating defects: 3t*^2-1 = 3.730e-10
+  (1,2)^inf, start index 21, 5 alternating defects: 3t*^2-1 = 1.948e-12
+  (1,2)^inf, start index 25, 6 alternating defects: 3t*^2-1 = 1.004e-14
+  (1,2)^inf, start index 29, 7 alternating defects: 3t*^2-1 = 5.182e-17
+instance counts / minimal exact t* (for 'max S_n' rows the stored value is -S_n):
+  (1),(2): n=18016
+  (4),(7),(8): n=16516
+  6.1 letter 2, x,v>1/2 (3-point): n=3300, extreme=0.500000000
+  T5 letter 1: n=1387, extreme=0.618385587
+  T6a letter 2, min(x,v)<=1/2: n=1313, extreme=0.589621977
+  T6b letter 2, sides 1,1: n=3300, extreme=0.577350269
+  T6b near-critical 3t^2<1.001: n=1418
+  T6c letter 1, neighbours m=(*,*): n=22192, extreme=1.000000000
+  T6c letter 1, neighbours m=(*,0): n=5548, extreme=0.910952541
+  T6c letter 1, neighbours m=(0,*): n=5548, extreme=0.919965539
+  T6c letter 1, neighbours m=(0,0): n=1387, extreme=0.663350513
+  T6c letter 2, neighbours m=(*,*): n=73808, extreme=0.879349842
+  T6c letter 2, neighbours m=(*,0): n=18452, extreme=0.752885489
+  T6c letter 2, neighbours m=(0,*): n=18452, extreme=0.749649610
+  T6c letter 2, neighbours m=(0,0): n=4613, extreme=0.577350269
+  T7 instances t<2/3: n=378
+  T7 instances t<7/3: n=25920
+  T8 (1,2)-periodic, alternating defects: n=5, extreme=0.577350269
+  T8 defect letters: all<=2: n=302, extreme=0.809570387
+  T8 defect letters: all>=3: n=640, extreme=0.826262671
+  T8 defect letters: mixed: n=1558, extreme=0.695310353
+  max S_n, letter 1: n=3744, extreme=1.666666222
+  max S_n, letter 2: n=3147, extreme=1.999500723
+  max S_n, letter >=3: n=9625, extreme=2.995012090
+  v=1 endpoint: n=318
+  x>0.99: n=734
+T7 branches (gap class of l-n, gap class of n-r): number of sign combinations, min instances per combination, min t*, non-vacuous instances t<7/3, of which t<2/3, of which perturbed
+  (1       ,1       ): 8/8, 30, 0.600000, 720, 96, 480
+  (1       ,2       ): 8/8, 30, 0.631648, 720, 98, 480
+  (1       ,>=3 odd ): 8/8, 60, 0.685809, 1440, 0, 960
+  (1       ,>=4 even): 8/8, 60, 0.717620, 1440, 0, 960
+  (2       ,1       ): 8/8, 30, 0.631579, 720, 83, 480
+  (2       ,2       ): 8/8, 30, 0.610170, 720, 101, 480
+  (2       ,>=3 odd ): 8/8, 60, 0.691429, 1440, 0, 960
+  (2       ,>=4 even): 8/8, 60, 0.704380, 1440, 0, 960
+  (>=3 odd ,1       ): 8/8, 60, 0.680067, 1440, 0, 960
+  (>=3 odd ,2       ): 8/8, 60, 0.691429, 1440, 0, 960
+  (>=3 odd ,>=3 odd ): 8/8, 120, 0.780115, 2880, 0, 1920
+  (>=3 odd ,>=4 even): 8/8, 120, 0.810543, 2880, 0, 1920
+  (>=4 even,1       ): 8/8, 60, 0.710928, 1440, 0, 960
+  (>=4 even,2       ): 8/8, 60, 0.704380, 1440, 0, 960
+  (>=4 even,>=3 odd ): 8/8, 120, 0.818182, 2880, 0, 1920
+  (>=4 even,>=4 even): 8/8, 120, 0.835218, 2880, 0, 1920
+T7 non-vacuous instances over the 32 combinations (parity k, parity j, m_l, m_n, m_r): number present 32 min 810
+largest ratios seen: {'rho gap=1': '0.333333', 'sigma gap=1': '0.333333', "rho' gap=1": '0.333333', "sigma' gap=1": '0.333333', 'rho gap>=2': '0.250000', 'sigma gap>=2': '0.250000', "rho' gap>=2": '0.250000', "sigma' gap>=2": '0.250000'}
+negative controls (number of violations detected; each must be >0):
+  (1) with -e_{n+1}: 18016
+  (11) without flipping when m_n=-1: 12960
+  (12) with wrong sign of (-1)^j: 25920
+  (13) with (-1)^k -> (-1)^j: 12960
+  (2) with minus: 18016
+  (4) with xv instead of 2xv: 16516
+  (5) with 10: 3300
+  (7) with -Q_i: 16514
+  (8) P jump with wrong sign: 13249
+  (8) Q jump with wrong sign: 13249
+  6.2 neighbours without x,v>1/2: 1313
+  6.3 with -4 -> -3: 3300
+  7.3 for defect letters 2 (distinct windows): 200
+  7.3 with 1/3,1/4 -> 3/10,1/5: 1743
+  7.4 with 8M<=tt+1/4: 8940
+  7.5 with t/3 -> t/4: 3781
+  S_n<3 -> 29/10: 1
+  S_n<=5/3 (letter 1) -> 8/5: 18
+  T4 with S_n -> 99/100 S_n: 6000
+  T5 with 3/5 -> 7/10: 45
+  T6a with 7/12 -> 3/5: 6
+  T6b perturbed, 1 -> 11/10: 854
+  T6b with 1 -> 1001/1000: 1418
+  T6c with 1 -> 1001/1000: 1418
+  T7 with 3/5 -> 61/100: 50
+  T8 with 1 -> 1+1e-6 (periodic windows): 5
+  closed form, p -> -p: 8640
+1/sqrt3 ~ 0.5773502691896257 | failures = 0
+AUDIT_U5_WINDOWS DONE ALL PASS

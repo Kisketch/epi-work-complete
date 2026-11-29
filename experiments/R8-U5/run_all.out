@@ -1,0 +1,12 @@
+ok  S1_verify_U3_U4.out  [S1-COMPLETE-MARKER]
+ok  P0_calibration.out  [P0-CALIBRATION-COMPLETE: PASS]
+ok  P1_crosscheck.out  [P1-CROSSCHECK-COMPLETE]
+ok  RD_spec.out  [RD-COMPLETE]
+ok  RD_biased.out  [RD-COMPLETE]
+ok  P3_gen_1_2.out  [undecided=0]
+ok  P3_gen_11_20.out  [undecided=0]
+ok  P3_gen_57_100.out  [undecided=0]
+ok  P3_gen_577_1000.out  [undecided=0]
+ok  P3_check.out  [P3-CHECK-COMPLETE]
+ok  P3_control.out  [P3-CONTROL-COMPLETE]
+RUN-ALL-COMPLETE

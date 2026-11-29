@@ -1,0 +1,57 @@
+R8-U4(a) skeptic exact audit; n = 0..3000; no floating point
+q_NMAX has 858 digits
+  (1) a_n                          OK
+  3.1 cross                        OK
+  (3) norm                         OK
+  3.2 eps sign                     OK
+  3.2 0<e_n<1                      OK
+  3.2 eps*(q s3+p)=-N              OK
+  theta_n>0                        OK
+  (4) 1/theta                      OK
+  4.1 q beta0                      OK
+  4.2 period                       OK
+  4.3 p mod 6                      OK
+  4.3 q mod 2                      OK
+  4.3 s mod 6                      OK
+  5 k_n integer                    OK
+  5 k_n is nearest                 OK
+  5 unique nearest                 OK
+  5 y_n                            OK
+  (5) ||q beta0||                  OK
+  (6)/(7) error identity           OK
+  6.3 theta<6/7 | <3/10            OK
+  6.4 q|diff|<13/28 | <11/40       OK
+  Thm A.2 bound                    OK
+  2.3 q_{n+1}>=q_n+1               OK
+  2.3 q_n>=n                       OK
+TOTAL failures: 0
+max q_n|R_n-1/sqrt3| at n=0: exact 0 + 1/6*sqrt3, trunc 0.288675134594
+per-n (trunc) R_n, q_n|R_n-1/sqrt3|:
+  n= 0 R=0.288675134594 q|diff|=0.288675134594
+  n= 1 R=0.788675134594 q|diff|=0.211324865405
+  n= 2 R=0.622008467928 q|diff|=0.133974596215
+  n= 3 R=0.538675134594 q|diff|=0.154700538379
+  n= 4 R=0.561402407322 q|diff|=0.175426480542
+  n= 5 R=0.588675134594 q|diff|=0.169872981077
+  n= 6 R=0.581358061424 q|diff|=0.164319481612
+  n= 7 R=0.574389420309 q|diff|=0.165807537309
+  n=20 R=0.577349866031 q|diff|=0.166666899429
+  n=21 R=0.577350564321 q|diff|=0.166666751863
+  n=22 R=0.577350377215 q|diff|=0.166666604297
+  n=23 R=0.577350190109 q|diff|=0.166666643838
+  1/sqrt3 trunc 0.577350269189
+n where |q_n a - p_n| != ||q_n a||: [0]
+beta0 = a + b sqrt3 with a = 1/2 , b = -1/6 ; a integer? False ; b integer? False
+residue automaton from n=1 returns to its start after 4 steps
+  NC1 flip tau in class 2: DETECTED {'(5) ||q beta0||': (50, [2, 6, 10]), '(6)/(7) error identity': (50, [2, 6, 10])}
+  NC2 s residue class 3: 5->4: DETECTED {'4.3 s mod 6': (50, [3, 7, 11])}
+  NC3 error const 1/2 -> 1/8: DETECTED {'Thm A.2 bound': (201, [0, 1, 2])}
+  NC4 error const 1/2 -> 1/4: DETECTED {'Thm A.2 bound': (1, [0])}
+  NC5 1/theta even sign flip: DETECTED {'(4) 1/theta': (101, [0, 2, 4])}
+  NC6 cross term sign flip: DETECTED {'3.1 cross': (100, [0, 2, 4])}
+  NC7 eps sign flip (odd): DETECTED {'3.2 eps sign': (100, [1, 3, 5])}
+  NC8 k_n shift class 2: 2->-4: DETECTED {'5 k_n is nearest': (50, [2, 6, 10]), '5 y_n': (50, [2, 6, 10])}
+  NC9 e^2 sign in (6): DETECTED {'(6)/(7) error identity': (101, [0, 2, 4])}
+undetected negative controls: 0
+RESULT: ALL CHECKS PASS
+=== AUDIT_U4A_EXACT COMPLETE ===

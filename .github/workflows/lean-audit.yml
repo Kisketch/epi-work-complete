@@ -169,7 +169,7 @@ jobs:
               "../verification/${REFS[$lean_file]}" --count "${COUNTS[$lean_file]}" --only-axioms "$BASE_AXIOMS"
           done
 
-      - name: "Siege-campaign audits (THM-0001, THM-0003 A+B, THM-0005, THM-0006, R6-S7, R6-S2, R7-T1): base axioms only for gate theorems"
+      - name: "Siege-campaign audits (THM-0001, THM-0003 A+B, THM-0005, THM-0006, R6-S7, R6-S2, R7-T1, R8): base axioms only for gate theorems"
         working-directory: epi_formal
         run: |
           set -o pipefail
@@ -177,7 +177,9 @@ jobs:
           for f in EpiFormal/RationalSpan.lean EpiFormal/KappaSharp.lean EpiFormal/GeneralDichotomy.lean EpiFormal/R6S7Mstar.lean \
                    EpiFormal/R6S2Kl.lean EpiFormal/R6S2Blocks.lean EpiFormal/R6S2Realize.lean \
                    EpiFormal/R6S2Localize.lean EpiFormal/R6S2Main.lean \
-                   EpiFormal/R7T1Gap.lean EpiFormal/R7T1Cstar.lean AuditR7T1.lean; do
+                   EpiFormal/R7T1Gap.lean EpiFormal/R7T1Cstar.lean AuditR7T1.lean \
+                   EpiFormal/R8U5Local.lean EpiFormal/R8U5Lower.lean EpiFormal/R8U4Sqrt3.lean \
+                   EpiFormal/R8Kappa.lean AuditR8.lean; do
             if grep -nE '\bsorry\b|\badmit\b' "$f"; then echo "sorry/admit in $f"; exit 1; fi
           done
           lake env lean AuditRationalSpan.lean 2>&1 | tee "$GITHUB_WORKSPACE/audit-output/audit_siege_rational_span.log"
@@ -187,6 +189,7 @@ jobs:
           lake env lean AuditR6S7.lean 2>&1 | tee "$GITHUB_WORKSPACE/audit-output/audit_siege_r6s7.log"
           lake env lean AuditR6S2.lean 2>&1 | tee "$GITHUB_WORKSPACE/audit-output/audit_siege_r6s2.log"
           lake env lean AuditR7T1.lean 2>&1 | tee "$GITHUB_WORKSPACE/audit-output/audit_siege_r7t1.log"
+          lake env lean AuditR8.lean 2>&1 | tee "$GITHUB_WORKSPACE/audit-output/audit_siege_r8.log"
           cat "$GITHUB_WORKSPACE"/audit-output/audit_siege_*.log > /tmp/siege_all.log
           for thm in mem_latticeL_iff_rat P1_iff_not_mem_span P1_iff_linearIndependent_of_irrational \
                      Classification.corollary3_gap Classification.theorem2_classification \
@@ -201,7 +204,18 @@ jobs:
                      R7T1.mstar_gt R7T1.nu_ge_iff_mstar_ge R7T1.main_iff_mstar \
                      R7T1.two_thirds_mem_lowerBounds R7T1.sanity_propA_instance \
                      R7T1.sanity_empty_word R7T1.cstar_gt R7T1.cstar_ge \
-                     R7T1.sanity_cstar_example11; do
+                     R7T1.sanity_cstar_example11 \
+                     R8.alg_letter_one R8.alg_letter_two_sides R8.alg_letter_two R8.alg_three \
+                     R8.Sol.letter_one R8.Sol.letter_two R8.Sol.letter_ge_three R8.Sol.three_defects \
+                     R8.Sol.defects_finite R8.sys_of_isCF R8.mem_lattice_of_defects R8.mem_lattice_of_le \
+                     R8.KL_ge R8.cstar_ge R8.a3_isCF R8.alpha_a3 R8.beta0_notMem R8.R_bound R8.KL_beta0 \
+                     R8.cfDigits_spec R8.eq_cfDigits R8.cfDigits_isCF R8.alpha_cfDigits \
+                     R8.irrational_alpha R8.cfEquiv R8.cstarReal_eq R8.cstarReal_unfold \
+                     R8.kappaStar_eq_sequences R8.U5_irrational R8.U5_irrational_any R8.cstarReal_ge \
+                     R8.kappaStar_ge R8.cfDigits_sqrt3 R8.U4a R8.U4a_upper R8.cstarReal_sqrt3 \
+                     R8.cstarReal_sqrt3_attained R8.kappaStar_eq R8.kappaStar_attained_sqrt3 \
+                     R8.kappaStar_attained R8.KL_isLeast R8.sanity_hypotheses R8.sanity_U5 \
+                     R8.sanity_constant pin_U5 pin_U4a pin_kappa; do
             line=$(grep -F "'$thm' depends on axioms:" /tmp/siege_all.log || true)
             echo "$line"
             [ "$line" = "'$thm' depends on axioms: $BASE" ] || { echo "AXIOM GATE FAILED for $thm"; exit 1; }

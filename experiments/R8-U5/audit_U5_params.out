@@ -1,0 +1,23 @@
+step 6: numeric maximisation of min(S,S') by grid refinement
+  [run 1 search, (x,v) axes, FAILED, kept for the record] (1.7318936294024736, 0.7555437079172702, 0.7088722920827298)
+  [run 2 search, (s,d) axes, FAILED, kept for the record] (1.7317416703225659, 0.7650887274424166, 0.6996312725575834)
+  max min(S,S') = 1.7320508076 at (0.73205079,0.73205083); sqrt3=1.7320508076, sqrt3-1=0.73205081
+  interval BB, min(S,S')^2 < 3 outside the box [7/10,77/100]^2: (True, 907)
+  interval BB, min(S,S')^2 < 2999/1000 outside the box [7/10,77/100]^2: (True, 2243)
+  negative control (threshold 27/10 must NOT be provable): (False, 69)
+  negative control: grid points with min(S,S')^2 > 2.99: 6
+  boundary 6.1: max S on {min(x,v)<=1/2} grid = 12/7
+step 7: grid over (rho,sigma,rho',sigma'), gap type = (bound, parity sign)
+  left gap=1 (odd)  right gap=1 (odd) : inf t* = 3/5 at (rho,sigma,rho',sigma')=('1/3', '0', '1/3', '0')
+  left gap=1 (odd)  right gap>=2 even : inf t* = 3/5 at (rho,sigma,rho',sigma')=('1/4', '1/4', '1/3', '0')
+  left gap=1 (odd)  right gap>=3 odd  : inf t* = 12/19 at (rho,sigma,rho',sigma')=('1/4', '0', '1/3', '0')
+  left gap>=2 even  right gap=1 (odd) : inf t* = 3/5 at (rho,sigma,rho',sigma')=('1/3', '0', '1/4', '1/4')
+  left gap>=2 even  right gap>=2 even : inf t* = 3/5 at (rho,sigma,rho',sigma')=('1/4', '1/4', '1/4', '1/4')
+  left gap>=2 even  right gap>=3 odd  : inf t* = 12/19 at (rho,sigma,rho',sigma')=('1/4', '0', '1/4', '1/4')
+  left gap>=3 odd   right gap=1 (odd) : inf t* = 12/19 at (rho,sigma,rho',sigma')=('1/3', '0', '1/4', '0')
+  left gap>=3 odd   right gap>=2 even : inf t* = 12/19 at (rho,sigma,rho',sigma')=('1/4', '1/4', '1/4', '0')
+  left gap>=3 odd   right gap>=3 odd  : inf t* = 2/3 at (rho,sigma,rho',sigma')=('1/4', '0', '1/4', '0')
+  negative control: bounds 1/3 for an even gap would give t* = 1/2 (< 3/5)
+  negative control: bounds 1/2 (letters 2) would give t* = 1/3
+failures = 0
+AUDIT_U5_PARAMS DONE ALL PASS

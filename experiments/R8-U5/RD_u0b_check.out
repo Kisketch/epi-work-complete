@@ -1,0 +1,3 @@
+states per run: {'RD_spec': 198, 'RD_biased': 198} | minimum exact K^2 per run: {'RD_spec': '3013572307899113040/7133504085163989073', 'RD_biased': '1/3'}
+states 396 defect evaluations 21774 nonzero 2493 with ties 0 U0(b) violations 0
+RD-U0B-COMPLETE

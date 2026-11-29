@@ -1,0 +1,41 @@
+R8-U4(a) prover side check, exact arithmetic in Q(sqrt3)
+index range: 0 <= n <= 300
+first values (n, a_n, p_n, q_n, s_n, s_n mod 6):
+   0 1 1 1 2 2
+   1 1 2 1 1 1
+   2 2 5 3 4 4
+   3 1 7 4 5 5
+   4 2 19 11 14 2
+   5 1 26 15 19 1
+   6 2 71 41 52 4
+   7 1 97 56 71 5
+checks (name: cases, failures):
+  partial quotients 1;1,2,1,2,...: 301, 0
+  p_n, q_n >= 1: 301, 0
+  norm: -2 (n even), +1 (n odd): 301, 0
+  B(n,n+1): -1 (n even), +1 (n odd): 301, 0
+  sign eps_n = (-1)^n: 301, 0
+  |eps_n| < 1: 301, 0
+  1/theta_n formula (4): 301, 0
+  theta_n < 6/7 (even), < 3/10 (odd): 301, 0
+  p mod 6 and q mod 2 table: 301, 0
+  s_n mod 6 table: 301, 0
+  q_n*beta0 = s_n/6 - eps_n/6: 301, 0
+  nearest integer unique: 301, 0
+  ||q_n*beta0|| formula (5): 301, 0
+  error formulas (6),(7): 301, 0
+  |R_n - 1/sqrt3| < 1/(2 q_n): 301, 0
+  q_n >= n (n>=1): 300, 0
+constants:
+  25 < 27: True
+  48 < 49: True
+  5/3 - 1/2 = 7/6: True
+  (6/7)(7/24+1/6+1/12) = 13/28 < 1/2: True
+  (3/10)(7/12+1/6+1/6) = 11/40 < 1/2: True
+negative controls (number of violating n, must be > 0):
+  bound 1/(7 q_n): 300
+  residue table shifted by one class: 301
+  opposite sign tau in (5): 301
+TOTAL FAILURES: 0
+RESULT: ALL CHECKS PASSED
+=== DONE prover_check_U4a ===

@@ -1,0 +1,21 @@
+tau=57/100 a=a>=20 nodes=175 leaves=172 depth=3 fails=0 0.0s
+tau=57/100 a=1 nodes=175 leaves=172 depth=3 fails=0 0.0s
+tau=57/100 a=2 nodes=1393 leaves=1369 depth=7 fails=0 0.2s
+tau=57/100 a=3 nodes=3829 leaves=3763 depth=6 fails=0 0.4s
+tau=57/100 a=4 nodes=3945 leaves=3877 depth=6 fails=0 0.5s
+tau=57/100 a=5 nodes=3771 leaves=3706 depth=5 fails=0 0.4s
+tau=57/100 a=6 nodes=4003 leaves=3934 depth=5 fails=0 0.4s
+tau=57/100 a=7 nodes=4815 leaves=4732 depth=6 fails=0 0.5s
+tau=57/100 a=8 nodes=5221 leaves=5131 depth=6 fails=0 0.6s
+tau=57/100 a=9 nodes=5221 leaves=5131 depth=6 fails=0 0.6s
+tau=57/100 a=10 nodes=5047 leaves=4960 depth=6 fails=0 0.6s
+tau=57/100 a=11 nodes=5047 leaves=4960 depth=6 fails=0 0.6s
+tau=57/100 a=12 nodes=5047 leaves=4960 depth=6 fails=0 0.6s
+tau=57/100 a=13 nodes=4641 leaves=4561 depth=6 fails=0 0.5s
+tau=57/100 a=14 nodes=4351 leaves=4276 depth=6 fails=0 0.4s
+tau=57/100 a=15 nodes=3655 leaves=3592 depth=4 fails=0 0.3s
+tau=57/100 a=16 nodes=3539 leaves=3478 depth=4 fails=0 0.3s
+tau=57/100 a=17 nodes=3539 leaves=3478 depth=4 fails=0 0.3s
+tau=57/100 a=18 nodes=3539 leaves=3478 depth=4 fails=0 0.3s
+tau=57/100 a=19 nodes=3539 leaves=3478 depth=4 fails=0 0.3s
+P3-GEN-COMPLETE tau=57/100 A0=20 B=20 nodes=74492 leaves=73208 maxdepth=7 undecided=0

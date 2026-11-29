@@ -1,0 +1,21 @@
+tau=577/1000 a=a>=20 nodes=233 leaves=229 depth=3 fails=0 0.0s
+tau=577/1000 a=1 nodes=233 leaves=229 depth=3 fails=0 0.0s
+tau=577/1000 a=2 nodes=1973 leaves=1939 depth=11 fails=0 0.3s
+tau=577/1000 a=3 nodes=4931 leaves=4846 depth=7 fails=0 0.7s
+tau=577/1000 a=4 nodes=5511 leaves=5416 depth=6 fails=0 0.6s
+tau=577/1000 a=5 nodes=5163 leaves=5074 depth=6 fails=0 0.6s
+tau=577/1000 a=6 nodes=5511 leaves=5416 depth=6 fails=0 0.6s
+tau=577/1000 a=7 nodes=6033 leaves=5929 depth=6 fails=0 0.8s
+tau=577/1000 a=8 nodes=5859 leaves=5758 depth=6 fails=0 0.8s
+tau=577/1000 a=9 nodes=5801 leaves=5701 depth=6 fails=0 0.7s
+tau=577/1000 a=10 nodes=5627 leaves=5530 depth=6 fails=0 0.7s
+tau=577/1000 a=11 nodes=5801 leaves=5701 depth=6 fails=0 0.7s
+tau=577/1000 a=12 nodes=5627 leaves=5530 depth=6 fails=0 0.8s
+tau=577/1000 a=13 nodes=5395 leaves=5302 depth=6 fails=0 0.6s
+tau=577/1000 a=14 nodes=5395 leaves=5302 depth=6 fails=0 0.6s
+tau=577/1000 a=15 nodes=5337 leaves=5245 depth=6 fails=0 0.6s
+tau=577/1000 a=16 nodes=5163 leaves=5074 depth=6 fails=0 0.5s
+tau=577/1000 a=17 nodes=5337 leaves=5245 depth=6 fails=0 0.6s
+tau=577/1000 a=18 nodes=5163 leaves=5074 depth=6 fails=0 0.5s
+tau=577/1000 a=19 nodes=5163 leaves=5074 depth=6 fails=0 0.5s
+P3-GEN-COMPLETE tau=577/1000 A0=20 B=20 nodes=95256 leaves=93614 maxdepth=11 undecided=0

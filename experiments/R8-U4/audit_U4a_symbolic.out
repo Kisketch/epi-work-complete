@@ -1,0 +1,51 @@
+ring self-test
+  OK   S*S=3
+  OK   q*w=1
+  OK   (1/sqrt3)*sqrt3=1
+3.1 induction step (x = index 2k, y = index 2k+1), generic p, q
+  OK   N_{2k+2} = 4N_{2k+1} + 4B + N_{2k}
+  OK   B(2k+1,2k+2) = 2N_{2k+1} + B
+  OK   N_{2k+3} = N_{2k+2} + 2B' + N_{2k+1}
+  OK   B(2k+2,2k+3) = N_{2k+2} + B'
+   values propagated: (-2, 1, 1, -1)
+  DETECTED NC-a wrong cross-term sign (-4B)
+3.2 eps*(q sqrt3 + p) = 3q^2 - p^2
+  OK   norm identity
+class n = 0 mod 4
+  OK   q*beta0 - k = r/6 - eps/6
+  OK   |y| = base + tau e/6
+  OK   (4) 1/theta
+  OK   (6)/(7) R - 1/sqrt3
+  DETECTED NC-b tau flipped
+  DETECTED NC-c residue r -> r+1
+class n = 1 mod 4
+  OK   q*beta0 - k = r/6 - eps/6
+  OK   |y| = base + tau e/6
+  OK   (4) 1/theta
+  OK   (6)/(7) R - 1/sqrt3
+  DETECTED NC-b tau flipped
+  DETECTED NC-c residue r -> r+1
+class n = 2 mod 4
+  OK   q*beta0 - k = r/6 - eps/6
+  OK   |y| = base + tau e/6
+  OK   (4) 1/theta
+  OK   (6)/(7) R - 1/sqrt3
+  DETECTED NC-b tau flipped
+  DETECTED NC-c residue r -> r+1
+class n = 3 mod 4
+  OK   q*beta0 - k = r/6 - eps/6
+  OK   |y| = base + tau e/6
+  OK   (4) 1/theta
+  OK   (6)/(7) R - 1/sqrt3
+  DETECTED NC-b tau flipped
+  DETECTED NC-c residue r -> r+1
+6.3/6.4 rational constants
+  OK   25<27
+  OK   48<49
+  OK   5/3-1/2=7/6
+  OK   6/7*(7/24+1/6+1/12)=13/28<1/2
+  OK   3/10*(7/12+1/6+1/6)=11/40<1/2
+  OK   (7/4)/6=7/24 and (7/4)/3=7/12
+checks: 40 failures: []
+RESULT: ALL CHECKS PASS
+=== AUDIT_U4A_SYMBOLIC COMPLETE ===
