@@ -1,7 +1,7 @@
 # artifacts/R6-S2 — paper draft (NON-CANONICAL)
 
 **Status:** non-canonical draft, not for citation or submission. Written 2026-11-28; revised 2026-11-29.
-**Audit status of the 2026-11-29 revision (NEW-6 to NEW-14):** one isolated internal audit on 2026-11-29 (`audit2/`; verdict MINOR_FIX) covered version `661e5330`. **The corrections made afterwards have not been reviewed yet** (see "Repair round 1" below). There has been no external review.
+**Audit status of the 2026-11-29 revision (NEW-6 to NEW-14):** one isolated internal audit on 2026-11-29 (notes and scripts in `audit2/`; the verdict, MINOR_FIX, is in the auditor's report and `logs/ledger/ledger-R9.jsonl`, not in the notes) covered version `661e5330`. A fresh reviewer then reviewed the round 1 corrections (`audit3/`; verdict MINOR_FIX). **The round 2 corrections have not been reviewed** (see "Repair round 2" below). There has been no external review.
 **Unrelated to e+π:** nothing here bears on the irrationality of e+π or of π.
 
 ## Files
@@ -19,7 +19,7 @@
 ## Compilation and static checks
 
 - **2026-11-28 version** (commit 7a68b8a): compiled on Colab (`compile_colab.log`): 18 pages, 0 errors, 0 warnings. The same source compiled locally on 2026-11-29 gives 0 errors, 0 overfull boxes and 18 pages.
-- **2026-11-29 revision** (version `661e5330`; the version after repair round 1 gives the same results): compiled locally, `pdflatex` run 3 times with `-interaction=nonstopmode -no-shell-escape` (pdfTeX 3.141592653-2.6-1.40.26, TeX Live 2025/dev/Debian). Result: 36 pages, 0 errors, 0 undefined references or citations, 0 multiply defined labels, 0 overfull boxes, and 10 underfull-box messages. All packages were already installed. The PDF was not copied into the repository. There was no PDF viewer or renderer on the machine, so the layout was checked **only from the log**, not by eye.
+- **2026-11-29 revision** (version `661e5330`; the version after repair round 1, sha256 prefix `1f890d31`, gives the same results except for 12 underfull-box messages: 10 `\hbox` and 2 `\vbox`; the version after repair round 2, sha256 prefix `889c46bb`, has 37 pages, the same 12 underfull-box messages, and otherwise the same results): compiled locally, `pdflatex` run 3 times with `-interaction=nonstopmode -no-shell-escape` (pdfTeX 3.141592653-2.6-1.40.26, TeX Live 2025/dev/Debian). Result: 36 pages, 0 errors, 0 undefined references or citations, 0 multiply defined labels, 0 overfull boxes, and 10 underfull-box messages. All packages were already installed. The PDF was not copied into the repository. There was no PDF viewer or renderer on the machine, so the layout was checked **only from the log**, not by eye.
 - `python3 artifacts/R6-S2/check_tex.py artifacts/R6-S2/paper_draft.tex`: RESULT OK, 0 errors. There are 10 warnings, all for section, subsection or lemma labels that are never referenced.
 
 ## Results in the draft and where they come from
@@ -33,7 +33,7 @@
 | Cor `cor:twothirds` | c\*(α)=ν(W) > 2/3 for each block-Hurwitz α (single block word); the infimum over all of them is ≥ 2/3 | proofs/R7-T1.md Step 9 (with Thm A); the infimum sentence was added here | Lean `R7T1.cstar_gt` (same CI run); the infimum sentence is not a separate Lean theorem |
 | Thm D(i) (`thm:D`), Section 9 | K_α(β) ≥ 1/√3 for every irrational α and every β ∉ Zα+Z, so c\*(α) ≥ 1/√3 | proofs/R8-U5.md Steps 1–8 | L3_FORMALIZED (CI 46258792789). The audit of Step 6 was not fully blind; Lean `R8.Sol.letter_two` checks that case |
 | Thm D(ii), Subsections 10.1–10.3 | at √3 and β̂=(3−√3)/6: \|R_n − 1/√3\| < 1/(2q_n) for every n≥0; K = 1/√3 | proofs/R8-U4a.md Steps 1–7.1 | L3_FORMALIZED (CI 46258792789) |
-| Thm D(iii), Subsection 10.4 | c\*(√3)=1/√3, attained at β̂; κ_\*=1/√3, attained at √3 | combination written here (NEW-9) from R8-U5 Step 8 and R8-U4a Step 7.2 | no audit separate from the audit of this version; Lean `R8.cstarReal_sqrt3`, `cstarReal_sqrt3_attained`, `kappaStar_eq`, `kappaStar_attained_sqrt3` |
+| Thm D(iii), Subsection 10.4 | c\*(√3)=1/√3, attained at β̂; κ_\*=1/√3, attained at √3 | combination written here (NEW-9) from R8-U5 Step 8 and R8-U4a Step 7.2 | no audit separate from the 2026-11-29 audit of version `661e5330`; Lean `R8.cstarReal_sqrt3`, `cstarReal_sqrt3_attained`, `kappaStar_eq`, `kappaStar_attained_sqrt3` |
 | §11.2 numerics | ν(5,1,5)=5/6, the 5890-word table and others; v(r) of a 41-letter word | experiments/R6-S2/\*.out; experiments/R7-T1/prover_record.out | category 4 (finite exact computation) |
 | Conversion formula at √3 (Subsection 1.1 only) | K_{√3}(β) = 2√3·limsup‖ξ(2+√3)^k‖, ξ=(2+√3)β/(2√3) | proofs/R9-V1-statement.md (c) | L2_AUDITED, suggested category 3, not formalized. The proof is not reproduced, and no proof here uses it |
 
@@ -177,11 +177,11 @@ No step of the proofs was left out, and no PROOF-ISSUE was found in the source p
 
 ## Repair round 1 after the internal audit (2026-11-29)
 
-**None of these corrections has been reviewed yet.** The audit covered version `661e5330` (commit 3a2228b) and returned MINOR_FIX. It reported no mathematical gap in the printed proofs of Theorems C and D, Corollary `cor:twothirds` and Remark `rem:no-extension`. It was not a blind derivation: the auditor had seen the theorem statements and the status of the source proofs. No theorem statement changed in this round, and no new mathematics was added. The only changes inside proofs are the wording changes in item 10.
+**A fresh reviewer reviewed these corrections (`audit3/`; verdict MINOR_FIX); see "Repair round 2".** The audit covered version `661e5330` (commit 3a2228b) and returned MINOR_FIX. It reported no mathematical gap in the printed proofs of Theorems C and D, Corollary `cor:twothirds` and Remark `rem:no-extension`. It was not a blind derivation: the auditor had seen the theorem statements and the status of the source proofs. No theorem statement changed in this round, and no new mathematics was added. The only changes inside proofs are the wording changes in item 10.
 
 | Item | Correction in `paper_draft.tex` |
 |---|---|
-| 1 | Categories of Theorems A, C and D(i), of `cor:twothirds` and of κ_\* reworded (end of Subsection 1.1, and "Classification" in the scope section). The suggestions in the search reports are now described as suggestions that have not been adopted or are incomplete. For Theorem A, the entry in the node table is quoted. Theorem B is unchanged (1 or 5, undetermined). The README agrees. |
+| 1 | Categories of Theorems A, C and D(i), of `cor:twothirds` and of κ_\* reworded (end of Subsection 1.1, and "Classification" in the scope section). For D(i), the search report's suggestion is described as not adopted. For Theorem C, its suggestion is quoted, and the text says that the literature check is incomplete. For Theorem A, the entry in the node table (not a search report) is quoted, and the text says the same. Theorem B is unchanged (1 or 5, undetermined). The README agrees. |
 | 2 | Stewart 1981: what the paper may contain is stated more broadly (Subsection 1.1 and the TODO comment; also in the README). |
 | 3 | The description of the 2026-11-28 audit was rewritten (scope section, "Parts checked only internally"). It no longer says that the audit found NEW-5 correct. The README agrees. The coordinator then replaced the printed labels NEW-1 to NEW-5, which readers can't look up, with references to the items themselves. |
 | 4 | "What is not claimed" and "Nothing about π or e+π" now refer only to π and e+π. |
@@ -192,11 +192,20 @@ No step of the proofs was left out, and no PROOF-ISSUE was found in the source p
 | 9 | **Applied by the coordinator with different wording.** The auditor's sentence was too broad: the deduction of c\*(α) ≥ 1/4 and the comparison of the two definitions of θ_n are not in the summary in [D5]. The text now says that only the descriptions of KL's Theorem 1 and of the works of Larcher, BDS and Stewart repeat that summary, and that the other two points are added here. |
 | 10 | "Defect": μ_j is now called the defect at j (Section 8, Step 2); the title of Step 2 in Section 9 now says "infinitely many n with m_n ≠ 0"; Remark `rem:no-extension` refers to the meaning in Section 9. |
 | 11 | Scope item "Not audited in this version" renamed "Internal audit of this version", and its description of the audit replaced. The sentence about Theorem D(iii) now says "no audit separate from the audit of this version". The comments on NEW-6 to NEW-14 and the TODO comment were updated. The README agrees. |
-| Optional | `rem:no-extension` cites (F3) for uniqueness. The audit record of R9-V1 is given in full (Subsection 1.1). The list of sources not searched or not obtained is marked as incomplete. The Larcher entry names research.jku.at. The scope section repeats that the check of Step 6 in the audit for D(i) was not fully blind. The comments on NEW-1, NEW-2 and NEW-4, and the comment introducing NEW-1 to NEW-5, agree with the text. |
+| Optional | `rem:no-extension` cites (F3) for uniqueness. Both audits of R9-V1 are now summarised (Subsection 1.1). The list of sources not searched or not obtained is marked as incomplete. The Larcher entry names research.jku.at. The scope section repeats that the check of Step 6 in the audit for D(i) was not fully blind. The comments on NEW-1, NEW-2 and NEW-4, and the comment introducing NEW-1 to NEW-5, agree with the text. |
 
 **Sections 2–7.** The only change is the comment on NEW-1 in Section 2 ("not audited" → "audit status: Section sec:scope"), which is not printed. Everything printed in Sections 2–7 is unchanged.
 
-**Use of "defect" elsewhere.** The numerics subsection still says "finitely supported defect patterns". Here "defect" means the integers m_n used by the script, not the meaning in Section 8 or Section 9. This older text was left unchanged (coordinator's decision), because the script's m_n need not come from nearest integers.
+**Use of "defect" elsewhere.** Round 1 left the older phrase "finitely supported defect patterns" in the numerics subsection. There, the script's defects are integer perturbations of the recurrence in (F1), not defects in the sense of Section 8 or 9. The text now says this.
+
+## Repair round 2 after the review of round 1 (2026-11-29)
+
+A fresh reviewer (`audit3/review.md`, verdict MINOR_FIX) checked all 43 changes between versions `661e5330` and `1f890d31` and reported no mathematical problem. This was a review of the changes, not a new audit of the proofs.
+
+- **Paper:** the coordinator applied the reviewer's replacements R1-R4, O1 and O2 exactly. A script confirmed that the result (sha256 prefix `889c46bb`) is byte-identical to the file that `audit3/a3_proposed.py` makes from version `1f890d31`. They correct the description of the audits, define the script's "defects" in the numerics subsection, and make the sentence on (U3)/(U4) in Lean and the sentence on Stewart more precise.
+- **README:** the coordinator made the changes in R5, R6 and O4 and wrote this section.
+- **Not reviewed:** the paper's new wording was written by the reviewer, and nobody else has reviewed it. No one has reviewed the README changes. No theorem statement or proof changed in this round.
+- **Suggestions not applied:** O3, O5 and O6. O5 would add that the script checks in the 2026-11-29 audit are category 4 and that the order of its work is self-reported; both are true, and both are in PLAN_GRAPH.md.
 
 ## Earlier material: NEW-1 to NEW-5
 
@@ -206,7 +215,7 @@ No step of the proofs was left out, and no PROOF-ISSUE was found in the source p
 - **NEW-4** Example `ex:e`: c\*(e)=1, **conditional** on the classical expansion e=[2;1,2,1,1,4,1,1,6,…] (not proved here; source not verified).
 - **NEW-5** Two editorial additions requested by the v2 audit (D(m,−1)=q_m in Lemma D3; "for k=1 the sum is empty" in (d3)) and Remark `rem:lean-route` (comparison with the Lean proof route, from formal/R6_S2_blueprint.md §7.3).
 
-**Audit status.** NEW-1 to NEW-5 were covered by one isolated internal audit on 2026-11-28 (`audit_*`; verdict MINOR_FIX; changes made afterwards). It is recorded as finding NEW-1 to NEW-4 correct (Example `ex:e` as a conditional statement). No such finding is recorded for NEW-5 (Remark `rem:lean-route` and the two editorial additions). There has been no external review. The comments in the `.tex` file that still said "not audited" now refer to the scope section.
+**Audit status.** NEW-1 to NEW-5 were covered by one isolated internal audit on 2026-11-28 (scripts and outputs: `audit_*`; changes made afterwards). The verdict, MINOR_FIX, is in `logs/ledger/ledger-R6.jsonl`, not in those files. The auditor's report is not in the repository. Since commit 7a68b8a, this README has said that the audit found NEW-1 to NEW-4 correct (Example `ex:e` as a conditional statement). For that audit, no such finding is recorded separately for Remark `rem:W-empty` or for NEW-5 (Remark `rem:lean-route` and the two editorial additions). According to `audit2/06_notes_readme_and_old.md`, the audit of 2026-11-29 also read the passages containing NEW-1 to NEW-5 and found no gap. It re-derived the two editorial additions, but did not check `rem:lean-route` against the Lean file. There has been no external review. The comments in the `.tex` file that still said "not audited" now refer to the scope section.
 
 ## Revision after the isolated audit (2026-11-28, VERDICT MINOR_FIX) — history
 
@@ -228,7 +237,7 @@ All 14 audit items and the 3 overfull boxes reported by the Colab trial compile 
 - the NEW-5 items added to the unaudited list;
 - the overfull boxes (display for the long word, `align*` for the Lean statement, display for the axiom list).
 
-That audit is recorded as finding NEW-1 to NEW-4 correct (NEW-4 as a conditional statement). No such finding is recorded for NEW-5.
+That audit is recorded as finding NEW-1 to NEW-4 correct (NEW-4 as a conditional statement). For that audit, no such finding is recorded separately for Remark `rem:W-empty` or for NEW-5; see "Audit status" above.
 
 ## Prior art of 2026-11-28 (kept)
 

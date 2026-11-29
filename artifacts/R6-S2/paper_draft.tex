@@ -121,7 +121,7 @@ $c^*(\alpha)\ge1/\sqrt3$. A direct computation at $\alpha=\sqrt3$ and $\beta=(3-
 $c^*(\sqrt3)=1/\sqrt3$, attained, and hence $\inf_\alpha c^*(\alpha)=1/\sqrt3$ over all irrational $\alpha$. (The number
 $\sqrt3$ is not block-Hurwitz.)
 For $W=\varnothing$ the formula is consistent with the sharp value $1/4$ found in an earlier project note
-for $(e-1)/2$ in its normalisation (by a short derivation given here, checked only in one internal audit); a
+for $(e-1)/2$ in its normalisation (by a short derivation given here, checked only in internal audits); a
 finite exact computation gives $\nu((5,1,5))=5/6<1$. The four main theorems are machine-checked in Lean~4 (CI
 records, runs 46011329540, 46110437346, 46243212499 and 46258792789; builds not re-run for this draft); in
 places the Lean proofs take a different route. Nothing here bears on the irrationality of $e+\pi$ or of
@@ -270,7 +270,7 @@ block-Hurwitz number (Remark~\ref{rem:no-extension}).
 \item For $\alpha=(e-1)/2$ ($W=\varnothing$), Theorem~\ref{thm:A} gives $c^*(\alpha)=1$. Combined with
 $j\theta_j\to1/4$ this yields $\inf_{z\notin\Z+\Z\frac{e+1}2}\limsup_j j\dist{Q_jz}=1/4$, attained, which is
 the value $\kappa=1/4$ of \cite{D5} (Proposition~\ref{prop:W-empty}; this derivation was written for this draft and
-has been checked only in one internal audit).
+has been checked only in internal audits).
 \item Granting the classical expansion $e=[2;1,2,1,1,4,1,1,6,\dots]$ (not proved here; original source not
 verified), $e$ is block-Hurwitz with $W=(1,1)$ and $c^*(e)=1$ (Example~\ref{ex:e}; conditional).
 \item A finite exact computation (category~4 in the project's classification) gives $\nu((5,1,5))=5/6<1$,
@@ -347,7 +347,7 @@ attributes to Theorem~3 of Stewart \cite{Stewart} a criterion for $\beta\in\Z\al
 $\dist{q_n\beta}$ and $\theta_n$, for $\alpha$ with bounded partial quotients. We know this theorem only
 third-hand (Stewart's theorem as reported in \cite{KL}, as reported in project notes). The full text of
 \cite{Stewart} was not obtained, and Remark~3 of \cite{KL} was not re-checked in the searches described here. The
-paper may contain stronger lower bounds (possibly as large as, or larger than, $1/\sqrt3$), results for general
+paper may contain stronger lower bounds for $\KL_\alpha(\beta)$ (possibly as large as, or larger than, $1/\sqrt3$), results for general
 $\alpha$, or statements about optimality; we could not determine this. For this reason we make no comparison between the bound of
 Theorem~\ref{thm:D}(i) and earlier lower bounds.
 % SRC: logs/evidence/Q-R3-01_stewart.md (third-hand). The formula of the criterion and anything derived from
@@ -2113,7 +2113,8 @@ the table; all passed.
 $\alpha_W=[0;A_1,W,A_2,W,\dots]$ with $A_k=10k$, $k\le45$, a truncation of the construction of
 Lemma~\ref{lem:S1}(d) along a minimising walk gives $\max R_n$ over blocks $25$--$40$ close to the predicted $\nu(W)$
 (e.g.\ $0.83311$ against $5/6$ for $W=(5,1,5)$), and random and hill-climbing searches over finitely supported
-defect patterns found no value below $\nu(W)-0.02$ for the $11$ words tested.
+integer perturbations of the recurrence in (F1) (the script calls them defects; this is not the meaning of
+``defect'' in Section~\ref{sec:thmC} or~\ref{sec:thmD}) found no value below $\nu(W)-0.02$ for the $11$ words tested.
 \end{itemize}
 Under the correctness of these computations, Theorem~\ref{thm:A} gives $c^*(\alpha)=5/6$ for every block-Hurwitz
 $\alpha$ with $W=(5,1,5)$, so $c^*$ is not constant on the block-Hurwitz class. No such value is formalized
@@ -2260,8 +2261,8 @@ bound for $\kappa_*$ are not stated as Lean theorems; each bound is proved separ
 Sections~\ref{sec:thmD} and~\ref{sec:sqrt3} was translated from the source proofs, and Lean checks neither the
 translation nor Remark~\ref{rem:no-extension}. Some details are organised differently in Lean. For example, some
 facts of Step~1 of Section~\ref{sec:thmD} come from the modules for Theorem~\ref{thm:A}; (U1) and (U2) are proved
-in \texttt{R8U5Lower} (\texttt{abs\_eps\_rec}, \texttt{q\_mul\_abs\_eps}), and the counterpart of (U3) is in
-\texttt{R8U5Local} (\texttt{Sys.params}, \texttt{Sys.S\_eq}). Also,
+in \texttt{R8U5Lower} (\texttt{abs\_eps\_rec}, \texttt{q\_mul\_abs\_eps}), and \texttt{R8U5Local} has the formula for $\theta_n$ in (U3) in product form (\texttt{Sys.params}) and
+the sum in (U4) (\texttt{Sys.S\_eq}), but no separate formulas for $\theta_{n\pm1}$. Also,
 the norms and residues of Section~\ref{sec:sqrt3} are proved by one induction on blocks of four indices.
 \item The conversion described in Subsection~\ref{subsec:prior} (project note \texttt{proofs/R9-V1.md}) is not
 formalized, and nothing from \cite{AK} is formalized.
@@ -2294,7 +2295,7 @@ treated in Theorem~\ref{thm:A} and Corollary~\ref{cor:twothirds}. These results 
 alternating block words (e.g.\ the expansions of $e^{2/m}$) or bounded-type $\alpha$. Theorem~\ref{thm:D}(i)
 covers every irrational $\alpha$, but apart from $\alpha=\sqrt3$ it does not give the value of $c^*(\alpha)$.
 % NEW-14 (audit status: Section sec:scope): the changes to the item above, the next four items, and the changes in the items
-% "Classification", "Internal audit of this version" and "Comparisons with the literature".
+% "Classification", "Internal audit of the text added on 29 November" and "Comparisons with the literature".
 \item \textbf{The infimum of $\nu(W)$ over all words.} The current bounds are
 $2/3\le\inf_W\nu(W)\le149729481594/215600073119\approx0.694478$. The lower bound is Theorem~\ref{thm:C}(ii), and
 it is not strict for the infimum. The upper bound comes from one vertex cost, computed exactly from the
@@ -2334,18 +2335,25 @@ reproduction of \cite[Theorem~1]{D5}). The numerical values: category 4. Example
 Remark~\ref{rem:W-empty}, Example~\ref{ex:e}, Remark~\ref{rem:lean-route}, and the two editorial additions in
 Lemma~\ref{lem:D}(D3) (the value $D(m,-1)=q_m$) and in step (d3) of Subsection~\ref{subsec:d} (the sum is empty for
 $k=1$) were written for this draft; they were covered by one isolated internal audit on 2026-11-28
-(artifacts/R6-S2/audit\_*; verdict MINOR\_FIX; changes made afterwards). It is recorded as finding Remark~\ref{rem:theta-conv},
-Example~\ref{ex:calib}, Proposition~\ref{prop:W-empty} and Example~\ref{ex:e} correct (the last as a
-conditional statement). No such finding is recorded separately for Remark~\ref{rem:W-empty}, or for
-Remark~\ref{rem:lean-route} and the two editorial additions. There has been no external review. Example~\ref{ex:e} is conditional on an expansion not proved here.
+(scripts and outputs in artifacts/R6-S2/audit\_*; changes made afterwards). The verdict, MINOR\_FIX, is recorded in
+the project ledger, not in those files. The auditor's report is not in the repository; the drafting agent's
+README says that the audit found Remark~\ref{rem:theta-conv}, Example~\ref{ex:calib},
+Proposition~\ref{prop:W-empty} and Example~\ref{ex:e} correct (the last as a conditional statement). For that
+audit, no such finding is recorded separately for Remark~\ref{rem:W-empty}, or for Remark~\ref{rem:lean-route} and
+the two editorial additions. According to its notes, the audit of 29 November (next item) also read the passages
+that contain all of these and found no gap. It re-derived the two editorial additions, but did not check
+Remark~\ref{rem:lean-route} against the Lean file. There has been no external review. Example~\ref{ex:e} is conditional on an expansion not proved here.
 % NEW-6 to NEW-14: the item below.
-\item \textbf{Internal audit of this version.} The text added on 29 November 2026 is the
+\item \textbf{Internal audit of the text added on 29 November.} The text added on 29 November 2026 is the
 statements and proofs of Theorems~\ref{thm:C} and~\ref{thm:D} and of Corollary~\ref{cor:twothirds}
 (Sections~\ref{sec:thmC}--\ref{sec:sqrt3}, including Subsection~\ref{subsec:combine} and
 Remark~\ref{rem:no-extension}), and the changes to the abstract, the introduction (including
 Subsection~\ref{subsec:prior}), Subsection~\ref{subsec:numerics}, Section~\ref{sec:lean}, this section and the
-bibliography. This text was covered by one isolated internal audit on 29 November 2026 (artifacts/R6-S2/audit2;
-verdict MINOR\_FIX). The audit found no mathematical gap in the printed proofs. It was not a blind derivation: the
+bibliography. An earlier version of this text (sha256 prefix \texttt{661e5330}) was covered by one isolated internal
+audit on 29 November 2026 (notes and scripts in artifacts/R6-S2/audit2). The verdict, MINOR\_FIX, comes from the
+auditor's report and is recorded in the project ledger; the notes do not state it. The audit found no mathematical
+gap in the printed proofs of Theorems~\ref{thm:C} and~\ref{thm:D}, Corollary~\ref{cor:twothirds} and
+Remark~\ref{rem:no-extension}. It was not a blind derivation: the
 auditor had seen the theorem statements and the status of the source proofs. The corrections made after the
 audit, and any review of them, are recorded in artifacts/R6-S2/README.md. There has been no external review.
 This does not change
@@ -2353,7 +2361,7 @@ the status of the source proofs. The source proofs of Theorem~\ref{thm:C}, Theor
 Theorem~\ref{thm:D}(ii) each passed an isolated internal audit (L2; in the audit for part (i), the check of Step~6
 was not fully blind), and all three results have been formalized
 (L3), with the limits stated in Section~\ref{sec:lean}. Theorem~\ref{thm:D}(iii) is a direct combination; it had
-no audit separate from the audit of this version, but it is formalized (\texttt{cstarReal\_sqrt3}, \texttt{cstarReal\_sqrt3\_attained},
+no audit separate from the audit of 29 November described above, but it is formalized (\texttt{cstarReal\_sqrt3}, \texttt{cstarReal\_sqrt3\_attained},
 \texttt{kappaStar\_eq} and \texttt{kappaStar\_attained\_sqrt3}).
 \item \textbf{Comparisons with the literature rest on negative searches.} The cases $W=\varnothing$ and
 $\alpha=e$ are special cases of \cite{P2} and \cite{P2E}. For general $W$, the formula, $\nu(W)$, the examples with

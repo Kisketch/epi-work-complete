@@ -1,0 +1,22 @@
+sha256 current: 1f890d31ee3a0ce3fe419513e773fbd35898adf0794d312e42f2c76e60c4832c
+sha256 3a2228b: 661e5330673b4c3cd197b1902ea49badf959c8faec71b891c130e1072150457e
+lines old/new: 2421 2448  difflib non-equal blocks: 43
+comment-only blocks: 20  printed blocks: 23
+blocks in Sections 2-7: [(500, 'comment')]
+statement environments old/new: 20 20  identical (comments stripped): True
+old line of rem:theta-conv 499 inside audit2/06 ranges: True
+old line of rem:lean-route 1052 inside audit2/06 ranges: True
+old line of ex:calib 1974 inside audit2/06 ranges: True
+old line of prop:W-empty 1995 inside audit2/06 ranges: True
+old line of rem:W-empty 2029 inside audit2/06 ranges: True
+old line of ex:e 2038 inside audit2/06 ranges: True
+old lines with 'this involves': [634] [True]
+old lines with 'sum is empty': [926, 2319] [True, False]
+audit2/06 says: ['Old proofs: read line by line 463-765, 799-1131, 1974-2048 (byte-identical to 7b86f4e except \\allowbreak): no gap found; NEW-5 maths', ' (D(m,-1)=q_m; empty sum for k=1) re-derived ok. Old STATEMENTS compared with R6-S2.md 0.1-0.3 and R6-S7-mstar.md: same.', ' NOT compared line by line with the rest of R6-S2.md / R6-S7-mstar.md. rem:lean-route not checked against R6S2Main.lean.']
+verdict-like strings in artifacts/R6-S2/audit_* : []
+verdict-like strings in artifacts/R6-S2/audit2/* : [('05_notes_sources_lit.md', 10, 'O: R9-V1 two audits (1st MINOR_FIX); Larcher "record page of the author\'s university" = research.jku.at; non-exhaustive list; rem:no-ext (F3).'), ('05_notes_sources_lit.md', 18, 'F4 garbled audit sentence l.2320 ("no external review, which found them correct"); also ledger: audit verdict MINOR_FIX, 14 items, fixed.')]
+current | errors: 0 | LaTeX warnings: 0 | undefined: 0 | multiply: 0 | Overfull: 0 | Underfull: 12 (hbox 10, vbox 2) | pages: ['36']
+   underfull at: [('2074--2078', ''), ('2099--2105', ''), ('2207--2215', ''), ('2207--2215', ''), ('2223--2226', ''), ('', 'has occurred while \\output is active []'), ('', 'has occurred while \\output is active []'), ('2431--2435', ''), ('2436--2440', ''), ('2436--2440', ''), ('2436--2440', ''), ('2436--2440', '')]
+old 661e5330 | errors: 0 | LaTeX warnings: 0 | undefined: 0 | multiply: 0 | Overfull: 0 | Underfull: 10 (hbox 10, vbox 0) | pages: ['36']
+   underfull at: [('2064--2068', ''), ('2089--2095', ''), ('2197--2205', ''), ('2197--2205', ''), ('2213--2216', ''), ('2404--2408', ''), ('2409--2413', ''), ('2409--2413', ''), ('2409--2413', ''), ('2409--2413', '')]
+COMPLETED a1_checks
