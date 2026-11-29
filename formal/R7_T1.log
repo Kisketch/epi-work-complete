@@ -151,3 +151,5 @@ BH, alpha, q, theta, dist0: not unfolded again here; their alignment rests on th
 - No GitHub CI run exists for these files (no run number). The new modules match the lakefile glob
   "EpiFormal.+", so the next CI full build will compile them. AuditR7T1.lean is not in the siege
   axiom gate yet (workflow not modified, by instruction).
+
+CI build of record: GitHub Actions run 46243212499 (PR #12, head 866f9d6, lean-audit.yml), conclusion success; full lake build 9401 jobs; all 14 R7T1 gate theorems exactly [propext, Classical.choice, Quot.sound]; SIEGE AXIOM GATE PASSED. Merged to main as b62644d.
