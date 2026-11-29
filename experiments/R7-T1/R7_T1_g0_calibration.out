@@ -1,0 +1,110 @@
+(1) PLAN_GRAPH R7.4 T6 recorded values
+  T6     W=(5, 1, 5) K=35 expect=5/6 B=5/6 A=5/6 witness_B=5 OK
+  T6     W=(3, 1, 3) K=15 expect=3/4 B=3/4 A=3/4 witness_B=3 OK
+  T6     W=(5, 1, 1, 1, 5) K=96 expect=12/17 B=12/17 A=12/17 witness_B=12 OK
+  T6     W=(2, 5, 1, 1, 1, 5, 1, 2, 1) K=947 expect=26/37 B=26/37 A=26/37 witness_B=54 OK
+  T6     W=(2, 5, 1, 2, 2, 1, 5, 1, 1, 1, 5, 1, 2, 3, 12, 1) K=2000256 expect=891/1270 B=891/1270 A=891/1270 witness_B=1782 OK
+(2) T1b families parsed from experiments/R6-S2/R6_R6-S2_T1b_structure.out
+  T1b    W=(1, 1, 1, 1, 1) K=8 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(2, 1, 1, 1, 2) K=21 expect=7/8 B=7/8 A=7/8 witness_B=7 OK
+  T1b    W=(3, 1, 1, 1, 3) K=40 expect=16/21 B=16/21 A=16/21 witness_B=8 OK
+  T1b    W=(4, 1, 1, 1, 4) K=65 expect=5/7 B=5/7 A=5/7 witness_B=10 OK
+  T1b    W=(5, 1, 1, 1, 5) K=96 expect=12/17 B=12/17 A=12/17 witness_B=12 OK
+  T1b    W=(6, 1, 1, 1, 6) K=133 expect=5/7 B=5/7 A=5/7 witness_B=14 OK
+  T1b    W=(7, 1, 1, 1, 7) K=176 expect=3/4 B=3/4 A=3/4 witness_B=16 OK
+  T1b    W=(8, 1, 1, 1, 8) K=225 expect=7/9 B=7/9 A=7/9 witness_B=18 OK
+  T1b    W=(9, 1, 1, 1, 9) K=280 expect=4/5 B=4/5 A=4/5 witness_B=20 OK
+  T1b    W=(10, 1, 1, 1, 10) K=341 expect=9/11 B=9/11 A=9/11 witness_B=22 OK
+  T1b    W=(11, 1, 1, 1, 11) K=408 expect=5/6 B=5/6 A=5/6 witness_B=24 OK
+  T1b    W=(12, 1, 1, 1, 12) K=481 expect=11/13 B=11/13 A=11/13 witness_B=26 OK
+  T1b    W=(16, 1, 1, 1, 16) K=833 expect=15/17 B=15/17 A=15/17 witness_B=34 OK
+  T1b    W=(20, 1, 1, 1, 20) K=1281 expect=19/21 B=19/21 A=19/21 witness_B=42 OK
+  T1b    W=(25, 1, 1, 1, 25) K=1976 expect=12/13 B=12/13 A=12/13 witness_B=52 OK
+  T1b    W=(30, 1, 1, 1, 30) K=2821 expect=29/31 B=29/31 A=29/31 witness_B=62 OK
+  T1b    W=(40, 1, 1, 1, 40) K=4961 expect=39/41 B=39/41 A=39/41 witness_B=82 OK
+  T1b    W=(1, 1, 1) K=3 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(2, 1, 2) K=8 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(3, 1, 3) K=15 expect=3/4 B=3/4 A=3/4 witness_B=3 OK
+  T1b    W=(4, 1, 4) K=24 expect=4/5 B=4/5 A=4/5 witness_B=4 OK
+  T1b    W=(5, 1, 5) K=35 expect=5/6 B=5/6 A=5/6 witness_B=5 OK
+  T1b    W=(6, 1, 6) K=48 expect=6/7 B=6/7 A=6/7 witness_B=6 OK
+  T1b    W=(7, 1, 7) K=63 expect=7/8 B=7/8 A=7/8 witness_B=7 OK
+  T1b    W=(8, 1, 8) K=80 expect=8/9 B=8/9 A=8/9 witness_B=8 OK
+  T1b    W=(9, 1, 9) K=99 expect=9/10 B=9/10 A=9/10 witness_B=9 OK
+  T1b    W=(10, 1, 10) K=120 expect=10/11 B=10/11 A=10/11 witness_B=10 OK
+  T1b    W=(11, 1, 11) K=143 expect=11/12 B=11/12 A=11/12 witness_B=11 OK
+  T1b    W=(12, 1, 12) K=168 expect=12/13 B=12/13 A=12/13 witness_B=12 OK
+  T1b    W=(16, 1, 16) K=288 expect=16/17 B=16/17 A=16/17 witness_B=16 OK
+  T1b    W=(20, 1, 20) K=440 expect=20/21 B=20/21 A=20/21 witness_B=20 OK
+  T1b    W=(25, 1, 25) K=675 expect=25/26 B=25/26 A=25/26 witness_B=25 OK
+  T1b    W=(30, 1, 30) K=960 expect=30/31 B=30/31 A=30/31 witness_B=30 OK
+  T1b    W=(40, 1, 40) K=1680 expect=40/41 B=40/41 A=40/41 witness_B=40 OK
+  T1b    W=(1, 1) K=2 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(2, 2) K=5 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(3, 3) K=10 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(4, 4) K=17 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(5, 5) K=26 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(6, 6) K=37 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(7, 7) K=50 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(8, 8) K=65 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(9, 9) K=82 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(10, 10) K=101 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(11, 11) K=122 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(12, 12) K=145 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(16, 16) K=257 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(20, 20) K=401 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(25, 25) K=626 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(30, 30) K=901 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(40, 40) K=1601 expect=1 B=1 A=1 witness_B=1 OK
+  T1b    W=(1, 1, 1, 1, 1, 1, 1) K=21 expect=7/8 B=7/8 A=7/8 witness_B=7 OK
+  T1b    W=(2, 1, 1, 1, 1, 1, 2) K=55 expect=7/8 B=7/8 A=7/8 witness_B=7 OK
+  T1b    W=(3, 1, 1, 1, 1, 1, 3) K=105 expect=6/7 B=6/7 A=6/7 witness_B=21 OK
+  T1b    W=(4, 1, 1, 1, 1, 1, 4) K=171 expect=79/92 B=79/92 A=79/92 witness_B=4 OK
+  T1b    W=(5, 1, 1, 1, 1, 1, 5) K=253 expect=5/6 B=5/6 A=5/6 witness_B=5 OK
+  T1b    W=(6, 1, 1, 1, 1, 1, 6) K=351 expect=6/7 B=6/7 A=6/7 witness_B=6 OK
+  T1b    W=(7, 1, 1, 1, 1, 1, 7) K=465 expect=7/8 B=7/8 A=7/8 witness_B=7 OK
+  T1b    W=(8, 1, 1, 1, 1, 1, 8) K=595 expect=61/69 B=61/69 A=61/69 witness_B=44 OK
+  T1b    W=(9, 1, 1, 1, 1, 1, 9) K=741 expect=68/77 B=68/77 A=68/77 witness_B=49 OK
+  T1b    W=(10, 1, 1, 1, 1, 1, 10) K=903 expect=15/17 B=15/17 A=15/17 witness_B=54 OK
+  T1b    W=(11, 1, 1, 1, 1, 1, 11) K=1081 expect=373/420 B=373/420 A=373/420 witness_B=59 OK
+  T1b    W=(12, 1, 1, 1, 1, 1, 12) K=1275 expect=443/494 B=443/494 A=443/494 witness_B=64 OK
+  T1b    W=(16, 1, 1, 1, 1, 1, 16) K=2211 expect=783/850 B=783/850 A=783/850 witness_B=84 OK
+  T1b    W=(20, 1, 1, 1, 1, 1, 20) K=3403 expect=1219/1302 B=1219/1302 A=1219/1302 witness_B=104 OK
+  T1b    W=(25, 1, 1, 1, 1, 1, 25) K=5253 expect=1899/2002 B=1899/2002 A=1899/2002 witness_B=129 OK
+  T1b    W=(30, 1, 1, 1, 1, 1, 30) K=7503 expect=2729/2852 B=2729/2852 A=2729/2852 witness_B=154 OK
+  T1b    W=(40, 1, 1, 1, 1, 1, 40) K=13203 expect=4839/5002 B=4839/5002 A=4839/5002 witness_B=204 OK
+  family entries checked: 68
+(3) nu = 1 words
+  one    W=() K=1 expect=1 B=1 A=1 witness_B=None OK
+  one    W=(1,) K=1 expect=1 B=1 A=1 witness_B=None OK
+  one    W=(1, 1) K=2 expect=1 B=1 A=1 witness_B=1 OK
+  one    W=(2,) K=2 expect=1 B=1 A=1 witness_B=1 OK
+  one    W=(1, 1, 1) K=3 expect=1 B=1 A=1 witness_B=1 OK
+  one    W=(2, 3) K=7 expect=1 B=1 A=1 witness_B=1 OK
+(4) all-ones l=2..24 parsed from experiments/R6-S2/audit_S7_check.out
+  ones   W=(1, 1) K=2 expect=1 B=1 A=1 witness_B=1 OK
+  ones   W=(1, 1, 1) K=3 expect=1 B=1 A=1 witness_B=1 OK
+  ones   W=(1, 1, 1, 1) K=5 expect=1 B=1 A=1 witness_B=1 OK
+  ones   W=(1, 1, 1, 1, 1) K=8 expect=1 B=1 A=1 witness_B=1 OK
+  ones   W=(1, 1, 1, 1, 1, 1) K=13 expect=1 B=1 A=1 witness_B=1 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1) K=21 expect=7/8 B=7/8 A=7/8 witness_B=7 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1) K=34 expect=7/8 B=7/8 A=7/8 witness_B=7 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1) K=55 expect=7/8 B=7/8 A=7/8 witness_B=7 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=89 expect=7/8 B=7/8 A=7/8 witness_B=7 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=144 expect=6/7 B=6/7 A=6/7 witness_B=18 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=233 expect=6/7 B=6/7 A=6/7 witness_B=18 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=377 expect=6/7 B=6/7 A=6/7 witness_B=18 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=610 expect=6/7 B=6/7 A=6/7 witness_B=18 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=987 expect=47/55 B=47/55 A=47/55 witness_B=47 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=1597 expect=47/55 B=47/55 A=47/55 witness_B=47 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=2584 expect=47/55 B=47/55 A=47/55 witness_B=47 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=4181 expect=47/55 B=47/55 A=47/55 witness_B=47 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=6765 expect=41/48 B=41/48 A=41/48 witness_B=123 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=10946 expect=41/48 B=41/48 A=41/48 witness_B=123 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=17711 expect=41/48 B=41/48 A=41/48 witness_B=123 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=28657 expect=41/48 B=41/48 A=41/48 witness_B=123 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=46368 expect=322/377 B=322/377 A=322/377 witness_B=322 OK
+  ones   W=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) K=75025 expect=322/377 B=322/377 A=322/377 witness_B=322 OK
+(5) nu by the closed-walk definition (r7_cert.nu_graph) vs min(1,m*_B), all words letters<=6, len<=7, K<=90
+  words=2322 mismatches=0
+g0 RESULT: PASS (fails=0); elapsed 12.7s

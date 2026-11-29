@@ -1,0 +1,6 @@
+(1) canonical top-100 == file: True; first 50 equal: True; in canonical50 not file50: []
+(2) restart k=0: B calls=92751 distinct(hash)=92751 distinct K<=2e6: 57 (sum K=14786940) peakRSS=81MB best=333/479 (~0.6951983)
+(2) restart k=40: B calls=92768 distinct(hash)=92768 distinct K<=2e6: 3 (sum K=2507020) peakRSS=81MB best=333/479 (~0.6951983)
+(2) restart k=18: B calls=92980 distinct(hash)=92980 distinct K<=2e6: 0 (sum K=0) peakRSS=82MB best=278594464220685262022011247285/400780104791532887613354244191 (~0.6951305)
+(2) restart k=4: B calls=92791 distinct(hash)=92791 distinct K<=2e6: 1 (sum K=1677716) peakRSS=81MB best=333/479 (~0.6951983)
+elapsed 112.6s
