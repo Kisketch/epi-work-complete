@@ -1,0 +1,6 @@
+cases: 1084 | coefficient = beta^k Psi(k)/k!: 1084 | denominator lower bound: 1084
+D_k(VF)|D_k(F) and D_k(Gt)|lcm: 1084 | denominator | D_k(VF)D_k(Gt): 1084
+Psi(k)=0 at: [('1', (1, -1), 1), ('6', (1, -1), 6)]
+NEG beta^{+j} in Psi detected: 534 | NEG D_k(F)|D_k(VF) fails: 1061 | NEG denominator | D_k(Gt) alone fails: 1044
+(k log k - log D_k(F))/k at last k, 12 examples: [0.914, 0.949, 0.922, 0.473, 0.482, 0.418, 0.593, 0.596, 0.557, 2.127, 2.069, 2.011]
+NEG U=0 (F=-log(1-z)): same quantity at k=90: 3.506 ; k=10: 1.519

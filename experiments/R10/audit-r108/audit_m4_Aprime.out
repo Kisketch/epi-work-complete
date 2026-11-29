@@ -1,0 +1,11 @@
+[A] prod_{k=1}^{n-1}|1-zeta^k| = n for 2<=n<=120, failures: []
+[A] primitive conjugates: Phi_n(1)=exp(Lambda(n)), failures: []
+[A] NEG claim primitive product = n: fails for 89 of 119 values of n
+[B] P_jQ_{j-1}-Q_jP_{j-1} = (-1)^{j-1}*2 (equivalent to Q_jJ_{j-1}+Q_{j-1}J_j=2), j<400: True ; NEG with 1 instead of 2: False
+[C] R10-A' exact/interval tests: {'cases': 84, 'intfail': 0, 'noD_coef': 4, 'noD_X0': 3, 'bX': 0, 'bL': 0, 'bj': 0, 'hyp': 0, 'hyp_bad': 0, 'nonzero': 84, 'tight_neg': 216, 'Sn0': 54}
+    intfail,bX,bL,bj,hyp_bad must be 0. noD_coef/noD_X0 = cases where D is really needed (neg. control: omit D).
+    tight_neg = embeddings where replacing (M-d)! by (M-d+3)! is false (neg. control).
+    hyp = cases meeting the final size hypothesis; if 0, the final implication is NOT tested (proof only).
+[D] n=5: formal norm prod(A^s+B^s x+C^s y): non-rational coeffs 0; product of remainders (y -> k_s y, since log zeta^k = k*tau): 9 of 15; trace coeff of tau rational: False
+[D] n=7: formal norm prod(A^s+B^s x+C^s y): non-rational coeffs 0; product of remainders (y -> k_s y, since log zeta^k = k*tau): 20 of 28; trace coeff of tau rational: False
+[D] n=8: formal norm prod(A^s+B^s x+C^s y): non-rational coeffs 0; product of remainders (y -> k_s y, since log zeta^k = k*tau): 8 of 15; trace coeff of tau rational: False

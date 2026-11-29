@@ -1,0 +1,6 @@
+(a) coefficients k=1..60 agree: True | NEG Im((1+i)^k) agrees: False
+(b) ODE coefficients vanish: True | NEG with 3F' instead of 2F': False
+    size and lcm(1..k) denominators: True
+(c) N=1..60: |pi-F(N)|<=4e^-N/N failures: 0 | NEG constant 2 violated: 26
+    |(pi-F)N e^N/(2 sqrt2) - sin(N+pi/4)| <= sqrt2/N failures: 0 | NEG 1/(20N) violated: 56 | NEG phase 0 violated: 55
+(d) N=1..5000: pairs with max |sin| < sin(1/2): 0 | NEG threshold sin(1.4) fails for 3900 pairs
