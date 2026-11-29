@@ -1,0 +1,31 @@
+[ok] POS a_0=1, a_odd=1, a_even>=2 = 2 for n<=60: evaluated to True
+first (n, p_n, q_n): [(-1, 1, 0), (0, 1, 1), (1, 2, 1), (2, 5, 3), (3, 7, 4), (4, 19, 11), (5, 26, 15), (6, 71, 41)]
+[ok] POS theta*tau=1, theta^2=4theta-1, tau^2=4tau-1, (sqrt3-1)^2=2tau: evaluated to True
+[ok] POS q_{2k+1}=S_{k+1}, p_{2k+1}=U_{k+1}: evaluated to True
+[ok] POS even closed forms of q_{2k}, p_{2k}: evaluated to True
+[ok] POS q_{2k}=q_{2k+1}-q_{2k-1} (k>=0, with q_{-1}=0): evaluated to True
+[ok] POS delta_n > 0: evaluated to True
+[ok] POS delta_{2k+1}=(1-tau^{2k+2})/(2sqrt3): evaluated to True
+[ok] POS delta_{2k}=(1+tau^{2k+1})/sqrt3: evaluated to True
+[ok] POS q_{2k+1}b - phi(b)theta^k = -tau^{k+1} b/(2sqrt3): evaluated to True
+[ok] POS ||q_{2k}b|| <= ||q_{2k+1}b|| + ||q_{2k-1}b||: evaluated to True
+[ok] POS beta in Lambda: ||q_n beta|| <= |u||q_n sqrt3 - p_n|: evaluated to True
+[ok] POS phi(beta0) = (1+sqrt3)/12: evaluated to True
+[ok] POS (d) on grid: evaluated to True
+[ok] POS (e) on grid, sigma=1: evaluated to True
+[ok] POS grid meets both sides of (e), sigma=1: evaluated to True
+[ok] POS (e) on grid, sigma=-1: evaluated to True
+[ok] POS grid meets both sides of (e), sigma=-1: evaluated to True
+[ok] POS theta*Lambda and tau*Lambda inside Lambda (samples): evaluated to True
+[ok] POS beta0 = 1/2 - sqrt3/6 and 2beta0 = 1 - sqrt3/3, neither in Lambda: evaluated to True
+[ok] NEG-CONTROL WRONG exponent delta_{2k+1}=(1-tau^{2k+1})/(2sqrt3): evaluated to False
+[ok] NEG-CONTROL WRONG sign delta_{2k}=(1-tau^{2k+1})/sqrt3: evaluated to False
+[ok] NEG-CONTROL WRONG index q_{2k+1}=S_k: evaluated to False
+[ok] NEG-CONTROL WRONG partial quotients (parities swapped): evaluated to False
+[ok] NEG-CONTROL WRONG phi without theta: q_{2k+1}b - (b/(2sqrt3))theta^k = -tau^{k+1}b/(2sqrt3): evaluated to False
+[ok] NEG-CONTROL WRONG sign-swapped (e): phi(b)-XI0 in Xi0 iff b+beta0 in Lambda: evaluated to False
+[ok] NEG-CONTROL WRONG claim 6*beta0 not in Lambda: evaluated to False
+[ok] NEG-CONTROL WRONG inequality ||q_{2k}b|| <= ||q_{2k+1}b||: evaluated to False
+checks: 27, as expected: 27
+scope: finite indices and finite samples only; not a proof
+PROVER_EXACT_CHECK_DONE ALL_AS_EXPECTED
