@@ -1,0 +1,153 @@
+# formal/R7_T1.log — R7-T1 (nu(W) >= 2/3; per word > 2/3) and the c* corollary: Lean 4 build and axiom audit
+# Date: 2026-11-29. Role: formalizer. Input: proofs/R7-T1.md (PASSED_L2). No PROOF-ISSUE found.
+
+## Files and SHA-256 (repo copy = formal/ copy = native copy, byte-identical)
+repo HEAD when built (the new files are uncommitted): b55c89e6d1d65d4c6a4705e3c08d137899eaf16e
+epi_formal/EpiFormal/R7T1Gap.lean   = formal/R7_T1.lean       (413 lines)  e40b1c513dd56ca1f3753e30bebc4996960a9d5bde21b579c0f7aac230139e5e
+epi_formal/EpiFormal/R7T1Cstar.lean = formal/R7_T1_cstar.lean (36 lines)  e85fd74102a2e606a2dc7d692cf090385206a67f3c10aef10d84ae163fec7ca1
+epi_formal/AuditR7T1.lean           = formal/R7_T1_audit.lean (96 lines)  f18c646efa1250a33164497615ad9a3c60ffd24d1a983d2f760d4ce93ad7f0f9
+Toolchain: Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Project  : ~/epi_native/epi_formal (native copy). Checked with cmp against the repo: lakefile.toml,
+           lake-manifest.json, lean-toolchain and R6S7Mstar, R6S2Kl, R6S2Blocks, R6S2Realize,
+           R6S2Localize, R6S2Main are byte-identical (these six are all the project modules the new
+           files depend on).
+Imports  : R7T1Gap: EpiFormal.R6S7Mstar only. R7T1Cstar: EpiFormal.R7T1Gap, EpiFormal.R6S2Main.
+
+## Statements first
+All 10 statements planned at that point (scratch/R7T1_stmt.lean, native copy only) were type-checked
+with placeholder proofs before any proof was written: `lake env lean`, exit code 0, 10 placeholder
+warnings. That file is not in the repo. propA_int, nu_ge_iff_mstar_ge (the general-threshold form of
+the equivalence) and the sanity theorems for the empty word and for BH.example11 were added later.
+The type ascription (: List ℕ) was added to sanity_propA_instance.
+
+## First compile of the core module (recorded for honesty)
+`lake env lean EpiFormal/R7T1Gap.lean` first gave exit code 1: two "simp made no progress" errors in
+core_gap (redundant `simp only` steps in the sign change). As a consequence of that failed elaboration,
+the theorems depending on core_gap listed sorryAx. Both steps were removed. No statement was changed.
+The redundant import Mathlib.Tactic.Linarith was removed afterwards. Everything below is the final version.
+
+## Build 1: lake build of the two new modules and their dependencies (NOT the full project build)
+$ cd ~/epi_native/epi_formal && timeout 580 lake build EpiFormal.R7T1Cstar
+exit code: 0
+(excerpt: the lines for the new modules and the last line; the other lines are replays of the R6 modules)
+ℹ [2003/2004] Built EpiFormal.R7T1Gap (3.0s)
+info: EpiFormal/R7T1Gap.lean:400:0: 'R7T1.local_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Gap.lean:401:0: 'R7T1.core_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Gap.lean:402:0: 'R7T1.core_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Gap.lean:403:0: 'R7T1.propA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Gap.lean:404:0: 'R7T1.propA_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Gap.lean:405:0: 'R7T1.mstar_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Gap.lean:406:0: 'R7T1.main_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Gap.lean:407:0: 'R7T1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Gap.lean:408:0: 'R7T1.main_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Gap.lean:409:0: 'R7T1.nu_ge_iff_mstar_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Gap.lean:410:0: 'R7T1.main_iff_mstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Gap.lean:411:0: 'R7T1.two_thirds_mem_lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Gap.lean:412:0: 'R7T1.sanity_propA_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Gap.lean:413:0: 'R7T1.sanity_empty_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2004/2004] Built EpiFormal.R7T1Cstar (3.7s)
+info: EpiFormal/R7T1Cstar.lean:34:0: 'R7T1.cstar_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Cstar.lean:35:0: 'R7T1.cstar_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EpiFormal/R7T1Cstar.lean:36:0: 'R7T1.sanity_cstar_example11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2004 jobs).
+
+## Build 2: lake env lean on each file (final version; full output)
+$ cd ~/epi_native/epi_formal && timeout 580 lake env lean EpiFormal/R7T1Gap.lean
+exit code: 0
+'R7T1.local_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.core_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.core_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.propA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.propA_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.mstar_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.main_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.main_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.nu_ge_iff_mstar_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.main_iff_mstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.two_thirds_mem_lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.sanity_propA_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.sanity_empty_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ cd ~/epi_native/epi_formal && timeout 580 lake env lean EpiFormal/R7T1Cstar.lean
+exit code: 0
+'R7T1.cstar_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.cstar_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.sanity_cstar_example11' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ cd ~/epi_native/epi_formal && timeout 580 lake env lean AuditR7T1.lean
+exit code: 0
+'R7T1.propA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.propA_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.main_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.main_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.mstar_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.nu_ge_iff_mstar_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.main_iff_mstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.two_thirds_mem_lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.sanity_propA_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.sanity_empty_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.cstar_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.cstar_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R7T1.sanity_cstar_example11' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+(The statement-pin examples in AuditR7T1.lean type-check: no error or warning line above.)
+
+## Axiom tiers
+- Lean core axioms: propext, Quot.sound
+- Classical whitelist: Classical.choice
+- Project-added axioms: none
+All 14 + 3 + 14 lines above are exactly [propext, Classical.choice, Quot.sound].
+
+## Scan for forbidden constructs (code and comments)
+$ grep -nE '\bsorry\b|\badmit\b|native_decide|^axiom|set_option|implemented_by|unsafe|\bextern\b|\bopaque\b|\bpartial\b' EpiFormal/R7T1Gap.lean EpiFormal/R7T1Cstar.lean AuditR7T1.lean
+no hits (grep exit code 1)
+
+## Do the pins detect replaced definitions? (mutation test, scratch copies of AuditR7T1.lean only)
+Script output (each mutant is AuditR7T1.lean with one textual replacement; exit 1 = rejected):
+M0_control_unchanged exit 0 | errors 0 | 
+M1_drop_i_instead_of_i+1 exit 1 | errors 4 | scratch/R7T1_mut.lean:48:78: error: Type mismatch
+M2_main_threshold_3/4 exit 1 | errors 1 | scratch/R7T1_mut.lean:69:69: error: Type mismatch
+M3_allTrivial_and_to_or exit 1 | errors 2 | scratch/R7T1_mut.lean:69:69: error: Type mismatch
+M4_edge_without_sigma exit 1 | errors 1 | scratch/R7T1_mut.lean:54:42: error: Application type mismatch: The argument
+M5_cost_max_to_min exit 1 | errors 2 | scratch/R7T1_mut.lean:69:69: error: Type mismatch
+M6_cstar_limsup_to_liminf exit 1 | errors 1 | scratch/R7T1_mut.lean:95:2: error: Type mismatch
+M7_simple_drop_injective exit 1 | errors 1 | scratch/R7T1_mut.lean:76:69: error: Type mismatch
+Script (run from ~/epi_native/epi_formal; it only writes scratch/R7T1_mut.lean):
+    import subprocess
+    src=open('AuditR7T1.lean',encoding='utf-8').read()
+    muts={
+     'M0_control_unchanged':None,
+     'M1_drop_i_instead_of_i+1':("(W.drop (i + 1)).reverse","(W.drop i).reverse"),
+     'M2_main_threshold_3/4':("(2 : ℝ) / 3 ≤ sInf {x : ℝ | ∃ C : R6S7.ClosedWalk W,\n","(3 : ℝ) / 4 ≤ sInf {x : ℝ | ∃ C : R6S7.ClosedWalk W,\n"),
+     'M3_allTrivial_and_to_or':("¬ (∀ i, C.vert i = 0 ∧ C.t i = 0)","¬ (∀ i, C.vert i = 0 ∨ C.t i = 0)"),
+     'M4_edge_without_sigma':("- (R6S7.sigma W : ℝ) * ((vert i).val : ℝ)","- ((vert i).val : ℝ)"),
+     'M5_cost_max_to_min':("(fun i => max ((PinV","(fun i => min ((PinV"),
+     'M6_cstar_limsup_to_liminf':("Filter.limsup","Filter.liminf"),
+     'M7_simple_drop_injective':("Function.Injective C.vert ∧\n","True ∧\n"),
+    }
+    for k,m in muts.items():
+        s=src
+        if m:
+            assert s.count(m[0])>=1,k
+            s=s.replace(*m)
+        open('scratch/R7T1_mut.lean','w',encoding='utf-8').write(s)
+        r=subprocess.run(['lake','env','lean','scratch/R7T1_mut.lean'],capture_output=True,text=True,timeout=120)
+        errs=[l for l in (r.stdout+r.stderr).splitlines() if 'error' in l]
+        print(k,'exit',r.returncode,'| errors',len(errs),'|',errs[0][:110] if errs else '')
+
+## Scope of the pins
+nu, nuSimple, costSet, costSetSimple, cost, allTrivial, vcost, vterm, cc, cc', dK: unfolded literally.
+contK: three recursion equations plus contK W = revK W.reverse. sigma: unfolded. ClosedWalk
+(a structure): pinned by its constructor and its edge field. cstar, KL, lattice: unfolded.
+BH, alpha, q, theta, dist0: not unfolded again here; their alignment rests on the R6-S2 audit.
+
+## Not done
+- The full `lake build` of the whole project was NOT run locally: the machine has 6.9 GB RAM (about
+  3.4 GB available, swap full), only 47 of 353 .lean files under EpiFormal/ had an .olean in the native
+  copy (a count that includes the two new modules), and that copy is not the repo tree
+  (GeneralDichotomy.lean missing, EscapeReduction.lean has an older comment).
+- No GitHub CI run exists for these files (no run number). The new modules match the lakefile glob
+  "EpiFormal.+", so the next CI full build will compile them. AuditR7T1.lean is not in the siege
+  axiom gate yet (workflow not modified, by instruction).
