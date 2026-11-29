@@ -1,0 +1,26 @@
+{
+ "registered_before_any_run": true,
+ "category": "4 (finite computation); no limsup statement for arbitrary real beta is proved",
+ "spec_fixes": {
+  "S1": "g0: the comparison with proofs/R8-U4a.md formula (4) conflicts with the isolation order (no other proofs may be read). NOT DONE literally. Replacement: exact check of delta_n*w_n = 1+(-1)^n*thetabar^(n+1), w_odd=2sqrt3, w_even=sqrt3, derived independently from the definitions.",
+  "S2": "F2: with 0<=u,v<N the only lattice point is beta=0 (72 copies of one number), so the zero case of (c) is almost untested. Added: beta=i+j*sqrt3, -3<=i,j<=3, written with N=1 and with N=6 (98 entries, 49 distinct).",
+  "S3": "No registered control exercises (f), a flipped sigma, or the interval check. Added E1-E4 below.",
+  "S4": "Meaning of 'matches the table': every MUST check reports at the named sample, every MUST-NOT check reports nowhere on its whole named range; reports by unlisted checks are recorded but do not decide.",
+  "S5": "'each number plus beta0' is read as applying to the 4 numbers and to their negatives: 16 non-torsion samples.",
+  "S6": "The interval inequality is vacuous when its right side is >= 1/2; effective samples are those with right side < 1/2 (rigorous upper endpoint)."
+ },
+ "interval_precision_bits": [64, 128, 256, 512, 1024, 2048, 4096],
+ "controls": {
+  "C1": {"must": ["F2.eq@beta0", "F3.d@1/2"], "must_not": []},
+  "C2": {"must": ["F1.term@k=0", "F3.e_coset@beta0"], "must_not": ["F2.eq", "F2.odd", "F2.even", "F3.d", "F3.e_union"]},
+  "C3": {"must": ["F1.term@k=1"], "must_not": ["F1.term@k=0"]},
+  "C4": {"must": ["F2.eq@beta0", "F2.eq@every L!=0 sample"], "must_not": ["F2.eq@L=0 samples"]},
+  "C5": {"must": ["g0.weight", "F2.eq@beta0"], "must_not": []},
+  "C6": {"must": ["F2.even@beta0"], "must_not": []},
+  "C7": {"must": ["F3.e_coset@beta0"], "must_not": []},
+  "E1 flip sigma in Xi_1^sigma": {"must": ["F3.e_coset@beta0"], "must_not": ["F3.d", "F3.e_union"]},
+  "E2 use 1/2 in place of beta0 in the beta-side sets": {"must": ["F3.f@1/2"], "must_not": []},
+  "E3 interval check under C1 and under C2": {"must": ["at least one rigorous violation for each of the 16 samples"], "must_not": []},
+  "E4 parity mismatch in F2 (even-index limsup in place of odd-index limsup, own weight)": {"must": ["at least one sample != beta0"], "must_not": ["beta0 (a miss: both parities give 1/3 there)"]}
+ }
+}

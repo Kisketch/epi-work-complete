@@ -45,7 +45,7 @@
 | R8-U8 | Akiyama–Kaneko 换算：$\mathcal K_{\alpha_b}(\beta)=\sqrt{b^2+4}\,\limsup_n\lVert\xi\theta^n\rVert$；以其推论 4.4 为条件，$b\ge3$ 时 $c^*(\alpha_b)=b/\sqrt{b^2+4}$ | 旁支（S） | `L0_CONJECTURE` | 5（预期；原文待核） | 本文件 §R8 旁支轨；备注见 §R9.5 |
 | R8-U9 | 常数部分商 $b=1,2$：$c^*([0;\overline1])=\sqrt5/3$，$c^*([0;\overline2])=1/\sqrt2$ | 旁支（S） | `L0_CONJECTURE` | 待定（需文献核查） | 本文件 §R8 旁支轨；备注见 §R9.5 |
 | R8-U10 | U5 的 Toy T7：部分商最终都属于 $\{1,2\}$ 时，$c^*(\alpha)\ge1/\sqrt3$ | 旁支（S），Toy | `L0_CONJECTURE` | 待定（需文献核查） | 本文件 §R8 旁支轨 |
-| R9-V1 | 换算（不依赖 AK）：$\theta=2+\sqrt3$、$\xi=\theta\beta/(2\sqrt3)$ 时，对每个实数 β，$\mathcal K_{\sqrt3}(\beta)=2\sqrt3\,\limsup_k\lVert\xi\theta^k\rVert$；并给出 $\Xi_0$、$\Xi_1^{\pm1}$ 与三个陪集的对应；**当前瓶颈** | 旁支（S） | `L0_CONJECTURE` | 5（预期；泛函的等价改写，不降低难度） | 本文件 §R9.1；“当前主攻” |
+| R9-V1 | 换算（不依赖 AK）：$\theta=2+\sqrt3$、$\xi=\theta\beta/(2\sqrt3)$ 时，对每个实数 β，$\mathcal K_{\sqrt3}(\beta)=2\sqrt3\,\limsup_k\lVert\xi\theta^k\rVert$；并给出 $\Xi_0$、$\Xi_1^{\pm1}$ 与三个陪集的对应；**当前瓶颈** | 旁支（S） | `L1_TESTED`（2026-11-29 R9 Step 2 skeptic：MINOR_FIX，只涉及规格；S1 由总控补做；未找到反例；类别 4） | 5（预期；泛函的等价改写，不降低难度） | 本文件 §R9.1；“当前主攻” |
 | R9-V2 | **条件节点**：R9-V1 + H_AK ⇒ $c^*(\sqrt3)=1/\sqrt3$，且取等点恰为 $\pm\beta_0+\mathbb Z\sqrt3+\mathbb Z$（只用于文献归属和补充信息） | 旁支（S） | `L0_CONJECTURE` | 2（以 H_AK 为条件；H_AK 仅经转述核到，原文待人工核对） | 本文件 §R9.3、§R9.4 |
 
 ## R6 节点的精确陈述（R6 Step 1 strategist，2026-11-27）
@@ -597,7 +597,7 @@ graph TD
 
 ## 当前主攻
 
-- `[BOTTLENECK]`：**R9-V1**（换算：对**每个** $\beta\in\mathbb R$，令 $\theta=2+\sqrt3$、$\xi=\theta\beta/(2\sqrt3)$，则 $\mathcal K_{\sqrt3}(\beta)=2\sqrt3\,\limsup_k\lVert\xi\theta^k\rVert$；并逐陪集给出集合对应；完整陈述见 §R9.1；方向：旁支 S；状态 `L0_CONJECTURE`；2026-11-29 R9 Step 1 strategist 从 R8-U5 移交，R8-U5 保留 `L3_FORMALIZED`，它的文献归属仍未定）。陈述不依赖 AK。
+- `[BOTTLENECK]`：**R9-V1**（换算：对**每个** $\beta\in\mathbb R$，令 $\theta=2+\sqrt3$、$\xi=\theta\beta/(2\sqrt3)$，则 $\mathcal K_{\sqrt3}(\beta)=2\sqrt3\,\limsup_k\lVert\xi\theta^k\rVert$；并逐陪集给出集合对应；完整陈述见 §R9.1；方向：旁支 S；状态 `L1_TESTED`；2026-11-29 R9 Step 1 strategist 从 R8-U5 移交，R8-U5 保留 `L3_FORMALIZED`，它的文献归属仍未定）。陈述不依赖 AK。
 
 **选择理由（Hardest-Case First）**
 1. **它是 V2 中唯一能由项目自己证明的部分。** H_AK 是否与原文一致，只能由人核对（§R9.4），不能用证明或计算代替。V2 的推理本身很短，所以在项目能做的工作中，风险集中在 V1。
@@ -1026,6 +1026,17 @@ graph TD
 - 该节和账本中 R8-PRIOR-ART 一条，把取等点只归给推论 4.2，也按本条更正。账本只追加，原条目保留。
 - 以上只影响文献归属，不影响 Lean 已证明的 $c^*(\sqrt3)=1/\sqrt3$（R8-U4）。
 
+## R9 Step 2 结果（2026-11-29；证据：experiments/R9-V1/）
+
+- **skeptic 裁决：MINOR_FIX**。没有找到 R9-V1 的反例，陈述不用改。7 个登记的负对照（C1–C7）都由预定的检查报出；补充的 E1–E4 也都符合预期。
+- **S1**：g0 要求与 R8-U4a 式 (4) 比较，而总控的派发说明禁止 skeptic 读取其他证明稿，两项要求互相冲突，所以 skeptic 没有完成这一项。总控随后补做：用独立的精确 $\mathbb Q(\sqrt3)$ 代码，对 $0\le n\le400$ 的 401 项核对式 (4)，并核对 skeptic 自行推导的公式，0 处不符。两个负对照分别在全部 201 个偶数项和 200 个奇数项报错（`commander_s1_eq4.py` 和 `.out`）。补做由总控完成，**不是** skeptic 的独立核验。
+- **状态**：补做后，规格的必需检查全部完成，R9-V1 升为 `L1_TESTED`（**类别 4**，不是证明）。
+- **规格更正**：(S2) F2 加入 98 条非平凡的格点记录，原网格中的格点全是 $\beta=0$；(S3) 增加 E1–E4；(S4) “符合登记”指必须报出的都报出，而且不应报出的在指定范围内不报出；(S5) 非挠点共 16 个，包括相反数及各自加 $\beta_0$；(S6) 右端 $\ge1/2$ 的区间不等式恒成立，不算有效样本。
+- **漏检边界**：去掉 θ 时，F2、(d) 和并集形式的 (e) 全部漏检；奇偶错配在 $k=0$ 漏检；E4 在 $\beta_0$ 处漏检。因此 F1、逐陪集检查和不同的 β 都不能省。
+- **没有覆盖**：任意实数 β 处的 limsup 等式；非挠点只核对了有限个 $k$；H_AK 和 R9-V2 都没有检验。
+- **隔离**：skeptic 说明，一条过宽的 grep 显示了 PLAN_GRAPH 中的部分截断行，包括 U8 换算式的开头，但没有显示 §R9.2 的正文；它没有使用这些片段。F2 规格本身提示了迹和周期的方法。Step 4 的审计员只会收到纯陈述文件和证明稿。
+- **存档**：`f2_raw_full.json`（约 5.3 MB）没有提交，可用 `run_f2.py 72 full` 重新生成；`f2_defcheck.py` 需要它。提交的 `.out` 保留了结果摘要。
+
 ## 变更记录
 - 2026-11-27：初版（R6 bootstrap，总控整理既有结果；不含新数学）。
 - 2026-11-27（R6 Step 1 strategist）：新增节点 R6-N1…N4，全部为 `L0_CONJECTURE`；新增 Toy T0/T1/T2、路线 A/B 及其 PASS/NOT-REPEAT 声明；以 R6-N4 替换瓶颈占位说明，全图只保留一个瓶颈标记，并把文件头规则中的字面标记改写为文字描述，避免出现两个标记；N6、N-R0 的依据栏补注 B1/B16 与 D17；新增虚线边语义。本轮判断：没有能绕过 B1 的路线，瓶颈按“失败代价最高”选取，理由见“当前主攻”。
@@ -1071,3 +1082,4 @@ graph TD
     - §R8.6 的 PASS(B21)、PASS(B23) 没有反映第二轮检索和未审的换算；边中没有 U5→U4；BARRIERS 的 B23 仍把 Pinner 与 Paudel–Pinner 列为“未打开”；DEAD_ENDS 的 D21 仍写“未形式化”；R7 报告漏掉了推论 4.2。
   - BARRIERS：只为 B21、B23 追加说明，两条都**未清**。DEAD_ENDS、research/、论文稿和 proofs/ 都没有改。没有写证明，没有做数值计算，没有联网，也没有引入新书目。
 - 2026-11-29（总控）：更正“AK 给出次小值”等过头的说法；V1 的纯陈述逐字另存为 proofs/R9-V1-statement.md，供隔离审计使用。
+- 2026-11-29（总控）：补做 S1 后，R9-V1 升为 `L1_TESTED`（类别 4）；记录规格更正 S2–S6。
