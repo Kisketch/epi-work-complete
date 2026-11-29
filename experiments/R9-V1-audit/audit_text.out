@@ -1,0 +1,19 @@
+markers unique: True | statement bytes: 2359 | embedded bytes: 2359 | CR bytes: 0 0
+identical including final newlines: True | identical ignoring final newlines: True
+NC altered statement detected: True
+phrase '显然': lines []
+phrase '易见': lines []
+phrase '易知': lines []
+phrase '不难': lines []
+phrase '类似': lines []
+phrase '同理': lines []
+phrase '容易': lines []
+phrase '更接近证明': lines []
+phrase '突破': lines []
+phrase '§S.1': lines [248]
+phrase 'θ_n': lines []
+phrase '\\theta_n': lines [248]
+phrase '逆命题': lines [187]
+phrase '充分大': lines []
+phrase '众所周知': lines []
+AUDIT_TEXT COMPLETE
