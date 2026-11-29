@@ -1,0 +1,9 @@
+audit_exact rerun reproduces saved .out: True
+beta raw / classes mod Lambda: 947 336
+small list raw / distinct / classes mod Lambda: 73 72 50
+classes with inconsistent (O,E,L): 0
+classes L=0: 1  L>0: 335
+classes with L>0 and equality in (b): 12
+classes with strict inequality in (b): 323
+classes met among Lambda, beta0+Lambda, -beta0+Lambda: 3
+AUDIT_EFFECTIVE_COMPLETE

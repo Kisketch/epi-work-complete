@@ -1,0 +1,4 @@
+done_utc: 2026-11-29T16:37:15Z
+file: experiments/R9-V1-audit2/blind_derivation.md
+sha256: 985edca60bc1e464ed7f4af1319277fb3928ffb58b53511d7386ee7610794ef5
+note: proofs/R9-V1.md has not been read in any way at this time
