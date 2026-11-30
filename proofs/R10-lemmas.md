@@ -2,7 +2,11 @@
 
 **状态：未通过审计。** 本文件中的结果都不判定 $e+\pi$ 是否有理；这仍是公开问题。
 
-**类别（AGENTS.md §2）。** (R10.2) 与方向 I 的等价性属于**类别 3**。其余各条按类别 5（对既有推导的复核与整理）记录。没有做新颖性检索，不声称任何一条是新结果。文中的数值常数都有推导；有限检验见末尾，属于类别 4，证明不依赖它们。
+**类别（AGENTS.md §2）。** 下面两类等价性都属于**类别 3**：(R10.2) 与方向 I 的等价性；2.1 节中 T1、T2 前提的存在性与有关命题的等价性。把这些前提的存在性当作目标，不降低原问题的难度。其余各条，包括 T1、T2 两个蕴含式，都按**类别 5** 记录。
+
+类别 5 所复核和整理的推导来自 `experiments/R10/audit-lemmas/material.md`。补全证明时，还参考了 `experiments/R10/audit-lemmas/report.md`：引理 0 参考了附录 A（material.md 只把所需的 $\operatorname{irr}(e)=2$ 当作已知），C-3 的方程 (5.1) 和公分母估计参考了 4-a。这两处都在本文件中给出证明。引理 D、N、P 是补全推导所用的经典结论，文献出处未核到，证明也写在本文件中。类别 5 各条同样没有降低原问题的难度。2.1 节的等价性来自 `experiments/R10/audit-lemmas2/returned_report.md` 的第 4 条意见，证明写在 2.1 节。
+
+没有做新颖性检索，不声称任何一条是新结果。文中的数值常数都有推导；有限检验见末尾，属于类别 4，证明不依赖它们。
 
 ## 约定与所用的标准事实
 
@@ -14,12 +18,12 @@
   - 它就是所涉及的有限个系数的既约分母（取正）的最小公倍数。因此，若正整数 $D'$ 也能清去这些分母，则 $D_k(f_1,\dots,f_r)\mid D'$。记这个性质为 **(DIV)**。特别地，存在某个不超过 $B$ 的公分母，当且仅当最小公分母不超过 $B$。
 
 **直接使用、不另证明的标准事实。**
-- **S1（代数与初等数论）**：整除、最大公因子和最小公倍数的基本性质（包括：互素的 $x,y$ 满足 $x\mid vy$ 时，$x\mid v$）；素因子分解的存在唯一性；若有理数 $r$ 的既约分母是 $v$，且 $mr\in\mathbb Z$，则 $v\mid m$；向量空间的维数，以及 $2\times2$ 齐次线性方程组在行列式非零时只有零解；非零 $d$ 次多项式在 $\mathbb Q$ 中至多有 $d$ 个根；二项式定理。
+- **S1（代数与初等数论）**：实数的四则运算、序、绝对值和三角不等式；平方根的存在性；取整的基本性质；非零整数的绝对值至少为 1；良序原理和数学归纳法；有限集有最小元；整除、最大公因子和最小公倍数的基本性质（包括：互素的 $x,y$ 满足 $x\mid vy$ 时，$x\mid v$）；素因子分解的存在唯一性；若有理数 $r$ 的既约分母是 $v$，且 $mr\in\mathbb Z$，则 $v\mid m$；向量空间的维数，以及 $2\times2$ 齐次线性方程组在行列式非零时只有零解；非零 $d$ 次多项式在 $\mathbb Q$ 中至多有 $d$ 个根；二项式定理和二项式系数的整性。
 - **S2（形式级数）**：$\mathbb Q((z))$ 是域；$\mathbb Q(z)$ 通过在 0 处的 Laurent 展开嵌入 $\mathbb Q((z))$，这个嵌入保持加法和乘法。
-- **S3（分析）**：极限的基本性质（含夹逼定理）；微积分基本定理、单调性的导数判别、分部积分和换元积分；反常积分的线性、绝对值不等式和比较判别法；非负项二重级数可以交换求和次序；幂级数在收敛圆盘内绝对收敛，可以逐项求导和积分，收敛圆盘内的系数唯一；整函数的幂级数与多项式相乘时，系数由 Cauchy 乘积给出，在每个点都收敛到乘积的值。
-- **S4（初等函数）**：$e^x=\sum_{n\ge0}x^n/n!$，及其加法公式和 Euler 公式；对每个实数 $x$，$x^n/n!\to0$；$\log x\le x-1$（$x>0$）；$\arctan'x=1/(1+x^2)$，$\arctan1=\pi/4$，$\sin\frac\pi4=\cos\frac\pi4=\frac{\sqrt2}2$，$x\to+\infty$ 时 $\arctan x\to\pi/2$；$\pi$ 是 $\sin$ 的最小正零点，$\pi/2$ 是 $\cos$ 的最小正零点；$\sin$ 在 $(0,\pi)$ 上为正，在 $[0,\pi/2]$ 上严格递增，并且 $|\sin|$ 以 $\pi$ 为周期、是偶函数；$|\sin t|\le|t|$；$x\ge0$ 时 $\cos x\ge1-x^2/2$，$\sin x\ge x-x^3/6$；$\sin(x+y)=\sin x\cos y+\cos x\sin y$。
+- **S3（分析）**：极限的基本性质（含夹逼定理）；微积分基本定理、单调性的导数判别（包括：在区间上导数恒为零的函数是常数）、分部积分和换元积分；求导的四则运算法则和链式法则；积分的线性和保序性，以及连续函数在开区间内为正时积分为正；反常积分的线性、绝对值不等式和比较判别法；非负项二重级数可以交换求和次序；幂级数在收敛圆盘内绝对收敛，可以逐项求导和积分，收敛圆盘内的系数唯一；收敛的非负项级数可以逐项比较；整函数的幂级数与多项式相乘时，系数由 Cauchy 乘积给出，在每个点都收敛到乘积的值。
+- **S4（初等函数）**：对复数 $x$，$e^x=\sum_{n\ge0}x^n/n!$，及其加法公式和 Euler 公式；对实数 $x,y$，$|e^{x+iy}|=e^x$；对复数 $\lambda$，$(e^{\lambda t})'=\lambda e^{\lambda t}$；$e^x$ 和 $\log x$ 互为反函数，都严格递增，实数幂和对数的运算律成立，$(\log x)'=1/x$，且 $x\to+\infty$ 时 $\log x\to\infty$；对固定的实数 $\sigma>0$，$x\to+\infty$ 时 $x^\sigma\to\infty$，$xe^{-\sigma x}\to0$，$e^{-\sigma x}\to0$；对每个实数 $x$，$x^n/n!\to0$；$\log x\le x-1$（$x>0$）；$\sin'=\cos$，$\cos'=-\sin$（对实变量和复变量都成立）；对实数 $x$，$|\sin x|\le1$；$\sin0=\sin\pi=0$，$\cos0=1$，$\cos\pi=-1$；$\arctan'x=1/(1+x^2)$，$\arctan1=\pi/4$，$\sin\frac\pi4=\cos\frac\pi4=\frac{\sqrt2}2$，$x\to+\infty$ 时 $\arctan x\to\pi/2$；$\pi$ 是 $\sin$ 的最小正零点，$\pi/2$ 是 $\cos$ 的最小正零点；$\sin$ 在 $(0,\pi)$ 上为正，在 $[0,\pi/2]$ 上严格递增，并且 $|\sin|$ 以 $\pi$ 为周期、是偶函数；$|\sin t|\le|t|$；$x\ge0$ 时 $\cos x\ge1-x^2/2$，$\sin x\ge x-x^3/6$；$\sin(x+y)=\sin x\cos y+\cos x\sin y$。
 
-由 S4 得到下面几个常用估计：
+由 S1、S3 和 S4 得到下面几个常用估计：
 - **(F1)** 对整数 $m\ge0$，$\sum_{i\ge m}1/i!\le e/m!$。当 $i\ge m$ 时，$\binom im\ge1$，即 $i!\ge m!\,(i-m)!$。对 $i$ 求和即得。
 - **(F2)** 对整数 $m\ge1$，$\log m!\ge m\log m-m$。因为 $e^m\ge m^m/m!$。
 - **(F3)** 对实数 $u>0$，$\log u\le u/e$。对 $u/e$ 用 $\log x\le x-1$ 即得。
@@ -104,7 +108,7 @@ $$h(v_n^{(i)})\le\mathcal H_n,\qquad|\Lambda_n^{(i)}|\le\mathcal H_n^{-1-\vareps
 
 ### 依赖
 
-引理 0、S1、S3。
+引理 0、S1、S3、S4（实数幂的运算律和极限）。
 
 ### T1 的证明
 
@@ -125,6 +129,78 @@ $$h(v_n^{(i)})\le\mathcal H_n,\qquad|\Lambda_n^{(i)}|\le\mathcal H_n^{-1-\vareps
    $$c_{\varepsilon'}(2b\mathcal H_n)^{-1-\varepsilon/2}\le|X_n+Y_ne|\le b\mathcal H_n^{-1-\varepsilon},$$
    即 $\mathcal H_n^{\varepsilon/2}\le b\,(2b)^{1+\varepsilon/2}/c_{\varepsilon'}$。
 6. 步骤 4 和 5 中的两个上界都只依赖 $b$ 和 $\varepsilon$，所以 $\mathcal H_n$（$n\in\mathcal N$）有界。这与沿 $\mathcal N$ 有 $\mathcal H_n\to\infty$ 矛盾。$\square$
+
+### 2.1 前提的存在性（类别 3）
+
+这一节只讨论“存在满足前提的形式列”这个命题。**下面的等价性都属于类别 3，不降低原问题的难度。** 证明中没有构造出无条件满足 T1 或 T2 全部前提的形式列。
+
+P1 指 $\pi\notin\mathbb Q+\mathbb Qe$。
+
+#### 陈述
+
+**(E-T1)** 下面两条等价：
+- 存在满足 T1 全部前提的 $\mathcal N$ 和 $(A_n,B_n)_{n\in\mathcal N}$；
+- 方向 I 成立。
+
+**(E-T2)** 固定实数 $\varepsilon$，$0<\varepsilon<1$。下面三条等价：
+- 存在满足 T2 全部前提（取这个 $\varepsilon$）的 $\mathcal N$、$\mathcal H_n$ 和 $v_n^{(1)},v_n^{(2)}$（$n\in\mathcal N$）；
+- $1,e,\pi$ 在 $\mathbb Q$ 上线性无关；
+- P1 成立。
+
+此外，对每个 $\varepsilon>0$（包括 $\varepsilon\ge1$），第一条都能推出第二条。$\varepsilon\ge1$ 时，这里不断言反方向。P1 能推出方向 I；这里不断言反方向。
+
+#### 依赖
+
+引理 0、引理 D（在 4.3 中证明，证明只用 S1，不依赖本节或 T1、T2）、T1、S1、S3、S4（实数幂的运算律和极限）。
+
+#### (E-T1) 的证明
+
+1. 第一条推出第二条，这就是 T1。
+2. 假设方向 I 成立，则 $\alpha:=e+\pi$ 是无理数。对每个 $n\ge1$，将引理 D 用于 $\alpha$ 和 $T=n$，得到整数 $B_n$，使 $1\le B_n\le n$，$\lVert B_n\alpha\rVert\le1/(n+1)$。取整数 $A_n$，使 $|A_n+B_n\alpha|=\lVert B_n\alpha\rVert$，并令 $\Lambda_n=A_n+B_n\alpha$。因为 $\alpha$ 是无理数，且 $B_n\ne0$，所以 $\Lambda_n\ne0$。又 $|\Lambda_n|\le1/(n+1)\to0$。取 $\mathcal N$ 为全体正整数，T1 的全部前提就都成立。$\square$
+
+#### (E-T2) 的证明：线性无关与 P1
+
+3. 若 P1 不成立，则 $\pi=x+ye$（$x,y\in\mathbb Q$）。这给出 $1,e,\pi$ 的一个非平凡有理线性关系，其中 $\pi$ 的系数是 $1$。反过来，设 $1,e,\pi$ 线性相关。乘以公分母，得到不全为零的整数 $a_0,b_0,c_0$，使 $a_0+b_0e+c_0\pi=0$。若 $c_0=0$，则 $a_0+b_0e=0$。由引理 0，$b_0\ne0$ 时 $|a_0+b_0e|>0$，所以 $b_0=0$，进而 $a_0=0$，矛盾。因此 $c_0\ne0$，$\pi=-a_0/c_0-(b_0/c_0)e\in\mathbb Q+\mathbb Qe$，即 P1 不成立。所以第二条和第三条等价。
+4. 若方向 I 不成立，则 $\pi=a/b-e\in\mathbb Q+\mathbb Qe$，P1 不成立。因此 P1 能推出方向 I。
+
+#### (E-T2) 的证明：第一条推出第二条（对每个 $\varepsilon>0$）
+
+5. 设第一条成立，但 $1,e,\pi$ 在 $\mathbb Q$ 上线性相关。由步骤 3，存在整数 $a_0,b_0,c_0$ 使 $a_0+b_0e+c_0\pi=0$，$c_0\ne0$；必要时同时改变三个数的符号，可设 $c_0\ge1$。这三个数都不依赖 $n$。对 $v=(A,B,C)\in\mathbb Q^3$，令
+   $$\phi_0(v)=(X,Y):=(c_0A-a_0C,\ c_0B-b_0C).$$
+   $\phi_0$ 是 $\mathbb Q$-线性映射，把整向量映为整向量。若 $\Lambda=A+Be+C\pi$，则由 $c_0\pi=-a_0-b_0e$ 得
+   $$c_0\Lambda=c_0A+c_0Be-C(a_0+b_0e)=X+Ye.\tag{2.3}$$
+6. 若 $\phi_0(v)=0$，则 $A=a_0C/c_0$，$B=b_0C/c_0$，所以 $v=(C/c_0)(a_0,b_0,c_0)$。反过来，$\phi_0(a_0,b_0,c_0)=0$。因此 $\ker\phi_0=\mathbb Q(a_0,b_0,c_0)$，是一维空间。两个线性无关的向量不能都属于它，所以对每个 $n\in\mathcal N$，可以取 $i_n\in\{1,2\}$，使 $(X_n,Y_n)=\phi_0(v_n^{(i_n)})\ne(0,0)$。由 (2.3) 和 T2 的前提，
+   $$|X_n+Y_ne|\le c_0\mathcal H_n^{-1-\varepsilon},\qquad|Y_n|\le(c_0+|b_0|)\mathcal H_n.\tag{2.4}$$
+7. 若 $Y_n=0$，则 $X_n$ 是非零整数，所以 $1\le c_0\mathcal H_n^{-1-\varepsilon}$，即 $\mathcal H_n\le c_0^{1/(1+\varepsilon)}$。若 $Y_n\ne0$，对引理 0 取参数 $\varepsilon/2$。由 (2.4)，
+   $$c_{\varepsilon/2}\bigl((c_0+|b_0|)\mathcal H_n\bigr)^{-1-\varepsilon/2}\le|X_n+Y_ne|\le c_0\mathcal H_n^{-1-\varepsilon},$$
+   即 $\mathcal H_n^{\varepsilon/2}\le c_0(c_0+|b_0|)^{1+\varepsilon/2}/c_{\varepsilon/2}$。两种情形的上界都只依赖 $b_0,c_0,\varepsilon$，所以 $\mathcal H_n$（$n\in\mathcal N$）有界。这与沿 $\mathcal N$ 有 $\mathcal H_n\to\infty$ 矛盾。因此第二条成立。
+
+#### (E-T2) 的证明：第二条推出第一条（$0<\varepsilon<1$）
+
+以下假设 $1,e,\pi$ 在 $\mathbb Q$ 上线性无关。对 $v=(A,B,C)\in\mathbb Z^3$，记 $\Lambda(v)=A+Be+C\pi$，$\nu(v)=\max(|B|,|C|)$。由线性无关性，只要 $v\ne0$，就有 $\Lambda(v)\ne0$。
+
+8. **（最小值存在）** 对整数 $R\ge1$，令
+   $$\lambda(R)=\min\{|\Lambda(v)|:v\in\mathbb Z^3,\ 1\le\nu(v)\le R\}.$$
+   满足 $1\le\max(|B|,|C|)\le R$ 的整数对 $(B,C)$ 只有有限多个，且至少有一个。对其中每一对，当 $A$ 取遍整数时，$|A+Be+C\pi|$ 在最接近 $-(Be+C\pi)$ 的整数处取得最小值。因此 $\lambda(R)$ 是有限个数的最小值，能够取到。能取到最小值的 $v$ 都不为零，所以 $\lambda(R)>0$。集合随 $R$ 增大，所以 $\lambda$ 不增。
+9. **（上界）** 考虑按标号计的 $(R+1)^2+1$ 个点：$\{Be+C\pi\}$（$0\le B,C\le R$）和 $1$，其中 $\{x\}=x-\lfloor x\rfloor\in[0,1)$。它们都在 $[0,1]$ 中。将这些点按大小排列，相等的点任意排列。$(B,C)=(0,0)$ 对应的点是 $0$，其他点都不小于它；最后一个点是 $1$。相邻点的 $(R+1)^2$ 个间隔之和为 $1$，所以有一个间隔 $\ell\le(R+1)^{-2}<1$。
+   - 若两端是由不同的 $(B,C)$ 和 $(B',C')$ 给出的小数部分，则 $(B'-B)e+(C'-C)\pi$ 与 $\ell$ 或 $-\ell$ 相差一个整数。因此存在 $A\in\mathbb Z$，使 $v=(A,B'-B,C'-C)$ 满足 $1\le\nu(v)\le R$ 和 $|\Lambda(v)|=\ell$。
+   - 若右端是 $1$，左端由 $(B,C)$ 给出，则 $(B,C)\ne(0,0)$；否则 $\ell=1$，矛盾。此时 $Be+C\pi$ 与 $-\ell$ 相差一个整数，所以存在 $A\in\mathbb Z$，使 $v=(A,B,C)$ 满足 $1\le\nu(v)\le R$ 和 $|\Lambda(v)|=\ell$。
+
+   因此
+   $$0<\lambda(R)\le(R+1)^{-2}\qquad(R\ge1).\tag{2.5}$$
+10. **（记录值与极小点）** 令 $R_1=1$。取定 $R_k$ 后，由 (2.5)，$\lambda(R)\to0$，而 $\lambda(R_k)>0$，所以存在 $R>R_k$ 使 $\lambda(R)<\lambda(R_k)$；取最小的这样的 $R$ 作为 $R_{k+1}$。于是 $(R_k)_{k\ge1}$ 是严格递增的整数列，所以 $R_k\to\infty$；并且 $\lambda(R_{k+1})<\lambda(R_k)$。由 $R_{k+1}$ 的最小性和 $\lambda$ 不增，对每个满足 $R_k\le R\le R_{k+1}-1$ 的整数 $R$，都有 $\lambda(R)=\lambda(R_k)$。特别地，
+    $$\lambda(R_{k+1}-1)=\lambda(R_k)\qquad(k\ge1).\tag{2.6}$$
+    对每个 $k\ge1$，由步骤 8，可取 $v_k\in\mathbb Z^3$，使 $1\le\nu(v_k)\le R_k$，$|\Lambda(v_k)|=\lambda(R_k)$。**此时 $\nu(v_k)=R_k$**：$k=1$ 时由 $R_1=1$ 得到。设 $k\ge2$。若 $\nu(v_k)\le R_k-1$，则由 $\lambda$ 的定义和 (2.6)，$\lambda(R_k)=|\Lambda(v_k)|\ge\lambda(R_k-1)=\lambda(R_{k-1})$，与 $\lambda(R_k)<\lambda(R_{k-1})$ 矛盾。
+11. **（相邻极小点线性无关）** 假设对某个 $k\ge1$，$v_k$ 和 $v_{k+1}$ 在 $\mathbb Q$ 上线性相关。两个向量都不为零，所以存在 $\rho\in\mathbb Q^*$，使 $v_{k+1}=\rho v_k$。比较 $\nu$ 的值，得 $|\rho|=R_{k+1}/R_k>1$。因为 $\Lambda$ 是线性的，且 $\Lambda(v_k)\ne0$，所以
+    $$\lambda(R_{k+1})=|\Lambda(v_{k+1})|=|\rho||\Lambda(v_k)|>|\Lambda(v_k)|=\lambda(R_k),$$
+    与 $\lambda(R_{k+1})<\lambda(R_k)$ 矛盾。因此 $v_k$ 和 $v_{k+1}$ 线性无关。
+12. **（两个形式都小）** 由 (2.6) 和 (2.5)（取 $R=R_{k+1}-1\ge R_k\ge1$），
+    $$|\Lambda(v_k)|=\lambda(R_{k+1}-1)\le R_{k+1}^{-2}.$$
+    又有 $|\Lambda(v_{k+1})|=\lambda(R_{k+1})\le(R_{k+1}+1)^{-2}<R_{k+1}^{-2}$。
+13. **（共用的高上界）** 令 $\kappa_0=1+e+\pi$，$\mathcal H_k=\kappa_0R_{k+1}$。设 $v=(A,B,C)\in\{v_k,v_{k+1}\}$，则 $\nu(v)\le R_{k+1}$，且由步骤 12，$|\Lambda(v)|\le1\le R_{k+1}$。因此
+    $$|A|\le|\Lambda(v)|+|B|e+|C|\pi\le(1+e+\pi)R_{k+1}=\mathcal H_k.$$
+    又 $|B|,|C|\le R_{k+1}\le\mathcal H_k$，所以 $v_k$ 和 $v_{k+1}$ 的高都不超过 $\mathcal H_k$。并且 $\mathcal H_k\ge1$，$\mathcal H_k\to\infty$。
+14. **（指数）** 不等式 $R_{k+1}^{-2}\le\mathcal H_k^{-1-\varepsilon}=(\kappa_0R_{k+1})^{-1-\varepsilon}$ 等价于 $R_{k+1}^{1-\varepsilon}\ge\kappa_0^{1+\varepsilon}$。因为 $0<\varepsilon<1$，且 $R_{k+1}\to\infty$，所以存在只依赖 $\varepsilon$ 和序列 $(R_k)$ 的 $k_0\ge1$，使这个不等式对所有 $k\ge k_0$ 成立。取 $\mathcal N=\{k:k\ge k_0\}$，并对 $k\in\mathcal N$ 取 $v_k^{(1)}=v_k$，$v_k^{(2)}=v_{k+1}$，$\mathcal H_k=\kappa_0R_{k+1}$。由步骤 11–13 和这里的不等式，T2 的全部前提都成立。$\square$
 
 ---
 
@@ -197,7 +273,7 @@ $$M-d\ge\frac{cN}{\log N},$$
 
 8. **（结论）** 假设 $X\ne0$。取 $\varepsilon=1$，由 (R10.1) 和步骤 7，
    $$\log m!\le1+\log152+3\log E\le1+\log152+3\mathcal AN<(2+\log152+3\mathcal A)N\le\frac c2N,$$
-   其中严格不等号用到 $N\ge2$。这与步骤 6 矛盾。所以 $X=0$，由 (a) 得 $Q(z_0)=0$。$\square$
+   其中严格不等号只需 $N\ge1$；本处 $N\ge2$。这与步骤 6 矛盾。所以 $X=0$，由 (a) 得 $Q(z_0)=0$。$\square$
 
 ---
 
@@ -237,13 +313,15 @@ $$\frac{C_n}{g_n}|\Lambda_n^{(e)}|\to0\quad\text{且}\quad\frac{B_n}{g_n}|\Lambd
 $$g_n\ge\kappa'\,C_n^{(1-\tau)/2-\varepsilon'}\qquad(n\ge n_0).\tag{4.5}$$
 常数 $\kappa'$ 与 $n$ 和 $C_n$ 无关；$n_0$ 可以依赖所取的序列。若 $\tau<1$，取 $0<\varepsilon'<(1-\tau)/2$，则由 $C_n\to\infty$ 得 $g_n\to\infty$，而且增长速度至少是 $C_n$ 的一个固定正幂。
 
-(iii) 若 $\tau=1$，则 (4.5) 的指数是 $-\varepsilon'$。此时对 $\kappa'_0=1$，(4.5) 可直接由平凡下界 $g_n\ge1$ 推出，因此没有给出超出 $g_n\ge1$ 的信息。
+(iii) 设 $\tau=1$，则 (4.5) 的指数是 $-\varepsilon'$。对任意固定的 $\varepsilon'>0$ 和 $\kappa'>0$（包括 (ii) 中的 $\kappa'$，它可以大于 1），存在只依赖 $\varepsilon',\kappa'$ 和序列 $(C_n)$ 的 $n_1\ge1$，使得对一切 $n\ge n_1$，不论 (4.4) 是否成立，都有
+$$\kappa'C_n^{-\varepsilon'}\le1\le g_n.$$
+若 $\kappa'\le1$，则可取 $n_1=1$，即上式对所有 $n\ge1$ 成立。因此，(4.5) 从某个 $n$ 起可以由平凡下界 $g_n\ge1$ 推出；(ii) 中“存在 $n_0$，使 (4.5) 对 $n\ge n_0$ 成立”这个结论，没有给出超出 $g_n\ge1$ 的信息。若 $\kappa'>1$，这里不断言上式对所有 $n\ge1$ 成立。
 
-(iv) 若 $B_n=t_nC_n$，其中 $t_n\ge1$ 是整数，则 $g_n=C_n$。此时若 $\varepsilon'>0$ 且 $\kappa'\le1$，则不论 (4.4) 是否成立，(4.5) 都成立。因此，对允许这样取 $B_n$ 的形式族，(4.5) 不构成额外限制。
+(iv) 设对每个 $n\ge1$ 都有 $B_n=t_nC_n$，其中 $t_n\ge1$ 是整数，则对每个 $n\ge1$ 都有 $g_n=C_n$。对任意固定的 $\varepsilon'>0$ 和 $\kappa'>0$（包括 (ii) 中的 $\kappa'$），存在只依赖 $\tau,\varepsilon',\kappa'$ 和序列 $(C_n)$ 的 $n_1\ge1$，使得对一切 $n\ge n_1$，不论 (4.4) 是否成立，(4.5) 中的不等式都成立。若 $\kappa'\le1$，则可取 $n_1=1$，即这个不等式对所有 $n\ge1$ 成立。因此，对这样的序列，(ii) 中“存在 $n_0$，使 (4.5) 对 $n\ge n_0$ 成立”这个结论不构成额外限制。若 $\kappa'>1$，这里不断言 (4.5) 对所有 $n\ge1$ 成立。
 
 以上各条没有给出 $g_n$ 的无条件非平凡下界，也没有说 (4.5) 足以推出 (4.4)。
 
-**依赖。** 引理 0、4.1、S1、S3。
+**依赖。** 引理 0、4.1、S1、S3、S4（实数幂的运算律和极限）。
 
 **证明。**
 1. **(i)** 由 4.1(i)，$(u_n,v_n)=t_n(C_n/g_n,B_n/g_n)$，其中 $t_n\in\mathbb Z$。因为 $(u_n,v_n)\ne(0,0)$，所以 $|t_n|\ge1$。把 $(u_n,v_n)$ 换成 $(C_n/g_n,B_n/g_n)$ 后，(4.3) 左边变为原来的 $1/|t_n|$，所以仍趋于 0。两个非负数列之和趋于 0，当且仅当两个数列都趋于 0：和趋于 0 时，两个数列都夹在 0 与和之间；反方向由极限的加法得到。
@@ -255,8 +333,8 @@ $$g_n\ge\kappa'\,C_n^{(1-\tau)/2-\varepsilon'}\qquad(n\ge n_0).\tag{4.5}$$
 3. 记 $\theta=(1-\tau-\tau\varepsilon)/(2+\varepsilon)$。由 $\tau\le1$，
    $$\frac{1-\tau}2-\theta=\frac{(1-\tau)(2+\varepsilon)-2(1-\tau-\tau\varepsilon)}{2(2+\varepsilon)}=\frac{\varepsilon(1+\tau)}{2(2+\varepsilon)}\le\frac\varepsilon2=\varepsilon'.$$
    因为 $C\ge1$，所以 $C^\theta\ge C^{(1-\tau)/2-\varepsilon'}$。取 $\kappa'=(c_\varepsilon\kappa^{1+\varepsilon})^{1/(2+\varepsilon)}$，即得 (4.5)。因为 $\varepsilon=2\varepsilon'$，所以 $\kappa'$ 只依赖 $\varepsilon',\kappa$。当 $\tau<1$ 且 $0<\varepsilon'<(1-\tau)/2$ 时，(4.5) 的指数为正，所以由 $C_n\to\infty$ 得 $g_n\to\infty$。
-4. **(iii)** 当 $\tau=1$ 时，$C_n^{-\varepsilon'}\le1\le g_n$。这就是 $\kappa'_0=1$ 时的 (4.5)。
-5. **(iv)** $\gcd(t_nC_n,C_n)=C_n$。因为 $0<\tau\le1$ 且 $\varepsilon'>0$，所以 $(1-\tau)/2-\varepsilon'<1$。由 $C_n\ge1$ 和 $\kappa'\le1$，得 $\kappa'C_n^{(1-\tau)/2-\varepsilon'}\le C_n=g_n$。$\square$
+4. **(iii)** 因为 $\varepsilon'>0$ 且 $C_n\to\infty$，所以 $\kappa'C_n^{-\varepsilon'}\to0$。因此，存在只依赖 $\varepsilon',\kappa'$ 和 $(C_n)$ 的 $n_1$，使得 $n\ge n_1$ 时 $\kappa'C_n^{-\varepsilon'}\le1\le g_n$。若 $\kappa'\le1$，由 $C_n\ge1$ 得，对每个 $n\ge1$ 都有 $\kappa'C_n^{-\varepsilon'}\le1\le g_n$，所以可取 $n_1=1$。证明没有用到 (4.4)。
+5. **(iv)** $g_n=\gcd(t_nC_n,C_n)=C_n$。令 $\sigma=1-\bigl((1-\tau)/2-\varepsilon'\bigr)=(1+\tau)/2+\varepsilon'>0$。由于 $g_n=C_n$，(4.5) 中的不等式等价于 $\kappa'\le C_n^{\sigma}$。因为 $C_n\to\infty$，所以存在只依赖 $\tau,\varepsilon',\kappa'$ 和 $(C_n)$ 的 $n_1$，使这个不等式对一切 $n\ge n_1$ 成立。若 $\kappa'\le1$，由 $C_n\ge1$ 得，对每个 $n\ge1$ 都有 $\kappa'\le1\le C_n^\sigma$，所以可取 $n_1=1$。证明没有用到 (4.4)。$\square$
 
 ### 4.3 第 3 点
 
@@ -337,7 +415,7 @@ $$|a-be-bF(N)|>\frac{4be^{-N}}N.\tag{R10.2}$$
 
 ### 依赖
 
-引理 P（在下面证明）、(F4)、S1、S3、S4。不依赖引理 0 和 $\pi$ 的无理性。
+引理 P（在下面证明，用到 (F3)）、(F4)、S1、S3、S4。不依赖引理 0 和 $\pi$ 的无理性。
 
 **引理 P。** 对每个整数 $n\ge1$，$\prod_{p\le n}p\le4^n$（$p$ 取遍素数，空积为 1），并且 $\operatorname{lcm}(1,\dots,n)\le16^n$。
 
@@ -419,7 +497,7 @@ $$\log D_k(F)\ge k\log k-C'k\qquad(k\ge1).$$
 
 ### 依赖
 
-(DIV)、(F2)、S1、S2、S4。
+(DIV)、(F2)、S1、S2、S3、S4。
 
 ### 证明
 
@@ -460,23 +538,26 @@ $$\log D_k(F)\ge k\log k-C'k\qquad(k\ge1).$$
 
 其他步骤没有标记 [GAP]。它们使用本文件中的证明，以及开头列出的标准事实 S1–S4；S1–S4 没有另附文献出处。
 
+**说明（不是证明步骤的缺口）**：CDT 原文中 $\tau$ 的定义**未核到**。第 6 节只使用该节写明的 $\tau$ 定义；陈述和证明都不使用 CDT 的定义或定理。
+
 ## 有限检验（类别 4，不能代替证明）
 
-- 脚本：`experiments/R10/proof-lemmas/check_lemmas.py`
-- 输出：`experiments/R10/proof-lemmas/check_lemmas.out`
+- 脚本：`experiments/R10/proof-lemmas/check_lemmas.py`（除 2.1 节外的各项）和 `check_t2_records.py`（2.1 节）
+- 输出：`experiments/R10/proof-lemmas/check_lemmas.out` 和 `check_t2_records.out`
 - 覆盖范围：
   - 引理 0：有限范围内的递推和显式下界，使用精确有理数和 $e$ 的有理区间；
   - T2：有限个参数下的核；
+  - 2.1 节：用高精度浮点（不是区间算术）对 $R\le300$ 检验 (2.5)，并检验该范围内的 7 个极小点和 6 对相邻极小点，包括 $\nu(v_k)=R_k$、线性无关性、两式的上界和高的上界；
   - R10-A：对任意选取的 $Q$ 检验整性计算和两个界，其中 $D$ 取 $q_0,\dots,q_{M-1}$ 的公分母；步骤 6 的不等式用高精度浮点检验；
   - R10-G：解和合成公式、指数差、有理 $\alpha$ 的引理 D，以及引理 N 中的导数；
   - C-3：系数、方程 (5.1)、公分母和引理 P；尾项界、渐近式和相邻整数的结论用高精度浮点检验，这些不是区间算术；
   - R10-H：系数公式、$\Psi$ 的界和单个系数的分母下界。
-- 没有检验：R10-A 中由消失条件推出 $Dq_k\in\mathbb Z$ 的步骤和 (b) 的结论；R10-G 的 (4.5)；R10-H 中含 $U,S_i,G_i$ 的整除关系。有限检验也不能验证任何极限结论。
+- 没有检验：2.1 节的 (E-T1)、(E-T2) 第一条推出第二条的论证，以及步骤 14；R10-A 中由消失条件推出 $Dq_k\in\mathbb Z$ 的步骤和 (b) 的结论；R10-G 的 (4.5)；R10-H 中含 $U,S_i,G_i$ 的整除关系。有限检验也不能验证任何极限结论。
 
 ## 没有做到什么
 
-1. 没有证明 $e+\pi$ 是有理数，也没有证明它是无理数。没有验证 T1 或 T2 的前提对任何一列具体形式成立。
-2. R10-A 只适用于所述的单点形式和增长条件。$X\ne0$ 时，它只给出 (R10.1)。它没有涵盖其他构造，也没有说明取值后的其他项与 $e$ 的关系。没有证明 (b) 中 $N/\log N$ 的阶或常数 $c$ 最优。
+1. 没有证明 $e+\pi$ 是有理数，也没有证明它是无理数。没有无条件地验证 T1 或 T2 的前提对任何一列具体形式成立。2.1 节中的构造分别假设了方向 I 或 $1,e,\pi$ 线性无关；这些等价性属于类别 3，不降低原问题的难度。没有证明 P1，也没有证明方向 I 能推出 P1。$\varepsilon\ge1$ 时，没有证明 $1,e,\pi$ 线性无关能推出满足 T2 前提的形式列存在。
+2. R10-A 只适用于所述的单点形式和增长条件。在 (a) 的条件下，若 $X\ne0$，则 (R10.1) 中的不等式对每个 $\varepsilon>0$ 成立。在 (b) 中除 $M-d\ge cN/\log N$ 以外的条件下，若 $X\ne0$（即 $Q(z_0)\ne0$），则 $M-d<cN/\log N$；若还有 $M>d$，则 (R10.1) 中的不等式也对每个 $\varepsilon>0$ 成立。$X\ne0$ 时，本文件没有给出其他限制。它没有涵盖其他构造，也没有说明取值后的其他项与 $e$ 的关系。没有证明 (b) 中 $N/\log N$ 的阶或常数 $c$ 最优。
 3. R10-G 第 2 点只给出“三角不等式的证法”成立时的必要条件，只适用于该处设定的形式族；没有给出充分条件。第 3 点没有证明所构造的形式非零。
 4. C-3 没有证明 (R10.2)。(R10.2) 与方向 I 等价，属于类别 3。没有确定 $F(N)$ 是有理数还是无理数，也没有构造满足整性要求的逼近。
 5. R10-H 只给出本文件定义的 $D_k$ 的下界。没有把这里的 $\tau$ 与 CDT 的定义对照，也没有得出关于 CDT 定理的结论。

@@ -1,0 +1,7 @@
+(e^z-1)/z                    D_k(VF)|D_k(F): True; nu_k | D_k(VF)Delta_k: True; (6.2): True; Psi bound and (6.3): True; roots of Psi: []; bound not certified: 0; control C'=-1 fails 90 times
+(e^{z/2}-1-z/2)/z^2          D_k(VF)|D_k(F): True; nu_k | D_k(VF)Delta_k: True; (6.2): True; Psi bound and (6.3): True; roots of Psi: []; bound not certified: 0; control C'=-1 fails 85 times
+e^{-3z/2}/(2-z)+log(1-z)     D_k(VF)|D_k(F): True; nu_k | D_k(VF)Delta_k: True; (6.2): True; Psi bound and (6.3): True; roots of Psi: []; bound not certified: 0; control C'=-1 fails 90 times
+((z-3)e^z + 3/(1-z/2))/z     D_k(VF)|D_k(F): True; nu_k | D_k(VF)Delta_k: True; (6.2): True; Psi bound and (6.3): True; roots of Psi: [3]; bound not certified: 0; control C'=-1 fails 89 times
+e^{2z/3}, r=0                D_k(VF)|D_k(F): True; nu_k | D_k(VF)Delta_k: True; (6.2): True; Psi bound and (6.3): True; roots of Psi: []; bound not certified: 0; control C'=-1 fails 89 times
+control, Psi built with beta^(+j): matches for k=0..20: False (expected False)
+control, nu_k | D_k(VF) without Delta_k (G=-e^z truncated, so VF=0 up to k=20): False (expected False)

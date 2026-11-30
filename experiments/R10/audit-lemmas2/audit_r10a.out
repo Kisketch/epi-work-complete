@@ -1,0 +1,11 @@
+true vanishing identities tested: {'tests': 64, 'int_fail': 0, 'Y_fail': 0, 'bound_fail': 0, 'R101_fail': 0, 'X0': 0}
+negative controls that fired (count of identities): {'D=1 breaks D*q_k integrality': 64, 'L=M-2 breaks Y integrality': 0}
+  note: 'D=1' works as a control. 'L=M-2' never fired on these identities, so it is NOT a working control here;
+  the replacement below uses Q=z^(M-1), P=-z^(M-1), D=1, for which b^(M-1) is needed exactly.
+replacement control: stated L gives an integer in 50/50, L=M-2 fails in 50/50 (expected all)
+d=0, z0=1, M=2..14: stated bound holds 13/13; with (M+1)! instead it fails 13 times (expected > 0)
+(b) step 6: x log x - x >= (1-1/e)cN for c>=e, cases 50, violations 0
+  negative control c=0.5 violates it in 3 of 3 cases (expected > 0)
+step 8: 1+t+3AN < (2+t+3A)N already for N>=1 (t>=0), since 1+t < 2+t <= (2+t)N: True
+step 7: log E <= A N certified on 3000 random parameter sets, not certified: 0
+  negative control with K log Gamma in place of (K+1) log Gamma: certified violations 272 (expected > 0)

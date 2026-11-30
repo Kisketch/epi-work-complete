@@ -1,0 +1,12 @@
+(a) [t^k] e^{-t} sin t = s_k/k!, k<=120: True  s_0, s_1 = 0 1
+(5.1) coefficients z^0..z^199 all zero: True ; control (2+z)F'' all zero: False (expected False)
+Lemma P n<=3000: lcm>16^n at [], primorial>4^n at []; controls with 2^n fail: primorial 2987 times, lcm 2995 times (expected > 0)
+(E2) with C=16, k<=260: True ; control d_k=1 fails for 193 indices (expected > 0)
+(E2) recorded max |a_k| ratio a_k^2 <= 16*2^k: True
+enclosures of pi-F(N) wider than 1e-45 (N<=40): 7
+(d) |pi-F(N)|<=4e^{-N}/N, N<=40, not certified: 0 ; control with constant 1 certified false for 30 N (expected > 0)
+(e) |r_N|<=sqrt2/N not certified: 0 ; sharper |r_N|<=1/N not certified: 0
+(e) control: with sin(N) in place of sin(N+pi/4), certified violations of sqrt2/N: 36 (expected > 0)
+(f) pi-F(N) or pi-F(N+1) nonzero, N=3..39: True ; nonzero certified for all N<=40: True
+(f) constants: 2*16^2=512 < 23^2=529; sin(1/2) >= 23/48: True ; sqrt2/3 < 23/48: True ; control sqrt2/2 < 23/48: False (expected False)
+(f) max_{k in {N,N+1}} |sin(k+pi/4)| >= sin(1/2), N=1..2000, not certified: 0 ; control, single N below sin(1/2): 637 (expected > 0)
