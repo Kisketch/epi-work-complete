@@ -1,0 +1,21 @@
+number of words: 5890
+K>=2: 5888 max K: 5741 K<=60: 791
+nu<1: 5733 nu=1: 157
+min: 12/17 [(5, 1, 1, 1, 5)] K= 96
+nu<1/4: 0  any <=2/3: False
+() 1 K 1
+(1,) 1 K 1
+(1, 1) 1 K 2
+(2,) 1 K 2
+(1, 1, 1) 1 K 3
+(2, 3) 1 K 7
+(5, 1, 5) 5/6 K 35
+(3, 1, 3) 3/4 K 15
+(5,1,5): v(5)= 5/6 sigma= 6 loop label dist: 2/7
+(w,1,w): w=1,2: 1 1  rest w/(w+1): True
+graph brute force K<=14: 92 words, mismatches 0
+W16 len 16 K= 2000256 m*= 891/1270 0.7015748031496063 argmin [1782] <12/17: True
+W41 len 41 K= 571221679158823 True r%K!=0: True v(r)= 149729481594/215600073119 True 0.694477879473432 >2/3: True <0.7: True <891/1270: True
+decimals: 0.69447787947343196096 0.70157480314960629921
+NEGATIVE CONTROL: v(r+1) for W41 = 1.0674761096256475 (must differ)
+COMPLETED s3_numbers

@@ -1,0 +1,12 @@
+== NEW-1 together with 'correct' ==
+artifacts/R6-S2/README.md:4: **Audit status of the 2026-11-29 revision (NEW-6 to NEW-14):** one isolated internal audit on 2026-11-29 (`audit2/`; verdict MINOR_FIX) covered version `661e5330`. **The corrections made afterwards have not been reviewed yet** (see "Repair round 1" below). There has been no external review.
+artifacts/R6-S2/README.md:186:  internally"). It no longer says that the audit found NEW-5 correct. The README agrees. The coordinator then replaced the printed labels NEW-1 to NEW-5, which readers can't look up, with references to the items themselves. |
+artifacts/R6-S2/README.md:209: **Audit status.** NEW-1 to NEW-5 were covered by one isolated internal audit on 2026-11-28 (`audit_*`; verdict MINOR_FIX; changes made afterwards). It is recorded as finding NEW-1 to NEW-4 correct (Example `ex:e` as a conditional statement). No such finding is recorded for NEW-5 (Remark `rem:lean-route` and the two
+artifacts/R6-S2/README.md:231: That audit is recorded as finding NEW-1 to NEW-4 correct (NEW-4 as a conditional statement). No such finding is recorded for NEW-5.
+artifacts/R6-S2/audit2/06_notes_readme_and_old.md:3: README "That audit found NEW-1 to NEW-4 correct"; old README (7b86f4e) says the same and adds NEW-5 to the UNAUDITED list. Paper
+== ledger entry for the paper audit of 28 Nov ==
+logs/ledger/ledger-R6.jsonl:24: lated functional); isolated audit MINOR_FIX 14 items fixed; NEW-1..5 checked in one internal audit; Colab compile 18 pp, 0 errors, 0 warnings; THM-0005 note marked superseded","evidence_path":"art
+== control: string that must be found (verdict sentence in the R9 ledger) ==
+logs/ledger/ledger-R9.jsonl:9: r reading README. The verdict is from the auditor's report, not from the notes in audit2","evidence_path":"artifacts/R6-S2/audit2/","checker_1":"skeptic (fresh isolated; not blind)","checker_1_result":"MINOR_
+== control: string that must not be found == []
+COMPLETED a2_provenance

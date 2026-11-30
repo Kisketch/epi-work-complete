@@ -1,0 +1,7 @@
+words 21718 pairs 2320682 violations of v>2/3: 0 min v: 12/17 0.7058823529411765 ((5, 1, 1, 1, 5), 12)
+identity checks: E1 663052 E0 4868 E2 658184 E7 131943 E7(end case) 1878
+NEGATIVE CONTROL v>0.71 violated (must be >0): 23
+Step 8 identities on grid: True
+feasible points with bound 2/3 (must be 0): 0
+NEGATIVE CONTROL feasible points with bound 3/4 (must be >0): 19798
+COMPLETED s1_thmC

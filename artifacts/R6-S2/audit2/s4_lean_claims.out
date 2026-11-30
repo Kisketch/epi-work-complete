@@ -1,0 +1,50 @@
+declarations named in the paper but not found: []
+NEG CONTROL bogus name found? False
+texttt tokens (Sec. Lean) not found literally in Lean sources/yml: ['0fc25fb', '46011329540', '46110437346', '46243212499', '46258792789', '46d1a36', '65db490', '866f9d6', 'Lean.ofReduceBool', 'eb6cafb7', 'lean-audit.yml', 'native_decide', 'sorryAx']
+R7T1 names in yml: 14
+    ['R7T1.cstar_ge', 'R7T1.cstar_gt', 'R7T1.main', 'R7T1.main_iff_mstar', 'R7T1.main_simple', 'R7T1.main_strict', 'R7T1.mstar_gt', 'R7T1.nu_ge_iff_mstar_ge', 'R7T1.propA', 'R7T1.propA_int', 'R7T1.sanity_cstar_example11', 'R7T1.sanity_empty_word', 'R7T1.sanity_propA_instance', 'R7T1.two_thirds_mem_lowerBounds']
+R8 names in yml: 44
+R6S2 names in yml: 16
+R6S7 names in yml: 5
+pins in yml: ['pin_U4a', 'pin_U5', 'pin_kappa']
+AuditR6S2 #print axioms lines: 16 distinct 16
+    printed but absent from yml: []
+AuditR6S7 #print axioms lines: 5 distinct 5
+    printed but absent from yml: []
+AuditR7T1 #print axioms lines: 14 distinct 14
+    printed but absent from yml: []
+AuditR8 #print axioms lines: 47 distinct 47
+    printed but absent from yml: []
+forbidden-token scan done; NEG CONTROL: True
+decide usage R6S7Mstar +kernel: 1 plain: 4
+decide usage R6S2Kl +kernel: 0 plain: 1
+decide usage R6S2Main +kernel: 1 plain: 4
+decide usage R7T1Gap +kernel: 0 plain: 3
+R6S7Mstar imports ['Mathlib.Data.ZMod.Units', 'Mathlib.Algebra.Order.Archimedean.Real.Basic', 'Mathlib.Algebra.Order.Round', 'Mathlib.Logic.Equiv.Fin.Rotate', 'Mathlib.Tactic.LinearCombination']
+R7T1Gap imports ['EpiFormal.R6S7Mstar']
+R7T1Cstar imports ['EpiFormal.R7T1Gap', 'EpiFormal.R6S2Main']
+R8U5Local imports ['EpiFormal.R6S7Mstar']
+R8U5Lower imports ['EpiFormal.R8U5Local', 'EpiFormal.R6S2Localize']
+R8U4Sqrt3 imports ['EpiFormal.R6S2Localize']
+R8Kappa imports ['EpiFormal.R8U5Lower', 'EpiFormal.R8U4Sqrt3']
+R7T1Gap identical to formal copy: True sha in log: True
+R7T1Cstar identical to formal copy: True sha in log: True
+R8U5Local identical to formal copy: True sha in log: True
+R8U5Lower identical to formal copy: True sha in log: True
+R8U4Sqrt3 identical to formal copy: True sha in log: True
+R8Kappa identical to formal copy: True sha in log: True
+AuditR7T1 identical: True sha in log: True
+AuditR8 identical: True sha in log: True
+46011329540 in tex: True in formal logs/PLAN: True
+65db490 in tex: True in formal logs/PLAN: True
+46110437346 in tex: True in formal logs/PLAN: True
+46d1a36 in tex: True in formal logs/PLAN: True
+46243212499 in tex: True in formal logs/PLAN: True
+866f9d6 in tex: True in formal logs/PLAN: True
+46258792789 in tex: True in formal logs/PLAN: True
+0fc25fb in tex: True in formal logs/PLAN: True
+9399 in tex: True in formal logs/PLAN: True
+9401 in tex: True in formal logs/PLAN: True
+9405 in tex: True in formal logs/PLAN: True
+eb6cafb7 in tex: True in formal logs/PLAN: True
+COMPLETED s4_lean_claims

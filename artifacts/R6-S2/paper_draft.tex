@@ -1,9 +1,13 @@
 % =====================================================================================
 % NON-CANONICAL DRAFT / DO NOT CITE / NOT FOR SUBMISSION
 % Written 2026-11-28 by the project orchestrator's drafting agent. Mathematical body only.
-% The section "Prior art and novelty" was filled on 2026-11-28 from artifacts/R6-S2/prior_art.md
-% (LOG-ONLY record of the prior-art check). Remaining PLACEHOLDER-BIB markers: textbook for (F1)-(F3)
-% and a source for the expansion of e (search the file for PLACEHOLDER-).
+% Revised 2026-11-29 by a drafting agent (prover role): Theorems C and D added, prior art, Lean section,
+% numerics and scope updated. The revision is listed as NEW-6 to NEW-14 below (audit status: Section
+% sec:scope and artifacts/R6-S2/README.md).
+% The subsection "Prior art" was filled on 2026-11-28 from artifacts/R6-S2/prior_art.md and updated on
+% 2026-11-29 from research/r7_prior_work_20261129.md and research/r8_prior_work_20261129.md (all three are
+% LOG-ONLY records). Remaining PLACEHOLDER-BIB markers: textbook for (F1)-(F3) and a source for the
+% expansion of e (search the file for PLACEHOLDER-).
 %
 % Source map (the ONLY sources of mathematics in this file):
 %   * PLAN_GRAPH.md, Section "R6 旁支轨" S.1 (all definitions) and S.2 (statements of R6-S1,
@@ -16,22 +20,45 @@
 %       Sec. 5 here  <- R6-S2.md Sec. 5.1-5.6 (Lemma S1 = R6-S1)
 %       Sec. 6 here  <- R6-S2.md Sec. 7.1-7.3 (Theorem R6-S2)
 %   * proofs/R6-S7-mstar.md (PASSED_L2, L3_FORMALIZED): Sec. 7 here <- Steps 0-7.
+%   * proofs/R7-T1.md (PASSED_L2, L3_FORMALIZED): Sec. 8 here <- Steps 1-9.
+%   * proofs/R8-U5.md (PASSED_L2, L3_FORMALIZED): Sec. 9 here <- Steps 1-8.
+%   * proofs/R8-U4a.md (PASSED_L2, L3_FORMALIZED): Sec. 10.1-10.3 here <- Steps 1-7.1; Sec. 10.4
+%       uses Step 7.2 together with R8-U5.md Step 8 (the combination is NEW-9).
+%   * proofs/R9-V1-statement.md (proof in proofs/R9-V1.md: L2_AUDITED only, suggested category 3, not
+%       formalized): only its conclusion (c) is described, in the subsection "Prior art"; it is used in no
+%       proof here. Project node R9-V2 (conversion + AK) is L0_CONJECTURE and is NOT used.
 %   * proofs/R6-S2-remarks.md is NOT used (it is "not audited, must not be cited").
 %   * Lean records: formal/R6_S2.log, formal/R6_S7.log, formal/R6_S2_blueprint.md (Sec. 1, 7).
 %       CI: R6-S7 run 46011329540 (head 65db490); R6-S2 run 46110437346 (head 46d1a36,
 %       full build 9399 jobs, siege gate 16 theorems).
-%   * Numerics (category 4, finite exact computation): experiments/R6-S2/*.out only.
-%   * Prior-art and bibliographic fields: artifacts/R6-S2/prior_art.md (2026-11-28, LOG-ONLY).
+%       R7-T1: formal/R7_T1.log, run 46243212499 (head 866f9d6, PR #12, 9401 jobs, 14 gated theorems).
+%       R8: formal/R8.log, run 46258792789 (head 0fc25fb, PR #14, 9405 jobs, 47 gated results).
+%   * Numerics (category 4, finite exact computation): experiments/R6-S2/*.out; for the 41-letter word
+%     experiments/R7-T1/prover_record.out and PLAN_GRAPH.md "R7 Step 4".
+%   * Prior-art and bibliographic fields: artifacts/R6-S2/prior_art.md (2026-11-28) and, since 2026-11-29,
+%     research/r7_prior_work_20261129.md and research/r8_prior_work_20261129.md (all LOG-ONLY).
 %   * Style / bibliography reference: artifacts/THM-0005/paper_draft.tex (cited as [D5];
-%     its Proposition 9 = prop:input is used as an input in Sec. 8).
+%     its Proposition 9 = prop:input is used as an input in Sec. 11).
 %
-% Material written for this draft (checked in one isolated internal audit 2026-11-28, MINOR_FIX fixed; listed in artifacts/R6-S2/README.md):
+% Material written for this draft (covered by one isolated internal audit 2026-11-28, MINOR_FIX, changes made
+% afterwards; audit status: Section sec:scope; listed in artifacts/R6-S2/README.md):
 %   NEW-1  Remark rem:theta-conv (theta_n = q_n ||q_n alpha|| for n >= 1).
 %   NEW-2  Example ex:calib, the computation nu((1,1)) = 1 from Theorem B.
 %   NEW-3  Proposition prop:W-empty and its proof (W = empty set vs. THM-0005, kappa = 1/4).
 %   NEW-4  Example ex:e (conditional on the classical expansion of e).
 %   NEW-5  Editorial clarifications requested by the v2 audit (D(m,-1) in Lemma D3; empty
 %          sum for k = 1 in (d3)); Remark rem:lean-route (comparison with the Lean route).
+% Material added on 2026-11-29 (audit status: Section sec:scope; all renamings: artifacts/R6-S2/README.md):
+%   NEW-6  Theorem C, Corollary cor:twothirds (replaces the former Corollary cor:half), Sec. 8
+%          (translation of R7-T1) and its paragraph on the logical order Theorem B(i) -> B(ii) -> C(ii).
+%   NEW-7  Theorem D(i) and Sec. 9 (translation of R8-U5).
+%   NEW-8  Theorem D(ii) and Sec. 10.1-10.3 (translation of R8-U4a).
+%   NEW-9  Theorem D(iii) and Sec. 10.4 (explicit combination of the two parts).
+%   NEW-10 Remark rem:no-extension (why 2/3 does not extend to all irrational numbers).
+%   NEW-11 Updated numerical remarks, in particular the 41-letter word (category 4).
+%   NEW-12 Updated subsection "Prior art" and bibliography (Akiyama-Kaneko, Stewart, search scope).
+%   NEW-13 Updated Lean section (Theorems C and D).
+%   NEW-14 Updated title, abstract, introduction, scope and classification.
 % Every place where detail of the source proof was condensed carries a comment
 % "% SRC: <file> <section>" so that an auditor can compare.
 % =====================================================================================
@@ -65,35 +92,49 @@
 \newcommand{\rnd}{\operatorname{round}}
 \newcommand{\dZ}{\operatorname{dist}}
 \newcommand{\cost}{\operatorname{cost}}
+\newcommand{\sg}{\operatorname{sg}}
 \newcommand{\Lat}{\Z\alpha+\Z}
 
 \begin{document}
 
-\title[Sharp KL constants for block-Hurwitz continued fractions]{Sharp Kraaikamp--Liardet constants\\ for block-Hurwitz continued fractions}
+% NEW-14: title, short title and abstract revised 2026-11-29 (audit status: Section sec:scope).
+\title[Sharp KL constants and a uniform lower bound]{Sharp Kraaikamp--Liardet constants for block-Hurwitz\\ continued fractions and a uniform lower bound}
 
 % TODO before submission: author, affiliation, e-mail, acknowledgements, MSC codes, keywords.
+% TODO before submission: AI-use statement (not written).
 \author{[Author name]}
 \date{Draft of \today. Non-canonical; not for citation.}
 
 \begin{abstract}
 Let $\alpha$ be irrational with convergents $p_n/q_n$ and $\theta_n=q_n|q_n\alpha-p_n|$. For real $\beta$
 put $\KL_\alpha(\beta)=\limsup_n\dist{q_n\beta}/\theta_n$ and let $c^*(\alpha)$ be the infimum of
-$\KL_\alpha(\beta)$ over $\beta\notin\Z\alpha+\Z$. A theorem of Kraaikamp and Liardet implies
-$c^*(\alpha)\ge1/4$ for every irrational $\alpha$. We call $\alpha$ a \emph{block-Hurwitz number} if its
+$\KL_\alpha(\beta)$ over $\beta\notin\Z\alpha+\Z$. We call $\alpha$ a \emph{block-Hurwitz number} if its
 partial quotients are $a_0,\dots,a_N,A_1,W,A_2,W,\dots$ for a fixed finite word $W$ of positive
 integers and $A_k\to\infty$. For such $\alpha$ we prove that $c^*(\alpha)=\nu(W)$, where $\nu(W)$ is a
 min--max value on an explicit finite graph with vertex set $\Z/K(W)$, $K(W)$ the continuant of $W$;
 the infimum is attained, and $c^*(\alpha)$ does not depend on $(A_k)$ or on the initial segment. We
-further show $\nu(W)=\min(1,m^*(W))$ with $m^*(W)\ge1/2$ for $K(W)\ge2$ (and $\nu(W)=1$ for $K(W)=1$), so that $c^*(\alpha)\ge1/2$ on this class.
+further show $\nu(W)=\min(1,m^*(W))$ with $m^*(W)>2/3$ for $K(W)\ge2$, and $\nu(W)=1$ for $K(W)=1$. So
+$c^*(\alpha)>2/3$ for each block-Hurwitz number; for the infimum over all words this only gives
+$\inf_W\nu(W)\ge2/3$, and the exact value of this infimum is open.
+For arbitrary irrational $\alpha$ we prove $\KL_\alpha(\beta)\ge1/\sqrt3$ for every $\beta\notin\Z\alpha+\Z$, so
+$c^*(\alpha)\ge1/\sqrt3$. A direct computation at $\alpha=\sqrt3$ and $\beta=(3-\sqrt3)/6$ then gives
+$c^*(\sqrt3)=1/\sqrt3$, attained, and hence $\inf_\alpha c^*(\alpha)=1/\sqrt3$ over all irrational $\alpha$. (The number
+$\sqrt3$ is not block-Hurwitz.)
 For $W=\varnothing$ the formula is consistent with the sharp value $1/4$ found in an earlier project note
-for $(e-1)/2$ in its normalisation (by a short derivation given here, checked only in one internal audit); a
-finite exact computation gives $\nu((5,1,5))=5/6<1$. Both theorems are machine-checked in Lean~4 (CI records,
-runs 46011329540 and 46110437346; builds not re-run for this draft). Nothing here bears on the irrationality of $e+\pi$ or of $\pi$.
+for $(e-1)/2$ in its normalisation (by a short derivation given here, checked only in internal audits); a
+finite exact computation gives $\nu((5,1,5))=5/6<1$. The four main theorems are machine-checked in Lean~4 (CI
+records, runs 46011329540, 46110437346, 46243212499 and 46258792789; builds not re-run for this draft); in
+places the Lean proofs take a different route. Nothing here bears on the irrationality of $e+\pi$ or of
+$\pi$.
 For $W=\varnothing$ and for $\alpha=e$ ($W=(1,1)$) the value $c^*(\alpha)=1$ is a special case of results in
-earlier project manuscripts, which determine the full spectrum. For general $W$, the formula
-$c^*=\nu(W)$, the quantity $\nu(W)$, the examples with $\nu(W)<1$ and the bound $c^*\ge1/2$ were not found in the
-literature consulted; this is a negative search only (MathSciNet and zbMATH were not searched), and no
-literature search was made for the inequality $m^*(W)\ge1/2$.
+earlier project manuscripts, which determine the full spectrum. The value $c^*(\sqrt3)=1/\sqrt3$ and its
+attainment are not claimed as new: related results of Akiyama and Kaneko are known to us only through
+machine-generated paraphrases, and the comparison is not complete, so no attribution is made yet. For general
+$W$, the formula $c^*=\nu(W)$, the quantity $\nu(W)$, the examples with $\nu(W)<1$ and the bounds on $\nu(W)$,
+and, for all irrational $\alpha$, the lower bound $1/\sqrt3$, were not found in the literature consulted; this
+is a negative search only, and it was weak for the finite-word inequalities. The full text of Kraaikamp and
+Liardet was not opened in these searches. MathSciNet and zbMATH were not searched, the full text of a 1981 paper
+of Stewart was not obtained, and no comparison with earlier lower bounds is made.
 \end{abstract}
 
 \maketitle
@@ -118,10 +159,18 @@ $\theta_n$ is defined as $q_n\dist{q_n\alpha}$, which agrees with the definition
 (Remark~\ref{rem:theta-conv}). If $\KL_\alpha(\beta)<1/4$ then $\dist{q_n\beta}<\theta_n/4$ for all large $n$,
 so their theorem gives $c^*(\alpha)\ge1/4$ for every irrational $\alpha$. We do not use \cite{KL}: the half
 of their statement that is needed here is proved in Section~\ref{sec:lemma0} (Lemma~\ref{lem:0} and
-Corollary~\ref{cor:0}). Earlier, Larcher \cite{Larcher} treated the bounded-type case; the statement of
+Corollary~\ref{cor:0}). In the proofs below, Lemma~\ref{lem:0} is used for Corollary~\ref{cor:0} and for
+Lemma~\ref{lem:S1}(c), and Corollary~\ref{cor:0} is used only for the bound $\nu(W)\ge1/4$ in
+Theorem~\ref{thm:A}. Theorem~\ref{thm:D} gives the larger constant $1/\sqrt3$ for every irrational $\alpha$, and its
+proof uses neither of them, so nothing is circular. This compares two statements proved in this paper; it is not
+a comparison with earlier lower bounds in the literature, which we do not make (see the paragraph on Stewart's
+paper in Subsection~\ref{subsec:prior}). Earlier, Larcher \cite{Larcher} treated the bounded-type case; the
+statement of
 \cite{KL} is quoted in a related form in \cite{BDS}; \cite{KL} attribute a related bounded-type statement to
 Stewart \cite{Stewart}, whose full text was not consulted (see the bibliography).
-These sentences repeat the literature summary of \cite{D5}; the prior-art assessment of the present results,
+The descriptions above of Theorem~1 of Kraaikamp--Liardet and of the works of Larcher,
+Bir\'o--Deshouillers--S\'os and Stewart repeat the literature summary of \cite{D5}; the deduction of
+$c^*(\alpha)\ge1/4$ and the comparison of the two definitions of $\theta_n$ are added here. The prior-art assessment of the present results,
 including the special cases already covered by project manuscripts, is in Subsection~\ref{subsec:prior}.
 
 \medskip\noindent\textbf{Block-Hurwitz numbers.} Fix a finite word $W=(w_1,\dots,w_\ell)$ of positive
@@ -159,16 +208,60 @@ Consequently $\nu(W)\ge1/2$ for every $W$.
 \end{introthm}
 % SRC: statement = PLAN_GRAPH.md node-table row R6-S7 = proofs/R6-S7-mstar.md Prop. 1 + Cor. 2.
 
-\begin{corollary}\label{cor:half}
-For every block-Hurwitz number $\alpha$, $c^*(\alpha)\ge1/2$.
+\begin{introthm}\label{thm:C}
+% NEW-6 (audit status: Section sec:scope): statement from proofs/R7-T1.md (Proposition A and Step 9).
+Let $W$ be a finite word of positive integers, $K=K(W)$.
+\begin{enumerate}
+\item[(i)] If $K\ge2$, then $v(r)>2/3$ for every $r\in\Z/K$, $r\ne0$.
+\item[(ii)] For every $W$, $\nu(W)>2/3$ (if $K=1$, then $\nu(W)=1$). Consequently $\inf_W\nu(W)\ge2/3$, where the
+infimum is over all finite words of positive integers, including the empty word.
+\end{enumerate}
+\end{introthm}
+
+\begin{corollary}\label{cor:twothirds}
+For every block-Hurwitz number $\alpha$ (a single block word $W$, $A_k\to\infty$), $c^*(\alpha)=\nu(W)>2/3$.
+Consequently the infimum of $c^*(\alpha)$ over all these numbers is at least $2/3$.
 \end{corollary}
 
-\begin{proof}
-By Theorem~\ref{thm:A}, $c^*(\alpha)=\nu(W)$, and by Theorem~\ref{thm:B}, $\nu(W)\ge1/2$.
-\end{proof}
+The strict inequalities $\nu(W)>2/3$ and $c^*(\alpha)>2/3$ hold for each $W$ and each $\alpha$ separately. Strictness is
+lost in the infimum: the results above do not show $\inf_W\nu(W)>2/3$, and they do not show that $2/3$ is the
+infimum. The exact value of $\inf_W\nu(W)$ is open (Section~\ref{sec:scope}).
 
-Theorem~\ref{thm:B} is a purely combinatorial statement about continuants and does not use
-Theorem~\ref{thm:A}; its proof is in Section~\ref{sec:thmB}.
+Theorems~\ref{thm:B} and~\ref{thm:C} are purely combinatorial statements about continuants and do not use
+Theorem~\ref{thm:A}; their proofs are in Sections~\ref{sec:thmB} and~\ref{sec:thmC}. Theorem~\ref{thm:C}(i) does
+not use Theorem~\ref{thm:B}, and Theorem~\ref{thm:C}(ii) combines it with Theorem~\ref{thm:B}(ii), whose proof
+uses Theorem~\ref{thm:B}(i). Corollary~\ref{cor:twothirds} combines Theorem~\ref{thm:A} with
+Theorem~\ref{thm:C}(ii).
+
+\medskip\noindent\textbf{All irrational numbers.} The next theorem has no condition on $\alpha$ other than
+irrationality. Put
+\[
+\kappa_*:=\inf\{c^*(\alpha):\ \alpha\in\R\setminus\Q\}.
+\]
+(This is not the constant $\kappa$ of \cite{D5} that appears in Section~\ref{sec:examples}.)
+
+\begin{introthm}\label{thm:D}
+% NEW-7, NEW-8, NEW-9 (audit status: Section sec:scope): (i) from proofs/R8-U5.md; (ii) from proofs/R8-U4a.md, Theorem A items
+% 1-3; (iii) combines (i) and (ii).
+\leavevmode
+\begin{enumerate}
+\item[(i)] For every irrational $\alpha$ and every $\beta\in\R\setminus(\Z\alpha+\Z)$,
+$\KL_\alpha(\beta)\ge1/\sqrt3$. Hence $c^*(\alpha)\ge1/\sqrt3$ for every irrational $\alpha$.
+\item[(ii)] Let $\alpha=\sqrt3=[1;\overline{1,2}]$ and $\hat\beta:=(3-\sqrt3)/6$. Then
+$\hat\beta\notin\Z\sqrt3+\Z$, and for \emph{every} $n\ge0$
+\[
+\biggl|\frac{\dist{q_n\hat\beta}}{\theta_n}-\frac1{\sqrt3}\biggr|<\frac1{2q_n}.
+\]
+Hence $\dist{q_n\hat\beta}/\theta_n\to1/\sqrt3$ and $\KL_{\sqrt3}(\hat\beta)=1/\sqrt3$.
+\item[(iii)] $c^*(\sqrt3)=1/\sqrt3$, and the infimum defining $c^*(\sqrt3)$ is attained at $\hat\beta$.
+Moreover $\kappa_*=1/\sqrt3$, and the infimum defining $\kappa_*$ is attained at $\alpha=\sqrt3$.
+\end{enumerate}
+\end{introthm}
+
+Part (i) is proved in Section~\ref{sec:thmD}; parts (ii) and (iii) are proved in Section~\ref{sec:sqrt3}. The
+value at $\sqrt3$ is not claimed as new; see Subsection~\ref{subsec:prior}. The theorem does not contradict
+Corollary~\ref{cor:twothirds}: the partial quotients of $\sqrt3$ are bounded, so $\sqrt3$ is not a
+block-Hurwitz number (Remark~\ref{rem:no-extension}).
 
 \medskip\noindent\textbf{Examples} (Section~\ref{sec:examples}).
 \begin{itemize}
@@ -177,27 +270,39 @@ Theorem~\ref{thm:A}; its proof is in Section~\ref{sec:thmB}.
 \item For $\alpha=(e-1)/2$ ($W=\varnothing$), Theorem~\ref{thm:A} gives $c^*(\alpha)=1$. Combined with
 $j\theta_j\to1/4$ this yields $\inf_{z\notin\Z+\Z\frac{e+1}2}\limsup_j j\dist{Q_jz}=1/4$, attained, which is
 the value $\kappa=1/4$ of \cite{D5} (Proposition~\ref{prop:W-empty}; this derivation was written for this draft and
-has been checked only in one internal audit).
+has been checked only in internal audits).
 \item Granting the classical expansion $e=[2;1,2,1,1,4,1,1,6,\dots]$ (not proved here; original source not
 verified), $e$ is block-Hurwitz with $W=(1,1)$ and $c^*(e)=1$ (Example~\ref{ex:e}; conditional).
 \item A finite exact computation (category~4 in the project's classification) gives $\nu((5,1,5))=5/6<1$,
 $\nu((5,1,1,1,5))=12/17$, and $\nu(W)<1$ for $5733$ of $5890$ words tested (Section~\ref{subsec:numerics}). So
 $c^*$ is not constant on the block-Hurwitz class, provided these computations are correct.
+\item A vertex cost of an explicit word of $41$ letters, recorded exactly (category~4), gives
+$\inf_W\nu(W)\le149729481594/215600073119\approx0.694478$, provided this computation is correct
+(Section~\ref{subsec:numerics}).
 \end{itemize}
 
-\medskip\noindent\textbf{Formal verification.} Theorems~\ref{thm:A} and~\ref{thm:B} and Lemma~\ref{lem:S1}
-are formalized in Lean~4 with Mathlib (CI records; builds not re-run for this draft); the exact boundary of what is machine-checked, the statement
+\medskip\noindent\textbf{Formal verification.} Theorems~\ref{thm:A}--\ref{thm:D},
+Corollary~\ref{cor:twothirds} and Lemma~\ref{lem:S1} are formalized in Lean~4 with Mathlib (CI records; builds
+not re-run for this draft). For Steps~5--8 of the proof of Theorem~\ref{thm:C}(i) the Lean proof takes a
+different route. The exact boundary of what is machine-checked, the statement
 alignment, the axiom lists and the CI runs are in Section~\ref{sec:lean}.
 
-\medskip\noindent\textbf{What is not claimed.} See Section~\ref{sec:scope}. In particular nothing here
-concerns $\pi$, $e+\pi$, or the irrationality of any constant.
+\medskip\noindent\textbf{What is not claimed.} See Section~\ref{sec:scope}. In particular, nothing here
+bears on the irrationality of $\pi$ or $e+\pi$.
 
-\subsection{Prior art and novelty}\label{subsec:prior}
-% SRC: artifacts/R6-S2/prior_art.md (prior-art check of 2026-11-28; LOG-ONLY), sections (a)-(d).
-% Bibliographic fields below are only those marked as checked there.
-This subsection summarises a prior-art check carried out on 2026-11-28 (internal project files and the
-external sources listed below). It is a \emph{negative search}: not finding a result is not a proof that it
-does not exist.
+\subsection{Prior art}\label{subsec:prior}
+% SRC: artifacts/R6-S2/prior_art.md (2026-11-28), sections (a)-(d); research/r7_prior_work_20261129.md
+% (Theorems B, C) and research/r8_prior_work_20261129.md (Theorem D). All three are LOG-ONLY. Where they
+% conflict, the more cautious wording is used; the wording proposed in Sec. 6 of the last report for the value
+% at sqrt 3 is NOT used. Bibliographic fields below are only those marked as checked there.
+% NEW-12 (audit status: Section sec:scope): changes of 2026-11-29 in this subsection (listed in README.md).
+This subsection summarises three prior-art checks (internal project files and the external sources listed
+below): one of 2026-11-28, and two of 2026-11-29, one of them on Theorems~\ref{thm:B} and~\ref{thm:C} and the
+other on Theorem~\ref{thm:D}. We call them the search of 28 November, the \emph{word search} and the
+\emph{uniform search}. All of them are \emph{negative searches}: not finding a result is not a proof that it
+does not exist. In the two searches of 29 November, web pages were read only through a tool that returns
+machine-generated paraphrases, not the original text. Every statement of a theorem below that was obtained in
+this way has to be compared with the original before submission.
 
 \medskip\noindent\textbf{Special cases already covered by project manuscripts.}
 \begin{itemize}
@@ -227,12 +332,61 @@ used in Section~\ref{sec:prelim} are of the same standard kind and are not claim
 \end{itemize}
 The Lean developments of \cite{P2} and \cite{P2E} are reported by their authors and were not re-run for
 this paper. No result of \cite{P2}, \cite{P2E} or \cite{D5} is used in the proofs of
-Theorems~\ref{thm:A} and~\ref{thm:B}.
+Theorems~\ref{thm:A}--\ref{thm:D}.
 
 \medskip\noindent\textbf{The general lower bound $1/4$.} The bound $c^*(\alpha)\ge1/4$ for every irrational
 $\alpha$ follows from Theorem~1 of Kraaikamp and Liardet \cite{KL}. Only the bibliographic data of \cite{KL} were
 checked in the prior-art check; the wording of their Theorem~1 was not re-checked there and is quoted as read
-in \cite{D5}. Corollary~\ref{cor:0} reproves the half that is needed and is not claimed as new.
+in \cite{D5}. Corollary~\ref{cor:0} reproves the half that is needed and is not claimed as new. Two of the works
+citing \cite{KL} quote the criterion with $1/4$, and in the paraphrases they do not discuss whether the constant
+is optimal: Conze and Lema\'nczyk (arXiv:1707.06080, Lemma~2.3) and Conze and Pi\k{e}kniewska
+(arXiv:1209.3798, Lemma~2.4). Which of the papers they cite states it earliest was not determined.
+
+\medskip\noindent\textbf{Stewart's paper (the main gap).} According to project notes, Remark~3 of \cite{KL}
+attributes to Theorem~3 of Stewart \cite{Stewart} a criterion for $\beta\in\Z\alpha+\Z$, in terms of
+$\dist{q_n\beta}$ and $\theta_n$, for $\alpha$ with bounded partial quotients. We know this theorem only
+third-hand (Stewart's theorem as reported in \cite{KL}, as reported in project notes). The full text of
+\cite{Stewart} was not obtained, and Remark~3 of \cite{KL} was not re-checked in the searches described here. The
+paper may contain stronger lower bounds for $\KL_\alpha(\beta)$ (possibly as large as, or larger than, $1/\sqrt3$), results for general
+$\alpha$, or statements about optimality; we could not determine this. For this reason we make no comparison between the bound of
+Theorem~\ref{thm:D}(i) and earlier lower bounds.
+% SRC: logs/evidence/Q-R3-01_stewart.md (third-hand). The formula of the criterion and anything derived from
+% it are deliberately not stated (unaudited derivation; original not seen).
+
+\medskip\noindent\textbf{Akiyama and Kaneko, and the value at $\sqrt3$.} Akiyama and Kaneko \cite{AK} study the
+values of $\limsup_n\dist{\xi\Omega^n}$ ($\xi\in\R$) for a fixed $\Omega$, and among other cases they treat
+quadratic units $\Omega$. (We write $\Omega$ for their base, since $\theta_n$ has another meaning here.) \emph{We
+have read their statements only through machine-generated paraphrases of the arXiv version. No human has compared
+these paraphrases with the original or with the published version, and every detail (hypotheses, theorem numbers,
+the range of $\xi$, and the sets on which equality holds) must be checked before submission.} The paraphrase
+includes the case $\Omega=2+\sqrt3$, which is the large root of $x^2-bx+1$ for $b=4$: their Corollary~4.2,
+together with their Theorem~4.1 for the sets on which equality holds.
+
+The functional $\KL_{\sqrt3}$ can be written in terms of such a $\limsup$: with $\Omega=2+\sqrt3$ and
+$\xi=\Omega\beta/(2\sqrt3)$,
+\[
+\KL_{\sqrt3}(\beta)=2\sqrt3\,\limsup_{k\to\infty}\dist{\xi\Omega^k}\qquad\text{for every real }\beta.
+\]
+This conversion is proved in a project note (\texttt{proofs/R9-V1.md}) and is not reproduced in this paper. Its
+proof does not depend on \cite{AK}. The first audit of the note returned MINOR\_FIX (concerning only
+its statement of dependencies) and was not fully blind. After that repair, a second audit by a fresh auditor
+returned PASSED\_L2; but the project's commit titles had shown that auditor earlier results, and the order of its
+work is self-reported. The note has not been formalized, and it
+has not been reviewed outside the project. The suggested category of the conversion is 3 (a change of variables,
+not progress on the value itself). The conversion is used in no proof of this paper.
+% SRC: proofs/R9-V1-statement.md (c), notation theta -> \Omega (renamed). Status: PLAN_GRAPH.md "R9 Step 4
+% 记录（第 1 次审计）" (MINOR_FIX) and "（第 2 次审计）" (PASSED_L2, suggested category 3, not formalized).
+
+If the paraphrase is accurate, combining it with the conversion is expected to give the value at $\sqrt3$ and
+more detailed information about equality. This combined deduction (project node R9-V2) has been neither written
+out as a proof nor audited, and the original text of \cite{AK} has not been checked. So at present this paper does
+not attribute the value at $\sqrt3$ to \cite{AK}. Nor does it claim the value $c^*(\sqrt3)=1/\sqrt3$ or its
+attainment as new; it only gives a direct proof. Theorem~\ref{thm:D}(i), and hence the lower-bound half of
+$\kappa_*=1/\sqrt3$, concerns every irrational $\alpha$. We do not know of an argument that deduces it from the
+paraphrased statements, which concern fixed $\Omega$, and we claim nothing about the other results or the open
+problems of \cite{AK}. Their other family of quadratic units, the large roots of $x^2-bx-1$, may be related to
+numbers with constant partial quotients. No conversion for that family has been audited, and nothing about it is
+used or claimed here.
 
 \medskip\noindent\textbf{Komatsu's inhomogeneous constants.} As far as the abstract and the partially readable text show, Komatsu
 \cite{Komatsu99} studies, for quasi-periodic (Hurwitzian) $\theta$, the inhomogeneous constant $\mathcal M(\theta,\phi)=\liminf_{|q|\to\infty}|q|\,\dist{q\theta-\phi}$, a
@@ -242,33 +396,77 @@ family the shift is taken in $\Q(\theta)+\Q$ (stated in the abstract of the late
 arXiv:0710.0399), and residue classes of convergent numerators and denominators modulo an integer play a role,
 much as the labels $r_k\in\Z/K$ do here. The formulas of the theorems of \cite{Komatsu99} could not be read in the
 prior-art check, and no conversion between Komatsu's constants and $c^*(\alpha)$ was found or proved; the
-relation between the two problems is therefore open from our side. Further papers in this family (by Komatsu,
-and by Bumby and Flahive) were located but not read.
+relation between the two problems is therefore open from our side. In the word search, the paper of Bumby and
+Flahive, arXiv:0710.0399 (two authors according to the arXiv page; a Crossref record lists three, unresolved),
+was read in paraphrase. It uses a two-sided $\liminf$ over all integers $q$ and residues of
+convergent numerators and denominators modulo an integer; again the functional is different, and whether the
+two can be converted into each other is undetermined. Further papers of Komatsu in this family were located but
+not read.
 
-\medskip\noindent\textbf{Scope of the search.} Internal: the project manuscripts \cite{P2}, \cite{P2E}, a further
+\medskip\noindent\textbf{Other functionals.} Also in paraphrase, we read papers of Pinner (arXiv:1603.06178
+and arXiv:1603.06179; of the latter, the abstract in the word search, and all but the last part of the text in
+the uniform search) and of
+Paudel and Pinner (arXiv:2301.12270, arXiv:2301.08825). They study $\liminf_{|n|\to\infty}|n|\,\dist{n\alpha-\gamma}$
+over all integers $n$, and related suprema over the shift. This is a different functional, and whether it can be
+converted into ours is undetermined. The preprint of Bourla, arXiv:2106.10712, was read in paraphrase in the word
+search. It concerns the approximation of $\beta$ by multiples $m\alpha$, and in the paraphrase no constant of the
+type of $c^*(\alpha)$ along the $q_n$ appears. Work on limits of $\dist{\xi\Omega^n}$ or of linear recurrences
+modulo one was read partly in paraphrase and partly as an abstract only (for example Chen, Ye and Zheng,
+arXiv:2604.14036, in paraphrase; Dubickas, Bull.\ London Math.\ Soc.\ \textbf{38} (2006), 70--80, bibliographic
+data and abstract only). It concerns other functionals or fixed recurrences. We did not compare it in detail, and
+nothing from it is used.
+
+\medskip\noindent\textbf{Scope of the search of 28 November.} Internal: the project manuscripts \cite{P2},
+\cite{P2E}, a further
 project manuscript on Hausdorff dimension (not related), the notes \cite{D5} and THM-0006, and a text search
-of the project files. External: the complete list of works citing \cite{KL} in OpenAlex ($39$ entries, all titles
-read, abstracts where available); Crossref and OpenAlex look-ups; three abstract queries in the arXiv API; nine
+of the project files. External: the complete list of works citing \cite{KL} in OpenAlex ($39$ entries; all titles
+read; abstracts queried for only $7$); Crossref and OpenAlex look-ups; three abstract queries in the arXiv API; nine
 keyword web searches; the journal and Numdam pages of \cite{Komatsu99} and part of its text layer; and the
 abstract pages of some recent work on inhomogeneous approximation (e.g.\ Kim--Liao, arXiv:1508.00520), which
-concern different problems. \emph{Located but not opened} (by web search, used only to locate sources): work of Pinner and of Paudel and
-Pinner on inhomogeneous approximation constants of Minkowski type (a worst case over shifts, a different
-functional); Hartono and Kraaikamp on Hurwitzian numbers for the nearest-integer continued fraction; and
-dimension-theoretic papers of Kim, Rams and Wang and of Bugeaud, Kim, Lim and Rams. \emph{Possibly related,
-not read:} A.~Bourla, \emph{Ostrowski Numeration, Alternating Expansions and Inhomogeneous Linear Approximation},
-arXiv:2106.10712 (found by an arXiv abstract query; its abstract does not mention a KL-type constant along the
-$q_n$). \emph{Not searched or not obtained:} MathSciNet and zbMATH; the full texts of \cite{KL},
-of Stewart \cite{Stewart}, and of \cite{BDS} (a scanned copy that could not be read); the theorem formulas of
-\cite{Komatsu99} and the full texts of the related papers; the monographs of Cusick--Flahive, Rockett--Sz\"usz and
-Perron; Google Scholar citations.
+concern different problems. \emph{Located but not opened} (by web search, used only to locate sources): Hartono
+and Kraaikamp on Hurwitzian numbers for the nearest-integer continued fraction, and
+dimension-theoretic papers of Kim, Rams and Wang and of Bugeaud, Kim, Lim and Rams.
 
-\medskip\noindent\textbf{Conclusion.} Within this search, the following were \emph{not found in the literature
+\medskip\noindent\textbf{Scope of the two searches of 29 November.} \emph{Word search} (Theorems~\ref{thm:B}
+and~\ref{thm:C}): internal text searches, $35$ web searches (used only to locate sources), the Crossref record of
+\cite{KL}, the OpenAlex list of works citing \cite{KL} ($39$ titles), and the pages recorded in the project's
+report. They include the papers named above and work on characterized subgroups and on cocycles over rotations.
+\emph{In the direction of finite continuants, which is the relevant one for the inequalities
+$m^*(W)\ge1/2$ and $m^*(W)>2/3$, this search was weak}: apart from one paper (Bumby and Flahive,
+arXiv:0710.0677), the hits were seen only as search results and were not opened. No weighted min--max
+inequality over the non-zero residues was seen in them. \emph{Uniform search} (Theorem~\ref{thm:D}): internal
+text searches, $19$ web searches, and $23$ page requests. One of these requests, for the list of works citing \cite{AK} in OpenAlex, failed (HTTP~429), so
+that list was not obtained. The direction of three-distance theorems was searched only weakly.
+
+\medskip\noindent\textbf{Not searched or not obtained} (this list is not complete)\textbf{.} MathSciNet and zbMATH (neither was searched, in any of the
+three checks); Google Scholar citations; the full text of Stewart \cite{Stewart}, the main gap (see above); the
+full text of \cite{KL}, which was not opened in any of the three checks; the original PDF and the published
+version of \cite{AK}, including its journal volume, pages and journal DOI; the list of works citing \cite{AK}; the
+full text of \cite{Larcher}; the text of \cite{BDS} (a scanned copy that could not be read); the theorem formulas of
+\cite{Komatsu99} and the full texts of Komatsu's related papers; Dubickas's 2006 paper beyond its abstract; papers
+of Conze (1980, 2009), Burger (2000), Bir\'o and S\'os (2003), and Lema\'nczyk, Mentzen and Nakada (2003); work of
+Barnes and Swinnerton-Dyer; and the monographs of Cusick--Flahive, Rockett--Sz\"usz and Perron. Some of the pages
+opened on 29 November were read only in part. The search through two dedicated paper-search tools that the
+project's procedure asks for was not carried out on 29 November; only general web search and page requests were
+used.
+
+\medskip\noindent\textbf{Conclusion.} Within these searches, the following were \emph{not found in the literature
 consulted (a negative search only)}: the formula $c^*(\alpha)=\nu(W)$ for a general block word $W$ together with its
 attainment and its independence of $(A_k)$ and of the initial segment; the finite graph $G_W$ and the quantity
-$\nu(W)$; the examples with $\nu(W)<1$ (Subsection~\ref{subsec:numerics}); and the uniform bound $c^*(\alpha)\ge1/2$
-on the block-Hurwitz class (Corollary~\ref{cor:half}). This content beyond the cited special cases concerns all
-cases other than $W=\varnothing$ and the single number $\alpha=e$. For the combinatorial inequality $m^*(W)\ge1/2$ of
-Theorem~\ref{thm:B}(i), \emph{no literature search was carried out}; it may restate classical facts about continuants.
+$\nu(W)$; the examples with $\nu(W)<1$ (Subsection~\ref{subsec:numerics}); and the bound $c^*(\alpha)>2/3$ for each
+block-Hurwitz number (Corollary~\ref{cor:twothirds}). This content beyond the cited special cases concerns all
+cases other than $W=\varnothing$ and the single number $\alpha=e$.
+
+\emph{Theorems~\ref{thm:B} and~\ref{thm:C}.} The word search found no precedent for the inequalities
+$m^*(W)\ge1/2$ and $m^*(W)>2/3$ for finite words (a negative search only, and weak in the direction of finite
+continuants, as said above). They may still restate known facts about continuants.
+
+\emph{Theorem~\ref{thm:D}.} The lower bound of part (i) was not found in the literature consulted (a negative
+search only). The gaps listed above remain open, and Stewart's paper is the main one. The status of this bound is:
+\emph{Candidate, pending a literature check. A search report suggested ``category-1 candidate (negative search
+only)''; this has not been adopted, and the final category is undetermined.} The optimality of the
+constant, i.e.\ $\kappa_*=1/\sqrt3$, combines this bound with the value at $\sqrt3$. We do not claim the value at
+$\sqrt3$ as new, so the only candidate in this combination is the bound of part (i).
 
 % =====================================================================================
 \section{Definitions and the finite graph}\label{sec:defs}
@@ -308,7 +506,7 @@ $c^*(\alpha):=\inf_{\beta\notin\Z\alpha+\Z}\KL_\alpha(\beta)$.
 \end{definition}
 
 \begin{remark}\label{rem:theta-conv}
-% NEW-1 (not audited).
+% NEW-1 (audit status: Section sec:scope).
 For $n\ge1$ one has $|q_n\alpha-p_n|<1/q_{n+1}$ by (D2) of Lemma~\ref{lem:D}, and $q_{n+1}\ge q_n+q_{n-1}$ by (F1)
 since $a_{n+1}\ge1$, while $q_n+q_{n-1}\ge q_1+q_0\ge2$ by the monotonicity in (D1); so $|q_n\alpha-p_n|<1/2$. Hence
 $|q_n\alpha-p_n|=\dist{q_n\alpha}$ and $\theta_n=q_n\dist{q_n\alpha}$, the normalisation of \cite{KL} as read in
@@ -940,10 +1138,851 @@ $\nu(W)=1$, again under both readings.
 Finally, by part (i), $\nu(W)\ge\min(1,1/2)=1/2$ if $K\ge2$, and $\nu(W)=1$ if $K=1$. \qed
 
 % =====================================================================================
+\section{Proof of Theorem C}\label{sec:thmC}
+% NEW-6: this section (audit status: Section sec:scope). Translation of proofs/R7-T1.md (PASSED_L2, L3_FORMALIZED),
+% Steps 1-9, with the same step numbers and the same equation numbers (E0)-(E8). Renamings (source -> here),
+% also listed in artifacts/R6-S2/README.md:
+%   X_j -> \chi_j;  z_j -> \zeta_j;  n_j -> \mu_j;  n = n_{i+1} -> \mu;  T -> \Phi;  (H) -> (HC);
+%   a = c_i/c_{i+1} -> \gamma;  b = c'_{i+1}/c'_i -> \gamma';
+%   alpha = 1/(1+a) = c_{i+1}/c_{i+2} -> \hat\gamma;  beta = c'_{i+2}/c'_{i+1} -> \hat\gamma'.
+% Lean: Steps 5-8 are replaced there by a certificate (different route); see Section sec:lean.
+
+\emph{What is used.} This section uses from Section~\ref{sec:thmB} only the extension of $c_j,c'_j$ to
+$0\le j\le\ell+1$ with the positivity statements made there, the recurrences (R) and (L) of Step~1, the
+splitting identity of Step~2, and, only for part (ii), Theorem~\ref{thm:B}(ii). It does not use
+Lemma~\ref{lem:S1} or Theorem~\ref{thm:A}; Theorem~\ref{thm:A} enters only in the proof of
+Corollary~\ref{cor:twothirds}.
+
+\emph{Logical order.} The proof of Theorem~\ref{thm:B}(ii) (Step~7 of Section~\ref{sec:thmB}) uses
+Theorem~\ref{thm:B}(i) at one place: in the upper bound $\nu(W)\le\min(1,m^*)$, to replace
+$\max(m^*,1/2)$ by $m^*$. Its lower bound and the case $K=1$ do not use part (i). The proof of
+Theorem~\ref{thm:C}(i) below uses neither part of Theorem~\ref{thm:B}. Theorem~\ref{thm:C}(ii) then follows from
+Theorem~\ref{thm:C}(i) and Theorem~\ref{thm:B}(ii), and so depends on Theorem~\ref{thm:B}(i) through
+Theorem~\ref{thm:B}(ii). Nothing in Section~\ref{sec:thmB} uses Theorem~\ref{thm:C}, so there is no circularity.
+(Theorem~\ref{thm:C}(i) implies Theorem~\ref{thm:B}(i); Theorem~\ref{thm:B} and its proof are kept as they are.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(i)]
+Let $K=K(W)\ge2$ and let $r\in\Z$ with $r\not\equiv0\pmod K$. We show $v(r)>2/3$.
+
+% SRC: proofs/R7-T1.md Step 1.
+\emph{Step 1 (notation and known identities).} Since $K\ge2$, $\ell\ge1$. As in Section~\ref{sec:thmB},
+$c_0=0$, $c_1=1$, $c_{\ell+1}=K$; $c'_0=K$, $c'_\ell=1$, $c'_{\ell+1}=0$; and $c_j\ge1$ for $1\le j\le\ell+1$,
+$c'_j\ge1$ for $0\le j\le\ell$. Steps~1 and~2 of Section~\ref{sec:thmB} give
+\begin{itemize}
+\item[(R)] $c_{j+1}=w_jc_j+c_{j-1}$ ($1\le j\le\ell$);
+\item[(L)] $c'_{j-1}=w_jc'_j+c'_{j+1}$ ($1\le j\le\ell$);
+\item[(Sp)] $c_{j+1}c'_j+c_jc'_{j+1}=K$ ($0\le j\le\ell$).
+\end{itemize}
+
+% SRC: proofs/R7-T1.md Step 2.
+\emph{Step 2 (centred representatives and defects).} For $0\le j\le\ell+1$ let $\chi_j\in\Z$ satisfy
+$\chi_j\equiv c_jr\pmod K$ and $|\chi_j|=d_K(c_jr)$; if there are two such integers, choose either of them. Since
+$c_0r=0$ and $c_{\ell+1}r=Kr\equiv0\pmod K$, we have $\chi_0=\chi_{\ell+1}=0$. For $1\le j\le\ell$ put
+\[
+\zeta_j:=\frac{\chi_j}{c_jc'_j},\qquad \mu_j:=\frac{w_j\chi_j+\chi_{j-1}-\chi_{j+1}}K.
+\]
+We call $\mu_j$ the \emph{defect} at $j$. By definition, $v(r)=\max_{1\le j\le\ell}|\zeta_j|$. Moreover $\mu_j\in\Z$, because by (R)
+$w_j\chi_j+\chi_{j-1}-\chi_{j+1}\equiv(w_jc_j+c_{j-1}-c_{j+1})r=0\pmod K$.
+
+\emph{Suppose, for contradiction,} that $v(r)\le2/3$, that is,
+\[
+|\zeta_j|\le\tfrac23\qquad(1\le j\le\ell).\tag{HC}
+\]
+
+% SRC: proofs/R7-T1.md Step 3.
+\emph{Step 3 (the smallest index with a non-zero defect).} We claim that some $\mu_j$ is non-zero. If all
+$\mu_j=0$, then $\chi_{j+1}=w_j\chi_j+\chi_{j-1}$ for $1\le j\le\ell$. Since $\chi_0=0=c_0\chi_1$ and
+$\chi_1=c_1\chi_1$, induction on $j$ with (R) gives $\chi_j=c_j\chi_1$ for $0\le j\le\ell+1$. Hence
+$0=\chi_{\ell+1}=K\chi_1$, so $\chi_1=0$. But $\chi_1\equiv c_1r=r\not\equiv0\pmod K$, a contradiction.
+
+Let $i:=\min\{j\in[1,\ell]:\mu_j\ne0\}$. If $\mu_i<0$, replace $r$ by $-r$ and every $\chi_j$ by $-\chi_j$. Then
+$-\chi_j\equiv c_j(-r)\pmod K$ and $|-\chi_j|=d_K(-c_jr)$, so the requirements of Step~2 still hold; all
+$\zeta_j$ and $\mu_j$ change sign, $v(-r)=v(r)$, (HC) and $-r\not\equiv0\pmod K$ still hold, and $i$ is
+unchanged. So we may assume $\mu_i\ge1$.
+
+For $1\le j<i$ we have $\mu_j=0$. The induction with (R) just made, carried out only up to $j=i$, gives
+$\chi_j=c_j\chi_1$ for $0\le j\le i$. By the definition of $\mu_i$ and (R),
+\[
+\chi_{i+1}=w_i\chi_i+\chi_{i-1}-K\mu_i=(w_ic_i+c_{i-1})\chi_1-K\mu_i=c_{i+1}\chi_1-K\mu_i.
+\]
+Multiplying by $c_i$ and using $c_i\chi_1=\chi_i$ gives
+\[
+c_i\chi_{i+1}=c_{i+1}\chi_i-Kc_i\mu_i.\tag{E1}
+\]
+
+% SRC: proofs/R7-T1.md Step 4.
+\emph{Step 4 ($i=\ell$ is impossible).} If $i=\ell$, then $\chi_{i+1}=0$ and $c_{i+1}=K$, so (E1) becomes
+$0=K\chi_\ell-Kc_\ell\mu_\ell$, that is, $\chi_\ell=c_\ell\mu_\ell$. Since $c'_\ell=1$,
+\[
+\zeta_\ell=\mu_\ell\ge1,\tag{E0}
+\]
+which contradicts (HC). Hence $i+1\le\ell$.
+
+% SRC: proofs/R7-T1.md Step 5.
+\emph{Step 5 (coupling of the indices $i$ and $i+1$).} Put
+\[
+\gamma:=\frac{c_i}{c_{i+1}},\qquad\gamma':=\frac{c'_{i+1}}{c'_i}.
+\]
+Since $i\ge1$, $c_i\ge1$ and so $\gamma>0$. Since $i+1\le\ell$, $c'_{i+1}\ge1$ and so $\gamma'>0$; by (L) with
+$j=i+1$, $c'_i=w_{i+1}c'_{i+1}+c'_{i+2}\ge c'_{i+1}$, so $\gamma'\le1$. Substitute $\chi_i=c_ic'_i\zeta_i$ and
+$\chi_{i+1}=c_{i+1}c'_{i+1}\zeta_{i+1}$ into (E1) and divide by $c_ic_{i+1}c'_i>0$:
+\[
+\gamma'\zeta_{i+1}=\zeta_i-\frac K{c_{i+1}c'_i}\,\mu_i.
+\]
+By (Sp) with $j=i$, $\dfrac K{c_{i+1}c'_i}=1+\dfrac{c_ic'_{i+1}}{c_{i+1}c'_i}=1+\gamma\gamma'$. Therefore
+\[
+\zeta_i=(1+\gamma\gamma')\mu_i+\gamma'\zeta_{i+1}.\tag{E2}
+\]
+
+% SRC: proofs/R7-T1.md Step 6.
+\emph{Step 6 ($\mu_i=1$, $w_{i+1}=1$, and two inequalities).}
+\begin{itemize}
+\item $\mu_i=1$: by (E2), (HC) and $0<\gamma'\le1$,
+$(1+\gamma\gamma')\mu_i=\zeta_i-\gamma'\zeta_{i+1}\le\frac23+\frac23\gamma'\le\frac43$. Since
+$1+\gamma\gamma'>1$ and $\mu_i\ge1$, it follows that $\mu_i<\frac43$, i.e.\ $\mu_i=1$.
+\item Put $\mu_i=1$ in (E2). Since $\zeta_i\le\frac23$,
+\[
+-\gamma'\zeta_{i+1}=1+\gamma\gamma'-\zeta_i\ge\tfrac13+\gamma\gamma'.\tag{E3}
+\]
+\item By (HC), $-\gamma'\zeta_{i+1}\le\frac23\gamma'$. With (E3) this gives
+$\frac23\gamma'\ge\frac13+\gamma\gamma'$, that is,
+\[
+\gamma'(2-3\gamma)\ge1.\tag{E4}
+\]
+\item Since $\gamma'>0$, (E4) gives $2-3\gamma>0$. Then, as $\gamma'\le1$,
+$2-3\gamma\ge\gamma'(2-3\gamma)\ge1$, so $\gamma\le\frac13$. Since $\gamma>0$, (E4) also gives
+$\frac1{\gamma'}\le2-3\gamma<2$.
+\item $w_{i+1}=1$: put $\hat\gamma':=c'_{i+2}/c'_{i+1}$. Here $i+2\le\ell+1$, $c'_{i+1}\ge1$ and
+$c'_{i+2}\ge0$, so $\hat\gamma'\ge0$. By (L) with $j=i+1$,
+$\frac1{\gamma'}=w_{i+1}+\hat\gamma'\ge w_{i+1}$. Since $\frac1{\gamma'}<2$, the integer $w_{i+1}$ equals $1$, and
+$\frac1{\gamma'}=1+\hat\gamma'$.
+\item By (E4), $1+\hat\gamma'=\frac1{\gamma'}\le2-3\gamma$, that is,
+\[
+0\le\hat\gamma'\le1-3\gamma.\tag{E5}
+\]
+Since $\gamma>0$, also $\hat\gamma'<1$.
+\item Divide (E3) by $\gamma'$ and use $\frac1{\gamma'}=1+\hat\gamma'$:
+\[
+\zeta_{i+1}\le-\frac{1+\hat\gamma'}3-\gamma.\tag{E6}
+\]
+\end{itemize}
+
+% SRC: proofs/R7-T1.md Step 7.
+\emph{Step 7 (coupling of the indices $i+1$ and $i+2$).} Write $\mu:=\mu_{i+1}\in\Z$ and
+$\hat\gamma:=\dfrac1{1+\gamma}$.
+\begin{itemize}
+\item By (R) with $j=i+1$ and $w_{i+1}=1$, $c_{i+2}=c_{i+1}+c_i=(1+\gamma)c_{i+1}$, so
+$\hat\gamma=c_{i+1}/c_{i+2}$.
+\item Put $\mu_i=1$ in (E1) and divide by $c_{i+1}$: $\chi_i=\gamma\chi_{i+1}+K\gamma$. By the definition of
+$\mu_{i+1}$ and $w_{i+1}=1$,
+\[
+\chi_{i+2}=\chi_{i+1}+\chi_i-K\mu=(1+\gamma)\chi_{i+1}-K(\mu-\gamma).
+\]
+\item Put $\Phi:=\dfrac{\chi_{i+2}}{c_{i+2}c'_{i+1}}$ and divide the last identity by $c_{i+2}c'_{i+1}>0$. The
+term with $\chi_{i+1}$ becomes
+$\dfrac{(1+\gamma)\chi_{i+1}}{c_{i+2}c'_{i+1}}=\dfrac{\chi_{i+1}}{c_{i+1}c'_{i+1}}=\zeta_{i+1}$, and by (Sp) with
+$j=i+1\le\ell$,
+$\dfrac K{c_{i+2}c'_{i+1}}=1+\dfrac{c_{i+1}c'_{i+2}}{c_{i+2}c'_{i+1}}=1+\hat\gamma\hat\gamma'$. Hence
+\[
+\Phi=\zeta_{i+1}-(\mu-\gamma)(1+\hat\gamma\hat\gamma').\tag{E7}
+\]
+\item We claim that
+\[
+|\Phi|\le\tfrac23\hat\gamma'.\tag{E8}
+\]
+If $i+2\le\ell$, then $\chi_{i+2}=c_{i+2}c'_{i+2}\zeta_{i+2}$, so $\Phi=\hat\gamma'\zeta_{i+2}$ and (HC) gives
+(E8). If $i+2=\ell+1$, then $\chi_{i+2}=\chi_{\ell+1}=0$ and $c'_{i+2}=c'_{\ell+1}=0$, so $\Phi=0=\hat\gamma'$ and
+(E8) holds. By Step~4, $i+2\le\ell+1$, so these two cases cover everything.
+\end{itemize}
+
+% SRC: proofs/R7-T1.md Step 8.
+\emph{Step 8 (three cases for $\mu$, each contradictory).} The integer $\mu$ satisfies $\mu\ge1$, $\mu=0$ or
+$\mu\le-1$.
+\begin{itemize}
+\item \emph{Case $\mu\ge1$.} By Step~6, $\gamma\le\frac13$, so $\mu-\gamma\ge\frac23$. Since
+$1+\hat\gamma\hat\gamma'\ge1$, $(\mu-\gamma)(1+\hat\gamma\hat\gamma')\ge\frac23$. By (E7) and (E6),
+\[
+\Phi\le-\frac{1+\hat\gamma'}3-\gamma-\frac23=-1-\frac{\hat\gamma'}3-\gamma.
+\]
+By (E8), $\Phi\ge-\frac23\hat\gamma'$. Together, $1+\gamma\le\frac{\hat\gamma'}3$. But the left side is $>1$, and the
+right side is $\le\frac13$ by (E5), a contradiction.
+\item \emph{Case $\mu=0$.} By (E7), $\Phi=\zeta_{i+1}+\gamma(1+\hat\gamma\hat\gamma')$. By (E6),
+\[
+\Phi\le-\frac{1+\hat\gamma'}3-\gamma+\gamma+\gamma\hat\gamma\hat\gamma'
+=-\frac{1+\hat\gamma'}3+\gamma\hat\gamma\hat\gamma'.
+\]
+By (E8), $\Phi\ge-\frac23\hat\gamma'$. Combining the two and multiplying by $3$ gives
+$1+\hat\gamma'\le2\hat\gamma'+3\gamma\hat\gamma\hat\gamma'$, that is,
+\[
+1\le\hat\gamma'(1+3\gamma\hat\gamma)=\hat\gamma'\,\frac{1+4\gamma}{1+\gamma}.
+\]
+So $1+\gamma\le\hat\gamma'(1+4\gamma)$. Since $1+4\gamma>0$, (E5) gives
+\[
+1+\gamma\le(1-3\gamma)(1+4\gamma)=1+\gamma-12\gamma^2.
+\]
+Hence $\gamma^2\le0$, which contradicts $\gamma>0$.
+\item \emph{Case $\mu\le-1$.} Now $-(\mu-\gamma)=\gamma-\mu\ge1+\gamma>0$. Since $1+\hat\gamma\hat\gamma'>0$ and
+$(1+\gamma)\hat\gamma=1$,
+\[
+-(\mu-\gamma)(1+\hat\gamma\hat\gamma')\ge(1+\gamma)(1+\hat\gamma\hat\gamma')=1+\gamma+\hat\gamma'.
+\]
+By (E7) and $\zeta_{i+1}\ge-\frac23$, which is part of (HC), $\Phi\ge\frac13+\gamma+\hat\gamma'$. By (E8),
+$\Phi\le\frac23\hat\gamma'$. Together, $\frac13+\gamma+\frac{\hat\gamma'}3\le0$. But the left side is $>0$, a
+contradiction.
+\end{itemize}
+All three cases are contradictory, so (HC) is false, and $v(r)>2/3$.
+\end{proof}
+
+% SRC: proofs/R7-T1.md Step 9. Not translated: the equivalence "nu(W)>=2/3 for all W <=> m*(W)>=2/3 for all
+% W with K(W)>=2", which is part of the project statement R7-T1 but not of Theorem C. The source concludes
+% nu(W)>2/3 for each W, hence nu(W)>=2/3 for all W; the sentence on inf_W nu(W) records this last statement.
+\begin{proof}[Proof of Theorem~\ref{thm:C}(ii)]
+\emph{Step 9.} If $K(W)\ge2$, then $\Z/K\setminus\{0\}$ is finite and non-empty, so Theorem~\ref{thm:C}(i) gives
+$m^*(W)=\min_{r\ne0}v(r)>2/3$. By Theorem~\ref{thm:B}(ii), $\nu(W)=\min(1,m^*(W))>2/3$. If $K(W)=1$, then
+$\nu(W)=1>2/3$ by Theorem~\ref{thm:B}(ii). So $\nu(W)>2/3$ for every finite word $W$, including the empty word.
+In particular $2/3$ is a lower bound of the set of all values $\nu(W)$, i.e.\ $\inf_W\nu(W)\ge2/3$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:twothirds}]
+Let $\alpha$ be a block-Hurwitz number with block word $W$. By Theorem~\ref{thm:A}, $c^*(\alpha)=\nu(W)$, and by
+Theorem~\ref{thm:C}(ii), $\nu(W)>2/3$. The last assertion of the corollary holds because $2/3$ is a lower bound of
+the set of these values.
+\end{proof}
+
+% =====================================================================================
+\section{Proof of Theorem D(i): the lower bound for every irrational number}\label{sec:thmD}
+% NEW-7: this section (audit status: Section sec:scope). Translation of proofs/R8-U5.md (PASSED_L2, L3_FORMALIZED),
+% Steps 1-8, with the same step numbers; its equations (1)-(13) are (U1)-(U13) here. Renamings
+% (source -> here), also listed in artifacts/R6-S2/README.md:
+%   e_n=|eps_n| -> h_n;  tau (threshold) -> \Gamma;  (H) -> (HD);  N -> \bar n;  n_0 (Step 2) -> \tilde n;
+%   w (integer coefficient, Step 2) -> v (as in the proof of Lemma lem:0);  j (index of the linear system,
+%   Step 2) -> i;  a=a_{n+1} -> written out as a_{n+1};  x -> \varphi;  v=q_{n-1}/q_n -> \psi;
+%   s=x+v -> \Psi;  z_n -> Z_n;  l, r (neighbouring defects) -> n^-, n^+;  t (index in (7)) -> j;
+%   P_i, Q_i -> U_i, V_i;  G, H -> F, H;  M -> \Delta;  j=r-n -> d_+;  k=n-l -> d_-;
+%   rho, sigma, rho', sigma' -> \omega_1, \omega_2, \omega'_1, \omega'_2.
+% Unchanged (same meaning as in Sections 3-4): alpha_n, a_n, p_n, q_n, eps_n, theta_n, rho_n, y_n, m_n.
+
+In this section $\alpha$ is an arbitrary irrational number and $\beta$ an arbitrary real number; the notation for
+block-Hurwitz numbers of Subsection~\ref{subsec:notation} is not in force. There is no condition on the partial
+quotients, which may be bounded or unbounded. All facts about continued fractions that are needed are proved in
+Step~1 from the algorithm (some of them are also contained in (F1), (F2) and Lemma~\ref{lem:D}), and no
+convergence theorem is used. The proof does not use Lemma~\ref{lem:0}, Corollary~\ref{cor:0}, or any result of
+Sections~\ref{sec:S1}--\ref{sec:thmC}; the argument of Step~2 is of the same kind as the second half of the
+proof of Lemma~\ref{lem:0}, and it is written out because the hypothesis of that lemma is not available here.
+
+\medskip\noindent\textbf{Step 1 (continued-fraction facts).}
+% SRC: proofs/R8-U5.md 1.1.
+
+\emph{1.1 (the algorithm).} The regular continued fraction is given by $\alpha_0=\alpha$, $a_n=\lfloor\alpha_n\rfloor$
+and $\alpha_{n+1}=1/(\alpha_n-a_n)$ ($n\ge0$).
+\begin{itemize}
+\item Every $\alpha_n$ is irrational, by induction on $n$: if $\alpha_n$ is irrational, then $\alpha_n-a_n$ is a
+non-zero irrational number, and its reciprocal is irrational.
+\item Hence $0<\alpha_n-a_n<1$ and so $\alpha_{n+1}>1$. Therefore, for $n\ge1$, $a_n$ is an integer $\ge1$ and
+$\alpha_n>a_n$ (because $\alpha_n$ is irrational).
+\item By definition, $\alpha_n=a_n+1/\alpha_{n+1}$ for $n\ge0$.
+\end{itemize}
+
+% SRC: proofs/R8-U5.md 1.2.
+\emph{1.2 ($p_n$ and $q_n$).} By definition $p_{-1}=1$, $q_{-1}=0$, $p_0=a_0$, $q_0=1$, and
+$p_{n+1}=a_{n+1}p_n+p_{n-1}$, $q_{n+1}=a_{n+1}q_n+q_{n-1}$ for $n\ge0$.
+\begin{itemize}
+\item For $n\ge-1$, $p_{n+1}q_n-p_nq_{n+1}=(-1)^n$. For $n=-1$ the left side is $a_0\cdot0-1\cdot1=-1$. If the
+identity holds for $n$, then by the recurrence
+$p_{n+2}q_{n+1}-p_{n+1}q_{n+2}=p_nq_{n+1}-p_{n+1}q_n=-(-1)^n$, so it holds for $n+1$.
+\item For $n\ge0$, $q_n\ge1$ and $q_{n+1}\ge q_n$: we have $q_{-1}=0$ and $q_0=1$, and
+$q_{n+1}=a_{n+1}q_n+q_{n-1}\ge q_n$ gives both claims by induction. Hence, for $n\ge0$,
+$q_{n+2}\ge q_{n+1}+q_n\ge2q_n$, and so $q_n\to\infty$.
+\end{itemize}
+
+% SRC: proofs/R8-U5.md 1.3.
+\emph{1.3 ($\varepsilon_n$ and $h_n$).} For $n\ge-1$ put $\varepsilon_n:=q_n\alpha-p_n$ and $h_n:=|\varepsilon_n|$.
+\begin{itemize}
+\item For $n\ge0$, $\alpha_{n+1}\varepsilon_n+\varepsilon_{n-1}=0$. For $n=0$: by 1.1,
+$\varepsilon_0=\alpha-a_0=1/\alpha_1$, and $\varepsilon_{-1}=-1$. If the identity holds for $n$, then by 1.2
+$\varepsilon_{n+1}=a_{n+1}\varepsilon_n+\varepsilon_{n-1}=(a_{n+1}-\alpha_{n+1})\varepsilon_n
+=-\varepsilon_n/\alpha_{n+2}$, so $\alpha_{n+2}\varepsilon_{n+1}+\varepsilon_n=0$.
+\item Hence $\varepsilon_n=-\varepsilon_{n-1}/\alpha_{n+1}$ for $n\ge0$. From $\varepsilon_{-1}=-1$ and
+$\alpha_{n+1}>1$ we obtain by induction that $\varepsilon_n=(-1)^nh_n$ and $h_n>0$ for $n\ge-1$, and that
+\[
+1=h_{-1}>h_0>h_1>\cdots,\qquad\frac{h_n}{h_{n-1}}=\frac1{\alpha_{n+1}}\quad(n\ge0).
+\]
+\item For $n\ge0$, multiply $\varepsilon_{n+1}=a_{n+1}\varepsilon_n+\varepsilon_{n-1}$ by $(-1)^{n-1}$:
+\[
+h_{n-1}=a_{n+1}h_n+h_{n+1}.\tag{U1}
+\]
+\item For $n\ge-1$, $q_n\varepsilon_{n+1}-q_{n+1}\varepsilon_n=q_{n+1}p_n-q_np_{n+1}=(-1)^{n+1}$. Multiplying by
+$(-1)^{n+1}$ gives
+\[
+q_nh_{n+1}+q_{n+1}h_n=1.\tag{U2}
+\]
+\end{itemize}
+
+% SRC: proofs/R8-U5.md 1.4.
+\emph{1.4 (local parameters).} For $n\ge1$ put
+\[
+\varphi:=\frac{h_{n+1}}{h_n}=\frac1{\alpha_{n+2}},\qquad\psi:=\frac{q_{n-1}}{q_n};
+\]
+they depend on $n$. By 1.1, $0<\varphi<1$. Since $n-1\ge0$, 1.2 gives $0<\psi\le1$. All estimates below hold for
+all $\varphi,\psi\in(0,1]$, so it does not matter whether the endpoints occur.
+\begin{itemize}
+\item By the recurrence for $q_n$, $q_{n+1}=(a_{n+1}+\psi)q_n$; by (U1), $h_{n-1}=(a_{n+1}+\varphi)h_n$.
+\item By $\theta_n=q_nh_n$ and (U2), $(\varphi+a_{n+1}+\psi)\theta_n=1$. Hence
+\[
+\theta_n=\frac1{a_{n+1}+\varphi+\psi},\quad\theta_{n+1}=\varphi(a_{n+1}+\psi)\theta_n,\quad
+\theta_{n-1}=\psi(a_{n+1}+\varphi)\theta_n.\tag{U3}
+\]
+\item Therefore $a_{n+1}\theta_n<1$ for $n\ge1$, and hence $\theta_n<1$; this uses $a_{n+1}\ge1$ and
+$\varphi+\psi>0$.
+\end{itemize}
+
+\medskip\noindent\textbf{Step 2 (infinitely many $n$ with $m_n\ne0$ when $\beta\notin\Z\alpha+\Z$).}
+% SRC: proofs/R8-U5.md Step 2.
+Let $\beta\in\R$. For $n\ge0$ let $\rho_n$ be an integer nearest to $q_n\beta$; at a tie choose either one, and keep
+the choice fixed. Put $y_n:=q_n\beta-\rho_n$, so $|y_n|=\dist{q_n\beta}\le\frac12$. For $n\ge1$ put
+\[
+m_n:=y_{n+1}-a_{n+1}y_n-y_{n-1}=-\rho_{n+1}+a_{n+1}\rho_n+\rho_{n-1}\in\Z,
+\]
+where the second equality follows from the recurrence for $q_n$. The argument below is valid for every choice at
+ties.
+
+\emph{Claim.} If $\beta\notin\Z\alpha+\Z$, then $m_n\ne0$ for infinitely many $n$.
+
+\emph{Proof of the claim.} Otherwise there is $\tilde n\ge1$ such that $m_n=0$ for all $n\ge\tilde n$, i.e.\
+$\rho_{n+1}=a_{n+1}\rho_n+\rho_{n-1}$ for these $n$.
+\begin{itemize}
+\item By the determinant identity of 1.2, the system of linear equations $\rho_i=up_i+vq_i$
+($i=\tilde n-1,\tilde n$) has integer coefficients and determinant $\pm1$, so it has an integer solution $(u,v)$.
+\item The sequences $(\rho_i)$ and $(up_i+vq_i)$ agree at $i=\tilde n-1,\tilde n$ and satisfy the same recurrence
+for $n\ge\tilde n$. So $\rho_i=up_i+vq_i$ for all $i\ge\tilde n-1$.
+\item Hence $y_i=q_i(\beta-v-u\alpha)+u\varepsilon_i$. Since $|y_i|\le\frac12$ and $h_i\le1$ (1.3),
+$q_i|\beta-v-u\alpha|\le\frac12+|u|$ for all $i\ge\tilde n-1$.
+\item Since $q_i\to\infty$, $\beta=u\alpha+v\in\Z\alpha+\Z$, a contradiction. This proves the claim.
+\end{itemize}
+
+\medskip\noindent\textbf{Step 3 (the assumption to be refuted).}
+% SRC: proofs/R8-U5.md Step 3.
+Let $\alpha$ be irrational and $\beta\notin\Z\alpha+\Z$. \emph{Suppose, for contradiction,} that
+$\KL_\alpha(\beta)<1/\sqrt3$. Fix a real number $\Gamma$ with $\KL_\alpha(\beta)<\Gamma<1/\sqrt3$. Since
+$\KL_\alpha(\beta)\ge0$, $\Gamma>0$. By the definition of the $\limsup$ there is $\bar n\ge1$ such that
+\[
+|y_n|\le\Gamma\theta_n\qquad(n\ge\bar n).\tag{HD}
+\]
+For $n\ge\bar n$ put $Z_n:=y_n/\theta_n$, so $|Z_n|\le\Gamma$.
+
+Steps~4--6 concern a single index $n$, and Step~7 concerns three consecutive defects; each time only finitely many
+of the inequalities (HD) are used. In Steps~4--7 no limit is taken and there is no error term: the contradiction is
+obtained for this $\Gamma$ itself. The only properties of $\Gamma$ used are $\Gamma>0$ and $3\Gamma^2<1$. The
+latter gives:
+\begin{itemize}
+\item $3\Gamma<2$, because $(3\Gamma)^2<3<4$;
+\item $\frac53\Gamma<1$, because $(\frac53\Gamma)^2<\frac{25}{27}<1$; equivalently, $\Gamma<\frac35$;
+\item $\frac{12}7\Gamma<1$, because $(\frac{12}7\Gamma)^2<\frac{144}{147}<1$.
+\end{itemize}
+If $m_n\ne0$, we call $n$ a \emph{defect} and $a_{n+1}$ the \emph{letter} of this defect.
+
+\medskip\noindent\textbf{Step 4 (an inequality at one index; $|m_n|\le1$).}
+% SRC: proofs/R8-U5.md Step 4.
+Let $n\ge\bar n+1$, so $n-1\ge\bar n\ge1$. By the definition of $m_n$ and (HD),
+\[
+|m_n|\le\Gamma S_n,\qquad S_n:=\theta_{n-1}+a_{n+1}\theta_n+\theta_{n+1}
+=\frac{a_{n+1}+a_{n+1}(\varphi+\psi)+2\varphi\psi}{a_{n+1}+\varphi+\psi},\tag{U4}
+\]
+where the last equality follows from (U3). By the last item of 1.4, each of the three terms of $S_n$ is less than
+$1$, so $|m_n|\le3\Gamma<2$. Since $m_n$ is an integer, $m_n\in\{-1,0,1\}$.
+
+\medskip\noindent\textbf{Step 5 (an index with letter $1$ is not a defect).}
+% SRC: proofs/R8-U5.md Step 5.
+Let $n\ge\bar n+1$ and $a_{n+1}=1$. By (U4),
+\begin{align*}
+\frac53-S_n&=\frac{5(1+\varphi+\psi)-3(1+\varphi+\psi+2\varphi\psi)}{3(1+\varphi+\psi)}\\
+&=\frac{2(1-\varphi\psi)+2(\varphi-\varphi\psi)+2(\psi-\varphi\psi)}{3(1+\varphi+\psi)}\ge0,
+\end{align*}
+because $0<\varphi,\psi\le1$. So $|m_n|\le\frac53\Gamma<1$, i.e.\ $m_n=0$.
+
+\medskip\noindent\textbf{Step 6 (an index with letter $2$ is not a defect).}
+% SRC: proofs/R8-U5.md Step 6 (6.1-6.4). In the audit of the source this step was not fully blind; Lean:
+% R8.Sol.letter_two (see Section sec:lean).
+Let $n\ge\bar n+2$ and $a_{n+1}=2$. \emph{Suppose} $m_n\ne0$. By Step~4, $|m_n|=1$, so $\Gamma S_n\ge1$.
+
+\emph{6.1 ($\varphi>\frac12$ and $\psi>\frac12$).} By (U4),
+\[
+\frac{12}7-S_n=\frac{12(2+\varphi+\psi)-7(2+2\varphi+2\psi+2\varphi\psi)}{7(2+\varphi+\psi)}
+=\frac{10-2\varphi-2\psi-14\varphi\psi}{7(2+\varphi+\psi)}.
+\]
+The numerator on the right is non-increasing in $\varphi$ and in $\psi$, and it does not change when $\varphi$ and
+$\psi$ are exchanged. If $\varphi\le\frac12$ or $\psi\le\frac12$, it is therefore at least $10-1-2-7=0$. Then
+$S_n\le\frac{12}7$ and $\Gamma S_n<1$, a contradiction.
+
+\emph{6.2 (the letters on both sides are $1$, and $n\pm1$ are not defects).}
+\begin{itemize}
+\item By 1.1 and 6.1, $1\le a_{n+2}<\alpha_{n+2}=1/\varphi<2$, so $a_{n+2}=1$.
+\item By 6.1, $a_nq_{n-1}\le a_nq_{n-1}+q_{n-2}=q_n<2q_{n-1}$, so $a_n<2$, i.e.\ $a_n=1$. (Here
+$n-2\ge\bar n\ge1$, so $q_{n-2}\ge1$ and $q_{n-1}\ge1$.)
+\item The letter at the index $n+1$ is $a_{n+2}=1$, the letter at the index $n-1$ is $a_n=1$, and
+$n\pm1\ge\bar n+1$. By Step~5, $m_{n+1}=m_{n-1}=0$.
+\end{itemize}
+
+\emph{6.3 (a second constraint).} By 6.2, $y_{n+2}=y_{n+1}+y_n$ and $y_n=y_{n-1}+y_{n-2}$. Substitute
+$y_{n+1}=y_{n+2}-y_n$ and $y_{n-1}=y_n-y_{n-2}$ into $m_n=y_{n+1}-2y_n-y_{n-1}$:
+\[
+m_n=y_{n+2}+y_{n-2}-4y_n.
+\]
+Since $n-2\ge\bar n$, (HD) can be applied to these three terms, so
+\[
+1=|m_n|\le\Gamma S'_n,\qquad S'_n:=\theta_{n+2}+\theta_{n-2}+4\theta_n.
+\]
+By 6.2, 1.4 and (U1):
+\begin{itemize}
+\item $q_{n+2}=q_{n+1}+q_n=(3+\psi)q_n$ and $h_{n+2}=h_n-h_{n+1}=(1-\varphi)h_n$;
+\item $q_{n-2}=q_n-q_{n-1}=(1-\psi)q_n$ and $h_{n-2}=h_{n-1}+h_n=(3+\varphi)h_n$.
+\end{itemize}
+So $\theta_{n+2}=(3+\psi)(1-\varphi)\theta_n$ and $\theta_{n-2}=(1-\psi)(3+\varphi)\theta_n$. With
+$\Psi:=\varphi+\psi$,
+\[
+S'_n=\bigl(4+(3+\psi)(1-\varphi)+(1-\psi)(3+\varphi)\bigr)\theta_n=(10-2\Psi-2\varphi\psi)\theta_n.
+\]
+By (U3) and (U4), $S_n=(2+2\Psi+2\varphi\psi)\theta_n$ and $\theta_n=1/(2+\Psi)$, so
+\[
+S_n+S'_n=\frac{12}{2+\Psi}.\tag{U5}
+\]
+
+\emph{6.4 (the contradiction).}
+\begin{itemize}
+\item By $\Gamma S_n\ge1$, $\Gamma S'_n\ge1$ and (U5), $2\le\dfrac{12\Gamma}{2+\Psi}$, that is,
+$2+\Psi\le6\Gamma$.
+\item Since $4\varphi\psi\le\Psi^2$,
+$S_n\le\dfrac{2+2\Psi+\Psi^2/2}{2+\Psi}=\dfrac{(2+\Psi)^2/2}{2+\Psi}=\dfrac{2+\Psi}2$.
+\item Hence $1\le\Gamma S_n\le\Gamma\cdot\dfrac{2+\Psi}2\le\Gamma\cdot3\Gamma=3\Gamma^2<1$, a contradiction.
+\end{itemize}
+So $m_n=0$.
+
+\emph{Summary.} By Steps~5 and~6, \emph{every defect $n\ge\bar n+2$ has letter $a_{n+1}\ge3$}.
+
+\medskip\noindent\textbf{Step 7 (the contradiction when all letters are $\ge3$).}
+% SRC: proofs/R8-U5.md Step 7 (7.1-7.6).
+By Step~2 there are infinitely many defects. Choose three \emph{consecutive} defects $n^-<n<n^+$ with
+$n^-\ge\bar n+2$: each of $n^-,n,n^+$ is a defect, and $m_i=0$ for every $i$ with $n^-<i<n$ or $n<i<n^+$. If
+$n=n^-+1$ or $n^+=n+1$, the corresponding range is empty. By the summary of Step~6,
+\[
+a_{n^-+1},\ a_{n+1},\ a_{n^++1}\ge3.\tag{U6}
+\]
+By Step~4, $|m_n|=1$. If $m_n=-1$, replace the sequences $(y_i)$, $(Z_i)$ and $(m_i)$ by their negatives. The
+recurrence $y_{i+1}=a_{i+1}y_i+y_{i-1}+m_i$, the constraints $|Z_i|\le\Gamma$ and the positions of the defects do
+not change, and the rest of Step~7 uses only these properties and not the relation between $y_i$ and $\beta$. So we
+may assume $m_n=1$. No assumption is made on the signs of $m_{n^-}$ and $m_{n^+}$, and they are not used below.
+
+% SRC: proofs/R8-U5.md 7.1.
+\emph{7.1 (two coefficients).} For $i\ge0$ put
+\[
+U_i:=h_iy_{i+1}+h_{i+1}y_i,\qquad V_i:=(-1)^i(q_{i+1}y_i-q_iy_{i+1}).
+\]
+\begin{itemize}
+\item \emph{Reconstruction.} For $i\ge0$ and $j\in\{i,i+1\}$,
+\[
+y_j=U_iq_j+V_i\varepsilon_j.\tag{U7}
+\]
+For $j=i$ the right side is
+$h_iq_iy_{i+1}+h_{i+1}q_iy_i+h_iq_{i+1}y_i-h_iq_iy_{i+1}=(q_ih_{i+1}+q_{i+1}h_i)y_i=y_i$, by
+$\varepsilon_i=(-1)^ih_i$ and (U2). For $j=i+1$ it is
+$h_iq_{i+1}y_{i+1}+h_{i+1}q_{i+1}y_i-h_{i+1}q_{i+1}y_i+h_{i+1}q_iy_{i+1}
+=(q_{i+1}h_i+q_ih_{i+1})y_{i+1}=y_{i+1}$, by $\varepsilon_{i+1}=-(-1)^ih_{i+1}$ and (U2).
+\item \emph{Jumps.} For $i\ge1$,
+\[
+U_i-U_{i-1}=m_ih_i,\qquad V_i-V_{i-1}=-(-1)^im_iq_i.\tag{U8}
+\]
+By (U1), $h_{i-1}-h_{i+1}=a_{i+1}h_i$, so
+$U_i-U_{i-1}=h_i(y_{i+1}-y_{i-1})-(h_{i-1}-h_{i+1})y_i=h_i(y_{i+1}-y_{i-1}-a_{i+1}y_i)=m_ih_i$. Next,
+$V_{i-1}=-(-1)^i(q_iy_{i-1}-q_{i-1}y_i)$ and $q_{i+1}-q_{i-1}=a_{i+1}q_i$, so
+\begin{align*}
+V_i-V_{i-1}&=(-1)^i\bigl((q_{i+1}-q_{i-1})y_i-q_i(y_{i+1}-y_{i-1})\bigr)\\
+&=(-1)^iq_i(a_{i+1}y_i-y_{i+1}+y_{i-1})=-(-1)^im_iq_i.
+\end{align*}
+\end{itemize}
+Since $m_i=0$ for $n^-<i<n$ and for $n<i<n^+$, (U8) gives
+\[
+U_{n^-}=U_{n-1},\quad V_{n^-}=V_{n-1},\quad U_n=U_{n^+-1},\quad V_n=V_{n^+-1}.\tag{U9}
+\]
+
+% SRC: proofs/R8-U5.md 7.2.
+\emph{7.2 (three identities).} Put
+\[
+F:=\frac{U_n}{h_n},\qquad H:=\frac{(-1)^nV_{n-1}}{q_n}.
+\]
+By (U8) and $m_n=1$,
+\[
+\frac{U_{n-1}}{h_n}=F-1,\qquad\frac{(-1)^nV_n}{q_n}=H-1.\tag{U10}
+\]
+Put also
+\[
+d_+:=n^+-n,\quad\omega_1:=\frac{h_{n^+}}{h_n},\quad\omega_2:=\frac{q_n}{q_{n^+}};\qquad
+d_-:=n-n^-,\quad\omega'_1:=\frac{q_{n^-}}{q_n},\quad\omega'_2:=\frac{h_n}{h_{n^-}}.
+\]
+\begin{itemize}
+\item \emph{Index $n$.} Take $i=j=n$ in (U7) and divide by $\theta_n=q_nh_n$; by (U10),
+\[
+Z_n=F+H-1.\tag{U11}
+\]
+\item \emph{Index $n^+$.} Take $(i,j)=(n^+-1,n^+)$ in (U7); by (U9), $y_{n^+}=U_nq_{n^+}+V_n\varepsilon_{n^+}$.
+Dividing by $\theta_{n^+}=q_{n^+}h_{n^+}$,
+\[
+Z_{n^+}=\frac{U_n}{h_{n^+}}+\frac{(-1)^{n^+}V_n}{q_{n^+}}=\frac F{\omega_1}+(-1)^{d_+}(H-1)\omega_2.
+\]
+Hence
+\[
+F=\omega_1\bigl(Z_{n^+}+(-1)^{d_+}(1-H)\omega_2\bigr).\tag{U12}
+\]
+\item \emph{Index $n^-$.} Take $i=j=n^-$ in (U7); by (U9),
+$y_{n^-}=U_{n-1}q_{n^-}+V_{n-1}\varepsilon_{n^-}$. Dividing by $\theta_{n^-}=q_{n^-}h_{n^-}$,
+\[
+Z_{n^-}=\frac{U_{n-1}}{h_{n^-}}+\frac{(-1)^{n^-}V_{n-1}}{q_{n^-}}
+=(F-1)\omega'_2+(-1)^{d_-}\frac H{\omega'_1}.
+\]
+Hence
+\[
+H=\omega'_1\bigl((-1)^{d_-}Z_{n^-}+(-1)^{d_-}(1-F)\omega'_2\bigr).\tag{U13}
+\]
+\end{itemize}
+
+% SRC: proofs/R8-U5.md 7.3.
+\emph{7.3 (upper bounds for the four ratios).} The four ratios are positive, and:
+\begin{itemize}
+\item if $d_+=1$, then $\omega_1,\omega_2\le\frac13$; if $d_+\ge2$, then $\omega_1,\omega_2\le\frac14$;
+\item if $d_-=1$, then $\omega'_1,\omega'_2\le\frac13$; if $d_-\ge2$, then $\omega'_1,\omega'_2\le\frac14$.
+\end{itemize}
+To prove this we use (U1), the recurrence for $q_i$, (U6), and the facts that $h_i$ is decreasing and $q_i$ is
+non-decreasing ($i\ge0$).
+\begin{itemize}
+\item $\omega_1$, $d_+=1$: by (U1) and $a_{n+2}=a_{n^++1}\ge3$,
+$h_n=a_{n+2}h_{n+1}+h_{n+2}\ge3h_{n+1}=3h_{n^+}$.
+\item $\omega_1$, $d_+\ge2$: by (U1), $h_n\ge h_{n+1}+h_{n+2}$. Since $n+1\le n^+-1$ and $n+2\le n^+$,
+$h_n\ge h_{n^+-1}+h_{n^+}$. By (U1) again, $h_{n^+-1}=a_{n^++1}h_{n^+}+h_{n^++1}\ge3h_{n^+}$, so $h_n\ge4h_{n^+}$.
+\item $\omega_2$, $d_+=1$: $q_{n^+}=a_{n+1}q_n+q_{n-1}\ge3q_n$.
+\item $\omega_2$, $d_+\ge2$: $q_{n^+}\ge q_{n+2}\ge q_{n+1}+q_n$ and $q_{n+1}\ge a_{n+1}q_n\ge3q_n$, so
+$q_{n^+}\ge4q_n$.
+\item $\omega'_1$, $d_-=1$: $q_n=a_{n^-+1}q_{n^-}+q_{n^--1}\ge3q_{n^-}$.
+\item $\omega'_1$, $d_-\ge2$: $q_n\ge q_{n^-+2}\ge q_{n^-+1}+q_{n^-}$ and
+$q_{n^-+1}\ge a_{n^-+1}q_{n^-}\ge3q_{n^-}$, so $q_n\ge4q_{n^-}$.
+\item $\omega'_2$, $d_-=1$: by (U1) and $a_{n^-+2}=a_{n+1}\ge3$,
+$h_{n^-}=a_{n^-+2}h_{n^-+1}+h_{n^-+2}\ge3h_{n^-+1}=3h_n$.
+\item $\omega'_2$, $d_-\ge2$: by (U1), $h_{n^-}\ge h_{n^-+1}+h_{n^-+2}$. Since $n^-+1\le n-1$ and $n^-+2\le n$,
+$h_{n^-}\ge h_{n-1}+h_n$. By (U1) again, $h_{n-1}=a_{n+1}h_n+h_{n+1}\ge3h_n$, so $h_{n^-}\ge4h_n$.
+\end{itemize}
+
+% SRC: proofs/R8-U5.md 7.4.
+\emph{7.4 ($F<1$ and $H<1$).} Put $\Delta:=\max(|F|,|H|)$. By 7.3, the four ratios are at most $\frac13$. By (U12),
+(U13), $|Z_{n^+}|\le\Gamma$ and $|Z_{n^-}|\le\Gamma$,
+\[
+\Delta\le\frac13\Bigl(\Gamma+\frac{1+\Delta}3\Bigr).
+\]
+Rearranging, $8\Delta\le3\Gamma+1$. By Step~3, $3\Gamma<2$, so $\Delta<\frac38$. Hence $1-F>0$ and $1-H>0$.
+
+% SRC: proofs/R8-U5.md 7.5.
+\emph{7.5 ($F\le\Gamma/3$ and $H\le\Gamma/3$).} We begin with $F\le\Gamma/3$.
+\begin{itemize}
+\item $d_+=1$: by (U12), $F=\omega_1\bigl(Z_{n^+}-(1-H)\omega_2\bigr)$. Since $1-H>0$ and $\omega_2>0$,
+$F\le\omega_1Z_{n^+}\le\omega_1\Gamma\le\Gamma/3$.
+\item $d_+\ge2$ (of either parity): by (U12), 7.4 and 7.3,
+\[
+F\le\omega_1\bigl(\Gamma+(1-H)\omega_2\bigr)\le\frac14\Bigl(\Gamma+\frac{1-H}4\Bigr).
+\]
+By (U11), $1-H=F-Z_n\le F+\Gamma$. So $F\le\frac\Gamma4+\frac{F+\Gamma}{16}$, i.e.\ $15F\le5\Gamma$, and
+$F\le\Gamma/3$.
+\end{itemize}
+Next, $H\le\Gamma/3$.
+\begin{itemize}
+\item $d_-=1$: by (U13), $H=\omega'_1\bigl(-Z_{n^-}-(1-F)\omega'_2\bigr)$. Since $1-F>0$ and $\omega'_2>0$,
+$H\le\omega'_1(-Z_{n^-})\le\omega'_1\Gamma\le\Gamma/3$.
+\item $d_-\ge2$ (of either parity): by (U13), 7.4 and 7.3,
+\[
+H\le\omega'_1\bigl(\Gamma+(1-F)\omega'_2\bigr)\le\frac14\Bigl(\Gamma+\frac{1-F}4\Bigr).
+\]
+By (U11), $1-F=H-Z_n\le H+\Gamma$. So $H\le\frac\Gamma4+\frac{H+\Gamma}{16}$, i.e.\ $15H\le5\Gamma$, and
+$H\le\Gamma/3$.
+\end{itemize}
+
+% SRC: proofs/R8-U5.md 7.6.
+\emph{7.6 (the contradiction).} By (U11), $Z_n\ge-\Gamma$ and 7.5,
+\[
+1-\Gamma\le1+Z_n=F+H\le\frac{2\Gamma}3,
+\]
+so $\Gamma\ge\frac35$. This contradicts $\Gamma<\frac35$ from Step~3.
+
+\medskip\noindent\textbf{Step 8 (conclusion).}
+% SRC: proofs/R8-U5.md Step 8. The equivalence for kappa_* stated there is used, in the form of one
+% implication, in Subsection subsec:combine.
+The assumption of Step~3 is false. So $\KL_\alpha(\beta)\ge1/\sqrt3$ for every irrational $\alpha$ and every
+$\beta\in\R\setminus(\Z\alpha+\Z)$. Now fix an irrational $\alpha$. The set $\Z\alpha+\Z$ is countable, so the
+infimum defining $c^*(\alpha)$ is taken over a non-empty set. A real number is a lower bound of a set if and only
+if it does not exceed the infimum of that set. Hence ``$\KL_\alpha(\beta)\ge1/\sqrt3$ for every
+$\beta\notin\Z\alpha+\Z$'' is equivalent to $c^*(\alpha)\ge1/\sqrt3$. This proves Theorem~\ref{thm:D}(i). \qed
+
+% =====================================================================================
+\section{The value at $\sqrt3$ and the end of the proof of Theorem D}\label{sec:sqrt3}
+% NEW-8: Subsections subsec:sqrt3-cf to subsec:sqrt3-limit (audit status: Section sec:scope). Translation of
+% proofs/R8-U4a.md (PASSED_L2, L3_FORMALIZED), Theorem A items 1-3 and the first inequality chain of item 4,
+% Steps 1-7, with the same step numbers; its equations (1)-(7) are (X1)-(X7) here. Renamings (source -> here),
+% also listed in artifacts/R6-S2/README.md:
+%   beta_0 -> \hat\beta (beta_0 is used in Proposition prop:W-empty);  a/b, a' (Step 1.1) -> m/m', m'';
+%   x, y (Step 1.2) -> \lambda_1, \lambda_2;  k (Steps 2-3) -> j;  e_n -> h_n;  N_n -> \mathcal N_n;
+%   B(m,n) is kept;  s_n -> I_n;  k_n (nearest integer) -> \rho_n;  k (other integer, Step 5) -> m;
+%   tau_n (sign) -> sg_n.
+This section proves Theorem~\ref{thm:D}(ii) directly and then deduces (iii). Steps~1--7 use neither
+Section~\ref{sec:thmD} nor any result of Sections~\ref{sec:lemma0}--\ref{sec:thmC}. For continued fractions
+they use only the algorithm and the recursive definition of $p_n,q_n$; no convergence theorem is needed. Here
+$\alpha=\sqrt3$,
+\[
+\hat\beta:=\frac{3-\sqrt3}6,\qquad\varepsilon_n:=q_n\sqrt3-p_n,\qquad h_n:=|\varepsilon_n|,\qquad
+\theta_n=q_nh_n,\qquad R_n:=\frac{\dist{q_n\hat\beta}}{\theta_n}.
+\]
+
+\subsection{Irrationality, continued fraction, and $\theta_n$}\label{subsec:sqrt3-cf}
+% SRC: proofs/R8-U4a.md Step 1 (1.1-1.3).
+\emph{Step 1.1.} Suppose $\sqrt3=m/m'$ with $m,m'\in\Z_{\ge1}$ and $\gcd(m,m')=1$. Then $m^2=3m'^2$, so $3\mid m^2$,
+and $3\mid m$ because $3$ is prime. Write $m=3m''$; then $m'^2=3m''^2$, and so $3\mid m'$. This contradicts
+$\gcd(m,m')=1$. Hence $\sqrt3\notin\Q$.
+
+\emph{Step 1.2.} The numbers $1,\sqrt3$ are linearly independent over $\Q$: let $\lambda_1+\lambda_2\sqrt3=0$ with
+$\lambda_1,\lambda_2\in\Q$. If $\lambda_2\ne0$, then $\sqrt3=-\lambda_1/\lambda_2\in\Q$, which contradicts Step~1.1.
+So $\lambda_2=0$, and then $\lambda_1=0$.
+
+\emph{Step 1.3.} Suppose $\hat\beta=u\sqrt3+v$ with $u,v\in\Z$. Since $\hat\beta=\frac12-\frac16\sqrt3$,
+\[
+\bigl(v-\tfrac12\bigr)+\bigl(u+\tfrac16\bigr)\sqrt3=0.
+\]
+By Step~1.2, $v=\frac12$, which contradicts $v\in\Z$. So $\hat\beta\notin\Z\sqrt3+\Z$.
+
+% SRC: proofs/R8-U4a.md Step 2 (2.1-2.3).
+\emph{Step 2.1.} From $1<3<4$ we get $1<\sqrt3<2$. Start the algorithm $a_n=\lfloor\alpha_n\rfloor$,
+$\alpha_{n+1}=1/(\alpha_n-a_n)$ at $\alpha_0=\sqrt3$:
+\begin{itemize}
+\item $a_0=1$ and $\alpha_1=\dfrac1{\sqrt3-1}=\dfrac{\sqrt3+1}2$. Since $1<\sqrt3<2$, $1<\alpha_1<\frac32$, so
+$a_1=1$.
+\item $\alpha_2=\dfrac1{(\sqrt3+1)/2-1}=\dfrac2{\sqrt3-1}=\sqrt3+1$. Since $2<\alpha_2<3$, $a_2=2$.
+\item $\alpha_3=\dfrac1{(\sqrt3+1)-2}=\dfrac1{\sqrt3-1}=\alpha_1$.
+\end{itemize}
+Since $\alpha_{n+1}$ is determined by $\alpha_n$, the equality $\alpha_3=\alpha_1$ gives $\alpha_{n+2}=\alpha_n$ for
+$n\ge1$ by induction. Hence $\sqrt3=[1;\overline{1,2}]$, that is,
+\[
+a_0=1,\qquad a_n=1\ (n\ge1\text{ odd}),\qquad a_n=2\ (n\ge2\text{ even}).\tag{X1}
+\]
+
+\emph{Step 2.2.} From $p_{-1}=1$, $q_{-1}=0$, $p_0=a_0=1$, $q_0=1$ and $a_1=1$ we get $p_1=a_1p_0+p_{-1}=2$ and
+$q_1=a_1q_0+q_{-1}=1$. By (X1), for $j\ge0$ both $X=p$ and $X=q$ satisfy
+\[
+X_{2j+2}=2X_{2j+1}+X_{2j},\qquad X_{2j+3}=X_{2j+2}+X_{2j+1}.\tag{X2}
+\]
+Computing successively with (X2) gives
+\[
+\begin{array}{c|cccccc}
+n&0&1&2&3&4&5\\\hline
+p_n&1&2&5&7&19&26\\
+q_n&1&1&3&4&11&15
+\end{array}
+\]
+
+\emph{Step 2.3.} Since $p_0,p_1,q_0,q_1\ge1$ and the coefficients in (X2) are positive integers, $p_n,q_n\ge1$ for
+$n\ge0$ by induction. For $n\ge1$, $q_{n+1}=a_{n+1}q_n+q_{n-1}\ge q_n+1$. With $q_1=1$, induction gives $q_n\ge n$ for
+$n\ge1$, so $q_n\to\infty$.
+
+% SRC: proofs/R8-U4a.md Step 3 (3.1-3.3).
+\emph{Step 3.1 (norms).} Put $B(m,n):=p_mp_n-3q_mq_n$. It is symmetric in $m,n$ and linear in each of $(p_m,q_m)$
+and $(p_n,q_n)$. Put $\mathcal N_n:=B(n,n)=p_n^2-3q_n^2$. We claim that, for every $j\ge0$,
+\[
+\mathcal N_{2j}=-2,\qquad\mathcal N_{2j+1}=1,\qquad B(2j,2j+1)=-1.\tag{X3}
+\]
+\begin{itemize}
+\item $j=0$: by the table, $\mathcal N_0=1-3=-2$, $\mathcal N_1=4-3=1$ and $B(0,1)=1\cdot2-3\cdot1\cdot1=-1$.
+\item Suppose (X3) holds for $j$. Insert (X2) and expand by bilinearity and symmetry:
+\begin{align*}
+\mathcal N_{2j+2}&=4\mathcal N_{2j+1}+4B(2j,2j+1)+\mathcal N_{2j}=4-4-2=-2,\\
+B(2j+1,2j+2)&=2\mathcal N_{2j+1}+B(2j,2j+1)=2-1=1,\\
+\mathcal N_{2j+3}&=\mathcal N_{2j+2}+2B(2j+1,2j+2)+\mathcal N_{2j+1}=-2+2+1=1,\\
+B(2j+2,2j+3)&=\mathcal N_{2j+2}+B(2j+1,2j+2)=-2+1=-1.
+\end{align*}
+So (X3) holds for $j+1$.
+\end{itemize}
+Every $n\ge0$ is exactly one of $2j$, $2j+1$ with $j\ge0$, so (X3) gives all $\mathcal N_n$.
+
+\emph{Step 3.2 (sign and size).} For $n\ge0$, $\varepsilon_n(q_n\sqrt3+p_n)=3q_n^2-p_n^2=-\mathcal N_n$, and
+$q_n\sqrt3+p_n\ge\sqrt3+1>2$ by Step~2.3. By (X3):
+\begin{itemize}
+\item if $n$ is even, $\varepsilon_n=\dfrac2{q_n\sqrt3+p_n}>0$, i.e.\ $\varepsilon_n=h_n$;
+\item if $n$ is odd, $\varepsilon_n=-\dfrac1{q_n\sqrt3+p_n}<0$, i.e.\ $\varepsilon_n=-h_n$.
+\end{itemize}
+In both cases $0<h_n<1$ ($n\ge0$).
+
+\emph{Step 3.3 (exact formula for $\theta_n$).} By Step~3.2, $h_n=|\mathcal N_n|/(q_n\sqrt3+p_n)$. Insert
+$p_n=q_n\sqrt3-\varepsilon_n$:
+\[
+\frac1{\theta_n}=\frac1{q_nh_n}=\frac{q_n\sqrt3+p_n}{|\mathcal N_n|q_n}
+=\frac{2\sqrt3-\varepsilon_n/q_n}{|\mathcal N_n|}.
+\]
+With the values of $|\mathcal N_n|$ and the sign of $\varepsilon_n$,
+\[
+\frac1{\theta_n}=\sqrt3-\frac{h_n}{2q_n}\ (n\text{ even}),\qquad
+\frac1{\theta_n}=2\sqrt3+\frac{h_n}{q_n}\ (n\text{ odd}).\tag{X4}
+\]
+
+\subsection{Residues and the nearest integer to $q_n\hat\beta$}\label{subsec:sqrt3-res}
+% SRC: proofs/R8-U4a.md Step 4 (4.1-4.3).
+\emph{Step 4.1.} Put $I_n:=3q_n-p_n\in\Z$. Since $q_n\sqrt3=p_n+\varepsilon_n$,
+\[
+q_n\hat\beta=\frac{3q_n-q_n\sqrt3}6=\frac{3q_n-p_n-\varepsilon_n}6=\frac{I_n}6-\frac{\varepsilon_n}6.
+\]
+The residue $3q_n\bmod6$ depends only on $q_n\bmod2$, so $I_n\bmod6$ is determined by $p_n\bmod6$ and
+$q_n\bmod2$.
+
+\emph{Step 4.2 (periods).} We claim that $p_{n+4}\equiv p_n\pmod6$ and $q_{n+4}\equiv q_n\pmod2$ for every $n\ge0$.
+\begin{itemize}
+\item Initial values: by the table of Step~2.2, $p_4=19\equiv1=p_0$ and $p_5=26\equiv2=p_1\pmod6$;
+$q_4=11\equiv1=q_0$ and $q_5=15\equiv1=q_1\pmod2$. So the claim holds for $n=0,1$.
+\item Induction: let $n\ge1$ and suppose the claim holds for $n-1$ and $n$. By (X1),
+$a_{n+5}=a_{n+1}$, because $n+1\ge2$. Hence, modulo $6$,
+$p_{n+5}=a_{n+5}p_{n+4}+p_{n+3}\equiv a_{n+1}p_n+p_{n-1}=p_{n+1}$. If $p$ is replaced by $q$ and the modulus $6$ by
+$2$, every equality and congruence in this chain holds, so $q_{n+5}\equiv q_{n+1}\pmod2$. So the claim holds for
+$n+1$.
+\end{itemize}
+
+\emph{Step 4.3 (table).} Every $n\ge0$ is congruent modulo $4$ to exactly one of $0,1,2,3$. By Step~4.2,
+$p_n\bmod6$ and $q_n\bmod2$ equal the values at that representative, which are taken from the table of
+Step~2.2. So the four columns below cover all $n\ge0$:
+\[
+\begin{array}{c|cccc}
+n\bmod4&0&1&2&3\\\hline
+p_n\bmod6&1&2&5&1\\
+q_n\bmod2&1&1&1&0\\
+I_n\bmod6&2&1&4&5\\
+\varepsilon_n&h_n&-h_n&h_n&-h_n
+\end{array}
+\]
+The row $I_n\bmod6$ is, in order, $3-1=2$, $3-2=1$, $3-5=-2\equiv4$, $0-1=-1\equiv5$. The last row is
+Step~3.2 ($n\bmod4$ has the same parity as $n$).
+
+% SRC: proofs/R8-U4a.md Step 5.
+\emph{Step 5 (the nearest integer and $\dist{q_n\hat\beta}$).} For every $n\ge0$ define $\rho_n$ and
+$\sg_n\in\{1,-1\}$ by the following table according to $n\bmod4$, and put $y_n:=q_n\hat\beta-\rho_n$. By the row
+$I_n\bmod6$ of Step~4.3, $\rho_n$ is an integer in all four rows. The column $y_n$ follows from Step~4.1 and the
+signs of $\varepsilon_n$ in Step~4.3.
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{c|cccc}
+n\bmod4&\rho_n&y_n&|y_n|&\sg_n\\\hline
+0&(I_n-2)/6&\frac13-\frac{h_n}6&\frac13-\frac{h_n}6&-1\\
+1&(I_n-1)/6&\frac16+\frac{h_n}6&\frac16+\frac{h_n}6&+1\\
+2&(I_n+2)/6&-\frac13-\frac{h_n}6&\frac13+\frac{h_n}6&+1\\
+3&(I_n+1)/6&-\frac16+\frac{h_n}6&\frac16-\frac{h_n}6&-1
+\end{array}
+\]
+The column $|y_n|$ uses $0<h_n<1$: in the row $n\equiv0$, $\frac13-\frac{h_n}6>\frac16>0$; in the row $n\equiv3$,
+$\frac16-\frac{h_n}6>0$.
+
+Since $0<h_n<1$, $|y_n|<\frac13+\frac16=\frac12$ in all four rows. For an integer $m\ne\rho_n$,
+$|q_n\hat\beta-m|\ge|m-\rho_n|-|y_n|\ge1-|y_n|>\frac12>|y_n|$. So for \emph{every} $n\ge0$, $\rho_n$ is the unique
+integer nearest to $q_n\hat\beta$; there are no ties, and $\dist{q_n\hat\beta}=|y_n|$. With the sign $\sg_n$ of the
+table,
+\[
+\dist{q_n\hat\beta}=\frac13+\frac{\sg_nh_n}6\ (n\text{ even}),\qquad
+\dist{q_n\hat\beta}=\frac16+\frac{\sg_nh_n}6\ (n\text{ odd}).\tag{X5}
+\]
+
+\subsection{The error bound and the limit}\label{subsec:sqrt3-limit}
+% SRC: proofs/R8-U4a.md Step 6 (6.1-6.4).
+\emph{Step 6.} Multiply (X4) and (X5) to obtain $R_n$, and use
+$\frac13\cdot\sqrt3=\frac16\cdot2\sqrt3=\frac1{\sqrt3}$.
+
+\emph{6.1 ($n$ even).}
+$R_n=\Bigl(\dfrac13+\dfrac{\sg_nh_n}6\Bigr)\Bigl(\sqrt3-\dfrac{h_n}{2q_n}\Bigr)$, and expanding gives
+\[
+R_n-\frac1{\sqrt3}=\frac{\sg_n\sqrt3\,h_n}6-\frac{h_n}{6q_n}-\frac{\sg_nh_n^2}{12q_n}.\tag{X6}
+\]
+
+\emph{6.2 ($n$ odd).}
+$R_n=\Bigl(\dfrac16+\dfrac{\sg_nh_n}6\Bigr)\Bigl(2\sqrt3+\dfrac{h_n}{q_n}\Bigr)$, and expanding gives
+\[
+R_n-\frac1{\sqrt3}=\frac{\sg_n\sqrt3\,h_n}3+\frac{h_n}{6q_n}+\frac{\sg_nh_n^2}{6q_n}.\tag{X7}
+\]
+
+\emph{6.3 (constants).} From $25<27$ we get $\frac53<\sqrt3$, and from $48<49$ we get $\sqrt3<\frac74$. Also
+$q_n\ge1$ and $0<h_n<1$ by Steps~2.3 and~3.2. Insert these in (X4):
+\begin{itemize}
+\item if $n$ is even, $\dfrac1{\theta_n}>\dfrac53-\dfrac12=\dfrac76$, so $\theta_n<\dfrac67$;
+\item if $n$ is odd, $\dfrac1{\theta_n}>2\sqrt3>\dfrac{10}3$, so $\theta_n<\dfrac3{10}$.
+\end{itemize}
+
+\emph{6.4 (error bound).} Take absolute values in (X6) and (X7), use the triangle inequality and $|\sg_n|=1$,
+multiply by $q_n$, and use $q_nh_n=\theta_n$. In both lines $\sqrt3<\frac74$ and $h_n<1$ each give a strict
+inequality.
+\begin{itemize}
+\item If $n$ is even,
+\begin{align*}
+q_n\Bigl|R_n-\frac1{\sqrt3}\Bigr|&\le\theta_n\Bigl(\frac{\sqrt3}6+\frac1{6q_n}+\frac{h_n}{12q_n}\Bigr)\\
+&<\frac67\Bigl(\frac7{24}+\frac16+\frac1{12}\Bigr)=\frac67\cdot\frac{13}{24}=\frac{13}{28}<\frac12.
+\end{align*}
+\item If $n$ is odd,
+\begin{align*}
+q_n\Bigl|R_n-\frac1{\sqrt3}\Bigr|&\le\theta_n\Bigl(\frac{\sqrt3}3+\frac1{6q_n}+\frac{h_n}{6q_n}\Bigr)\\
+&<\frac3{10}\Bigl(\frac7{12}+\frac16+\frac16\Bigr)=\frac3{10}\cdot\frac{11}{12}=\frac{11}{40}<\frac12.
+\end{align*}
+\end{itemize}
+Every $n\ge0$ falls under one of these two cases, so $|R_n-1/\sqrt3|<1/(2q_n)$ for \emph{every} $n\ge0$; no initial
+index has to be excluded.
+
+% SRC: proofs/R8-U4a.md Step 7.1.
+\emph{Step 7 (the limit).} By Step~6, $|R_n-1/\sqrt3|<1/(2q_n)$, and $q_n\to\infty$ by Step~2.3. Hence
+$R_n\to1/\sqrt3$. This limit includes both the even and the odd indices. For $n$ even ($a_{n+1}=1$), (X4) and
+(X5) give $\dist{q_n\hat\beta}\to\frac13$ and $1/\theta_n\to\sqrt3$; for $n$ odd ($a_{n+1}=2$), they give
+$\dist{q_n\hat\beta}\to\frac16$ and $1/\theta_n\to2\sqrt3$. Here we use $h_n=\theta_n/q_n<1/q_n\to0$, which holds
+since $\theta_n<1$ by 6.3. The $\limsup$ of a convergent sequence is its limit, so
+\[
+\KL_{\sqrt3}(\hat\beta)=\limsup_{n\to\infty}R_n=\lim_{n\to\infty}R_n=\frac1{\sqrt3}.
+\]
+Together with Step~1.3 and 6.4 this proves Theorem~\ref{thm:D}(ii). \qed
+
+\subsection{Combination: proof of Theorem D(iii)}\label{subsec:combine}
+% NEW-9 (audit status: Section sec:scope): neither source proof states these equalities. The upper bound is proofs/R8-U4a.md
+% Step 7.2; the lower bound is proofs/R8-U5.md Step 8. The combination is recorded in PLAN_GRAPH.md
+% "R8 Step 4 结果" (direct corollary) and formalized as R8.cstarReal_sqrt3, cstarReal_sqrt3_attained,
+% kappaStar_eq, kappaStar_attained_sqrt3.
+\begin{proof}[Proof of Theorem~\ref{thm:D}(iii)]
+\emph{Upper bounds.} By Step~1.3, $\hat\beta\notin\Z\sqrt3+\Z$, so $\hat\beta$ belongs to the set over which the
+infimum defining $c^*(\sqrt3)$ is taken. Hence $c^*(\sqrt3)\le\KL_{\sqrt3}(\hat\beta)=1/\sqrt3$ by
+Theorem~\ref{thm:D}(ii). By Step~1.1, $\sqrt3\in\R\setminus\Q$, so $\kappa_*\le c^*(\sqrt3)$ by the definition of
+$\kappa_*$. Thus
+\[
+\kappa_*\le c^*(\sqrt3)\le\KL_{\sqrt3}(\hat\beta)=\frac1{\sqrt3}.
+\]
+
+\emph{Lower bound.} By Theorem~\ref{thm:D}(i), $c^*(\alpha)\ge1/\sqrt3$ for every irrational $\alpha$. So
+$1/\sqrt3$ is a lower bound of the set $\{c^*(\alpha):\alpha\in\R\setminus\Q\}$, and therefore
+$\kappa_*\ge1/\sqrt3$.
+
+\emph{Equalities.} We obtain
+$1/\sqrt3\le\kappa_*\le c^*(\sqrt3)\le\KL_{\sqrt3}(\hat\beta)=1/\sqrt3$, so all these numbers are equal. The
+equality $c^*(\sqrt3)=\KL_{\sqrt3}(\hat\beta)$ with $\hat\beta\notin\Z\sqrt3+\Z$ says that the infimum defining
+$c^*(\sqrt3)$ is attained at $\hat\beta$. The equality $\kappa_*=c^*(\sqrt3)$ says that the infimum defining
+$\kappa_*$ is attained at $\alpha=\sqrt3$.
+\end{proof}
+
+\begin{remark}[Why $2/3$ does not extend to all irrational numbers]\label{rem:no-extension}
+% NEW-10 (audit status: Section sec:scope). Sources for the facts: proofs/R8-U4a.md (1); DEAD_ENDS.md D21; BARRIERS.md B26.
+By (X1) every partial quotient of $\sqrt3$ is at most $2$. The partial quotients of a block-Hurwitz number are
+unbounded, because they include the $A_k\to\infty$; and the regular continued-fraction expansion of an irrational
+number is unique, being the output of the algorithm (see (F3)). So $\sqrt3$ is not a block-Hurwitz number, and
+Corollary~\ref{cor:twothirds} says nothing about it. Since $\frac13<\frac49$,
+$c^*(\sqrt3)=\frac1{\sqrt3}<\frac23$. Hence the bound $c^*(\alpha)>2/3$ fails for some irrational numbers outside
+the block-Hurwitz class; this does not contradict Corollary~\ref{cor:twothirds}. The proof of
+Theorem~\ref{thm:C}(i) also uses the left end of the word: $\chi_0=0$ makes it possible to choose the smallest
+index with a non-zero defect and to write $\chi_j=c_j\chi_1$ to its left (Step~3 of Section~\ref{sec:thmC}). An
+infinite sequence $(q_n\beta)_n$ with infinitely many defects in the sense of
+Section~\ref{sec:thmD} provides no such boundary in general.
+\end{remark}
+
+% =====================================================================================
 \section{Examples and numerics}\label{sec:examples}
 
 \begin{example}[Calibration values]\label{ex:calib}
-% NEW-2 for nu((1,1)) (not audited); the K=1 cases are Theorem B(ii) directly.
+% NEW-2 for nu((1,1)) (audit status: Section sec:scope); the K=1 cases are Theorem B(ii) directly.
 Since $K(\varnothing)=K((1))=1$, Theorem~\ref{thm:B}(ii) gives $\nu(\varnothing)=\nu((1))=1$. For $W=(1,1)$:
 $\ell=2$, $K=K(1,1)=1\cdot K(1)+K()=2$, $c_1=K()=1$, $c_2=K(w_1)=1$, $c'_1=K(w_2)=1$, $c'_2=K()=1$. The only
 non-zero residue is $r=1$, and $v(1)=\max\bigl(d_2(1)/1,\ d_2(1)/1\bigr)=d_2(1)=\min_{s\in\Z}|1-2s|=1$. So
@@ -1007,8 +2046,8 @@ $c^*(\alpha)=1$ with attainment for $W=\varnothing$ is also a consequence of \te
 \end{remark}
 
 \begin{example}[The number $e$; conditional]\label{ex:e}
-% NEW-4 (not audited).
-The classical expansion $e=[2;1,2,1,1,4,1,1,6,\dots]$ is \emph{not proved in this paper, and its original source has
+% NEW-4 (audit status: Section sec:scope).
+The classical expansion $e=[2;1,2,1,1,\allowbreak4,1,1,6,\dots]$ is \emph{not proved in this paper, and its original source has
 not been verified}. If it is granted, $e$ is a block-Hurwitz number with $N=1$, $a_0=2$, $a_1=1$, $A_k=2k$ and
 $W=(1,1)$, and Theorem~\ref{thm:A} with Example~\ref{ex:calib} gives $c^*(e)=1$, attained. This is a conditional
 statement (category~2 in the project's classification). The Lean theorem \texttt{R6S2.cstar\_example11} concerns the
@@ -1041,7 +2080,32 @@ exact for the final word) found the word
 \[
 W=(2,5,1,2,2,1,5,1,1,1,5,1,2,3,12,1)
 \]
-with exact $\nu(W)=891/1270\approx0.7016$, below $12/17$. Whether $\inf_W\nu(W)$ exceeds $1/2$ is open.
+with exact $\nu(W)=891/1270\approx0.7016$, below the minimum $12/17$ of the table above. This word is only an
+example. It was not the result of an exhaustive search, its value gives no lower bound for other words, and the
+next item gives a smaller upper bound for $\inf_W\nu(W)$.
+\item \texttt{experiments/R7-T1/prover\_record.py} (output \texttt{prover\_record.out}): for the word of $41$
+letters
+% NEW-11 (audit status: Section sec:scope). Values copied from experiments/R7-T1/prover_record.out; see also PLAN_GRAPH.md
+% "R7 Step 4". The drafting agent recomputed K and v(r) with separate code in its scratch directory
+% (not in the repository); this is not an audit.
+\begin{align*}
+W=(&13,1,1,4,1,1,1,4,1,2,1,3,1,4,1,1,1,4,2,2,1,\\
+&2,2,4,1,1,1,4,1,3,1,2,1,4,1,1,1,4,1,1,13)
+\end{align*}
+one has $K=571221679158823$. For $r=2844860150286\not\equiv0\pmod K$, the vertex cost, computed exactly from
+Definition~\ref{def:graph}, is
+\[
+v(r)=\frac{149729481594}{215600073119}\approx0.694478.
+\]
+If this computation is correct, Theorem~\ref{thm:B}(ii) gives
+$\inf_{W'}\nu(W')\le\nu(W)=\min(1,m^*(W))\le v(r)$; this upper bound does not need the value of $m^*(W)$. The
+script also reports $v(r)=m^*(W)$ for this word, but this rests on one algorithm only (``algorithm B'') and has
+not been confirmed by a second one. Even if it holds, it says nothing about other words. By
+Theorem~\ref{thm:C}, $v(r)>2/3$, as the script also checks. So the current bounds are
+\[
+\frac23\le\inf_{W}\nu(W)\le\frac{149729481594}{215600073119}.
+\]
+The lower bound is Theorem~\ref{thm:C}(ii); the upper bound is category~4. The exact value is open.
 \item \texttt{experiments/R6-S2/R6\_R6-S7\_mstar\_lemma\_check.py}: the intermediate claims of Steps 3, 4 and 6 of
 Section~\ref{sec:thmB} and Theorem~\ref{thm:B}(ii) were checked exactly on the $5888$ words with $2\le K\le20000$ of
 the table; all passed.
@@ -1049,7 +2113,8 @@ the table; all passed.
 $\alpha_W=[0;A_1,W,A_2,W,\dots]$ with $A_k=10k$, $k\le45$, a truncation of the construction of
 Lemma~\ref{lem:S1}(d) along a minimising walk gives $\max R_n$ over blocks $25$--$40$ close to the predicted $\nu(W)$
 (e.g.\ $0.83311$ against $5/6$ for $W=(5,1,5)$), and random and hill-climbing searches over finitely supported
-defect patterns found no value below $\nu(W)-0.02$ for the $11$ words tested.
+integer perturbations of the recurrence in (F1) (the script calls them defects; this is not the meaning of
+``defect'' in Section~\ref{sec:thmC} or~\ref{sec:thmD}) found no value below $\nu(W)-0.02$ for the $11$ words tested.
 \end{itemize}
 Under the correctness of these computations, Theorem~\ref{thm:A} gives $c^*(\alpha)=5/6$ for every block-Hurwitz
 $\alpha$ with $W=(5,1,5)$, so $c^*$ is not constant on the block-Hurwitz class. No such value is formalized
@@ -1057,8 +2122,11 @@ $\alpha$ with $W=(5,1,5)$, so $c^*$ is not constant on the block-Hurwitz class. 
 
 % =====================================================================================
 \section{Formal verification}\label{sec:lean}
-% SRC: formal/R6_S7.log, formal/R6_S2.log, formal/R6_S2_blueprint.md Sec. 0, 1, 5, 6, 7. The author of
-% this draft did not re-run any build; everything here is quoted from those records.
+% SRC: formal/R6_S7.log, formal/R6_S2.log, formal/R6_S2_blueprint.md Sec. 0, 1, 5, 6, 7; for Theorems C
+% and D: formal/R7_T1.log, formal/R8.log and the Lean files named below (read for this revision). The author
+% of this draft did not re-run any build; everything here is quoted from those records.
+% NEW-13 (audit status: Section sec:scope): the paragraphs on Theorems C and D, and the changes to the axiom, alignment and
+% "not machine-checked" paragraphs.
 
 Toolchain: Lean (version 4.35.0, commit \texttt{eb6cafb7}), Mathlib at the matching release. The build of record
 is GitHub Actions (workflow \texttt{lean-audit.yml}); local builds by the project's formalization agent are recorded
@@ -1089,6 +2157,51 @@ full \texttt{lake build}, $9399$ jobs, success; the CI axiom gate covers $16$ th
 \texttt{cstar\_ge\_quarter\_irrational}, \texttt{cstar\_only\_W'}, \texttt{nu\_bounds}, \texttt{main\_example11},
 \texttt{nu\_one\_one}, \texttt{cstar\_example11}).
 
+\medskip\noindent\textbf{Theorem C and Corollary~\ref{cor:twothirds}.} Module \texttt{EpiFormal/R7T1Gap.lean}
+(namespace \texttt{R7T1}; among the project modules it imports only \texttt{R6S7Mstar}, whose definitions it
+uses). Theorem~\ref{thm:C}(i) is
+\texttt{propA} (for $r$ in $\Z/K$, $r\ne0$) and \texttt{propA\_int} (for an integer $r$ not divisible by $K$).
+The word-by-word inequality $\nu(W)>2/3$ is \texttt{main\_strict}, for both the closed-walk value \texttt{nu}
+and the simple-cycle value \texttt{nuSimple}; its non-strict forms are \texttt{main} and \texttt{main\_simple}.
+That $2/3$ is a lower bound of the set of all values $\nu(W)$, which is equivalent to $\inf_W\nu(W)\ge2/3$, is
+\texttt{two\_thirds\_mem\_lowerBounds}. Corollary~\ref{cor:twothirds} uses
+\texttt{EpiFormal/R7T1Cstar.lean}, where \texttt{cstar\_gt} states $c^*(\alpha)>2/3$ for every instance of the
+structure \texttt{BH}. It is deduced there from \texttt{main\_strict} and \texttt{R6S2.main}, which gives
+$c^*(\alpha)=\nu(W)$. CI run \texttt{46243212499} (head \texttt{866f9d6}, PR~\#12): full \texttt{lake build},
+$9401$ jobs, success; the CI axiom gate covers $14$ theorems of this development.
+
+\emph{Different route.} Steps~1--4 and~9 of Section~\ref{sec:thmC} are formalized along the written proof, but
+Steps~5--8 are not. In Lean they are replaced by \texttt{R7T1.local\_cert}, a division-free integer version of a
+certificate found by the auditor of the source proof. So Lean checks the statement of Theorem~\ref{thm:C}(i),
+but not the written argument of Steps~5--8, whose correctness rests on the isolated internal audit of the source
+proof (L2). That audit covers the source text, not the translation in this paper.
+
+\medskip\noindent\textbf{Theorem D.} Modules \texttt{R8U5Local} (Steps~4--7 of Section~\ref{sec:thmD}),
+\texttt{R8U5Lower} (Steps~1--3 and~8, for a sequence of partial quotients), \texttt{R8U4Sqrt3}
+(Section~\ref{sec:sqrt3}, Steps~1--7, for the sequence $1,1,2,1,2,\dots$), and \texttt{R8Kappa} (the passage to
+irrational numbers, and the combination), all in the namespace \texttt{R8}; the audit entry is
+\texttt{AuditR8.lean}.
+\begin{itemize}
+\item \emph{Part (i).} \texttt{U5\_irrational} states that for every irrational real $x$ and every
+$\beta\notin\Z x+\Z$, $\KL_x(\beta)\ge1/\sqrt3$ in $[0,\infty]$, where $\KL$ is taken for the partial
+quotients \texttt{cfDigits}~$x$, the output of the regular continued-fraction algorithm on $x$.
+\texttt{cstarReal\_ge} and \texttt{kappaStar\_ge} are the corresponding bounds for $c^*$ and $\kappa_*$. Step~6
+(letter $2$) is checked by \texttt{Sol.letter\_two}. In the isolated audit of the source proof, the check of this
+step was not fully blind, because the auditor had seen a hint that contained its idea and the formula for
+$S_n+S'_n$. The machine check of \texttt{Sol.letter\_two} does not depend on this.
+\item \emph{Part (ii).} \texttt{R\_bound} is the error bound for every $n\ge0$, \texttt{beta0\_notMem} states
+$\hat\beta\notin\Z\sqrt3+\Z$, and \texttt{KL\_beta0} gives the value of $\KL$, for this sequence.
+\texttt{cfDigits\_sqrt3} shows that the algorithm on $\sqrt3$ returns this sequence. \texttt{U4a} combines
+$\hat\beta\notin\Z\sqrt3+\Z$ with $\KL_{\sqrt3}(\hat\beta)=1/\sqrt3$.
+\item \emph{Part (iii).} \texttt{cstarReal\_sqrt3} and \texttt{cstarReal\_sqrt3\_attained} give the value
+$c^*(\sqrt3)=1/\sqrt3$ and its attainment at $\hat\beta$; \texttt{kappaStar\_eq} and
+\texttt{kappaStar\_attained\_sqrt3} do the same for $\kappa_*$ at $\sqrt3$. The lower bound used in
+\texttt{cstarReal\_sqrt3} is \texttt{cstarReal\_ge}.
+\end{itemize}
+CI run \texttt{46258792789} (head \texttt{0fc25fb}, PR~\#14): full \texttt{lake build}, $9405$ jobs, success;
+the axiom gate covers $47$ results of this development, including the statement pins \texttt{pin\_U5},
+\texttt{pin\_U4a} and \texttt{pin\_kappa}.
+
 \medskip\noindent\textbf{Axioms.} For all gated theorems \texttt{\#print axioms} gives exactly
 \[
 [\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}]:
@@ -1101,7 +2214,9 @@ module files contain no \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}. T
 use \texttt{decide +kernel} (kernel reduction); ordinary \texttt{decide} also occurs, e.g.\ in small sanity checks
 and side conditions in \texttt{R6S7Mstar.lean} (\texttt{formal/R6\_S7.lean}) and \texttt{R6S2Main.lean}.
 
-\medskip\noindent\textbf{Statement alignment} (internal review, formal/R6\_S2\_blueprint.md \S1, \S7; not external).
+\medskip\noindent\textbf{Statement alignment} (internal review, not external; for Theorems~\ref{thm:A} and~\ref{thm:B} and
+Lemma~\ref{lem:S1}, formal/R6\_S2\_blueprint.md \S1, \S7; for Theorems~\ref{thm:C} and~\ref{thm:D},
+formal/R7\_T1.log, formal/R8.log and the audit files named above).
 \begin{itemize}
 \item $\KL_\alpha(\beta)$ is a $\limsup$ in $[0,\infty]$ (\texttt{ENNReal}), matching the value range $[0,\infty]$;
 $c^*$ is the infimum there; the conclusion $c^*=\texttt{ofReal}(\nu)$ is equivalent to $c^*=\nu$ because
@@ -1116,17 +2231,44 @@ $\theta_n$ is literally $q_n|q_n\alpha-p_n|$, and $\dist{x}$ is $|x-\rnd x|$ (sh
 \item In Lemma~\ref{lem:S1} the tie conventions are quantified over \emph{all} nearest-integer selections, matching
 ``for every choice''. No item is weaker than the informal statement; a few are stronger (e.g.\ (d) also gives
 $\KL_\alpha(\beta)<\infty$; (D4) holds for all $k$).
+\item Theorem~\ref{thm:C}: the statements use the definitions of \texttt{R6S7Mstar} (the continuant, $c_i$,
+$c_i'$, $d_K$, the vertex cost, closed walks, \texttt{nu}). \texttt{AuditR7T1.lean} pins \texttt{propA},
+\texttt{main} and \texttt{main\_simple} with $v(r)$, $\nu$ and the costs unfolded, and a closed walk is pinned
+by its constructor and its edge condition. It also checks that the \texttt{sInf} in the definition of
+\texttt{nu} is attained, so that it is not a default value. For the non-strict form \texttt{cstar\_ge} it
+unfolds \texttt{cstar}, \texttt{KL} and \texttt{lattice}; \texttt{cstar\_gt} is pinned with \texttt{cstar}
+itself. \texttt{BH}, $\alpha$, $q_n$, $\theta_n$ and $\dist{\cdot}$ are the objects reviewed for
+Theorem~\ref{thm:A}.
+\item Theorem~\ref{thm:D}: \texttt{pin\_U5} and \texttt{pin\_U4a} restate part (i) and, for part (ii), the two
+facts $\hat\beta\notin\Z\sqrt3+\Z$ and $\KL_{\sqrt3}(\hat\beta)=1/\sqrt3$. They mention no project
+definition: they hold for all sequences that satisfy the equations of the algorithm and the recurrences for
+$p_n,q_n$, and an \texttt{example} shows that such sequences exist for every real $x$. \texttt{pin\_kappa} restates
+$\kappa_*=1/\sqrt3$, $c^*(\sqrt3)=1/\sqrt3$ and the attainment at $\hat\beta$ in the same way. The error bound is
+pinned by an \texttt{example} that uses the project's definitions. \texttt{cfEquiv} is a bijection between
+sequences with all $a_n\ge1$ ($n\ge1$) and irrational numbers, so the passage between the two loses nothing.
+$\KL$ and $c^*$ take values in $[0,\infty]$ (\texttt{ENNReal}), as in the paper.
 \item Non-vacuity: \texttt{main\_example11} applies \texttt{main} to $W=(1,1)$, $A_k=k$, $N=0$; an \texttt{example} in
 \texttt{AuditR6S2.lean} re-proves the unfolded \texttt{StatementR6S2} by \texttt{main}, to pin the statement.
 \end{itemize}
 
 \medskip\noindent\textbf{Not machine-checked} (or checked only in a different form).
 \begin{itemize}
-\item Corollary~\ref{cor:half} ($c^*\ge1/2$) is not a separate Lean theorem; it is the immediate composition of
-\texttt{R6S2.main} and \texttt{R6S7.nu\_ge\_half}.
+\item Steps~5--8 of the proof of Theorem~\ref{thm:C}(i) as written here (see ``Different route'' above). The
+last sentence of Corollary~\ref{cor:twothirds}, on the infimum over all block-Hurwitz numbers, is not a separate
+Lean theorem; it follows at once from \texttt{cstar\_gt}.
+\item For Theorem~\ref{thm:D}, the equivalences between the bound for all $\beta$, the bound for $c^*$ and the
+bound for $\kappa_*$ are not stated as Lean theorems; each bound is proved separately. The text of
+Sections~\ref{sec:thmD} and~\ref{sec:sqrt3} was translated from the source proofs, and Lean checks neither the
+translation nor Remark~\ref{rem:no-extension}. Some details are organised differently in Lean. For example, some
+facts of Step~1 of Section~\ref{sec:thmD} come from the modules for Theorem~\ref{thm:A}; (U1) and (U2) are proved
+in \texttt{R8U5Lower} (\texttt{abs\_eps\_rec}, \texttt{q\_mul\_abs\_eps}), and \texttt{R8U5Local} has the formula for $\theta_n$ in (U3) in product form (\texttt{Sys.params}) and
+the sum in (U4) (\texttt{Sys.S\_eq}), but no separate formulas for $\theta_{n\pm1}$. Also,
+the norms and residues of Section~\ref{sec:sqrt3} are proved by one induction on blocks of four indices.
+\item The conversion described in Subsection~\ref{subsec:prior} (project note \texttt{proofs/R9-V1.md}) is not
+formalized, and nothing from \cite{AK} is formalized.
 \item The proof route of Propositions~\ref{prop:lower} and~\ref{prop:upper} differs from the Lean route
 (Remark~\ref{rem:lean-route}): the equality $\KL=\Lambda$, the set $E_\infty$, and the periodic-$\limsup$ argument of
-Step 9 are not formalized as such. In Lean the existence of the minimum in Definition~\ref{def:graph} is derived
+Step~9 of the proof of Proposition~\ref{prop:upper} are not formalized as such. In Lean the existence of the minimum in Definition~\ref{def:graph} is derived
 from the explicit formula of Theorem~\ref{thm:B}(ii) rather than from Lemma~\ref{lem:C}(C1).
 \item Remark~\ref{rem:theta-conv}, Example~\ref{ex:calib} as written (the value $\nu((1,1))=1$ itself is
 \texttt{nu\_one\_one}; $\nu(\varnothing)$, $\nu((1))$ are not separate theorems but follow from
@@ -1136,7 +2278,8 @@ by a separate proof (author-reported, not re-run); the identity $\delta_j=(-1)^j
 expansion of $(e-1)/2$ are not formalized.
 The expansion of $e$ is not formalized.
 \item No value of $\nu$ from Subsection~\ref{subsec:numerics} is formalized, except that
-\texttt{R6S7.sanity\_extremal} checks the single vertex cost $v(12)=12/17$ for $W=(5,1,1,1,5)$ (not $\nu$).
+\texttt{R6S7.sanity\_extremal} checks the single vertex cost $v(12)=12/17$ for $W=(5,1,1,1,5)$ (not $\nu$). In
+particular, the value $v(r)$ of the word of $41$ letters is not formalized.
 \item The Lean developments reported in \cite{P2} and \cite{P2E} were not re-run (author-reported).
 \end{itemize}
 
@@ -1144,40 +2287,110 @@ The expansion of $e$ is not formalized.
 \section{Scope and limitations}\label{sec:scope}
 \begin{itemize}
 \item \textbf{Nothing about $\pi$ or $e+\pi$.} The theorems concern the approximation of an arbitrary real $\beta$
-along the convergent denominators of a block-Hurwitz number. They give no information about the irrationality
-or transcendence of $e+\pi$, of $\pi$, or of any other constant, and none is claimed.
+along the convergent denominators of a block-Hurwitz number or, in Theorem~\ref{thm:D}, of an arbitrary
+irrational number. They give no information about the irrationality
+or transcendence of $e+\pi$ or of $\pi$, and none is claimed.
 \item \textbf{Single block word.} Only block-Hurwitz numbers with one fixed block word $W$ and $A_k\to\infty$ are
-treated. Periodically alternating block words (e.g.\ the expansions of $e^{2/m}$) and bounded-type $\alpha$ are not
-covered.
-\item \textbf{Is $1/2$ sharp?} Theorem~\ref{thm:B} gives $\inf_W\nu(W)\ge1/2$. The finite computations give values
-down to $891/1270\approx0.7016$; whether $1/2$ is the infimum, and what the infimum is, is open. Nothing here decides
-whether the constant $1/4$ of Corollary~\ref{cor:0} is sharp over all irrational $\alpha$.
+treated in Theorem~\ref{thm:A} and Corollary~\ref{cor:twothirds}. These results do not cover periodically
+alternating block words (e.g.\ the expansions of $e^{2/m}$) or bounded-type $\alpha$. Theorem~\ref{thm:D}(i)
+covers every irrational $\alpha$, but apart from $\alpha=\sqrt3$ it does not give the value of $c^*(\alpha)$.
+% NEW-14 (audit status: Section sec:scope): the changes to the item above, the next four items, and the changes in the items
+% "Classification", "Internal audit of the text added on 29 November" and "Comparisons with the literature".
+\item \textbf{The infimum of $\nu(W)$ over all words.} The current bounds are
+$2/3\le\inf_W\nu(W)\le149729481594/215600073119\approx0.694478$. The lower bound is Theorem~\ref{thm:C}(ii), and
+it is not strict for the infimum. The upper bound comes from one vertex cost, computed exactly from the
+definition (category~4; Subsection~\ref{subsec:numerics}). It is open what the exact value is, whether it equals
+$2/3$, and whether the infimum is attained.
+\item \textbf{Equality and further values in Theorem~\ref{thm:D}.} The following remain open and are not
+claimed: that the pairs $(\alpha,\beta)$ with $\KL_\alpha(\beta)=1/\sqrt3$ are unique (up to natural
+equivalences); that $c^*(\alpha)=1/\sqrt3$ holds only for numbers equivalent to $\sqrt3$; and that there is an
+interval to the right of $1/\sqrt3$ that contains no value of $c^*(\alpha)$, or no value of $\KL_\alpha(\beta)$.
+\item \textbf{No bound of $2/3$ for all irrational numbers.} Corollary~\ref{cor:twothirds} concerns block-Hurwitz
+numbers only, and its bound does not hold for all irrational numbers. Since
+$c^*(\sqrt3)=1/\sqrt3<2/3$ and the partial quotients of $\sqrt3$ are bounded, there is no contradiction
+(Remark~\ref{rem:no-extension}).
+\item \textbf{The role of Corollary~\ref{cor:0}.} The bound $c^*\ge1/4$ is kept because the proof of
+Theorem~\ref{thm:A} uses it for $\nu(W)\ge1/4$. Theorem~\ref{thm:D}(i) gives a larger constant, and its proof
+does not use Corollary~\ref{cor:0}.
 \item \textbf{Numerics.} The values in Subsection~\ref{subsec:numerics}, including $\nu((5,1,5))=5/6$ and the
 observation $\nu((w,1,w))=w/(w+1)$ for finitely many $w$, are finite computations (category~4).
-\item \textbf{Classification} (project categories, as recorded in the project's plan). Theorem~\ref{thm:A}: a
-\emph{category-1 candidate (negative search only)}. Theorem~\ref{thm:B}: \emph{category 1 or 5, undetermined (no
-literature search)}. Lemma~\ref{lem:S1}: expected category 5. Proposition~\ref{prop:W-empty}: category 5 (a
+\item \textbf{Classification} (project categories, as recorded in the project's plan and reports).
+Theorem~\ref{thm:A}: \emph{Final category undetermined; the project's node table records ``category-1 candidate
+(local negative search only)'', but the literature check is incomplete.} Theorem~\ref{thm:B}: \emph{category 1
+or 5, undetermined (negative search only, weak for finite continuants)}; its part (i) is implied by
+Theorem~\ref{thm:C}(i). Theorem~\ref{thm:C} and Corollary~\ref{cor:twothirds}: \emph{Final category
+undetermined; the search report suggested ``category-1 candidate (negative search only)'', but the literature
+check is incomplete.} Theorem~\ref{thm:D}(i): \emph{Candidate, pending a literature check. A search report
+suggested ``category-1 candidate (negative search only)''; this has not been adopted, and the final category is
+undetermined.} Theorem~\ref{thm:D}(ii) and the value $c^*(\sqrt3)$ with
+its attainment in (iii): \emph{not claimed as new}; category 5 has been suggested, but the original text of
+\cite{AK} has not been compared and the combined deduction has not been audited, so the final category is
+undetermined. The equality $\kappa_*=1/\sqrt3$ in (iii) combines the bound of part (i) with the value at $\sqrt3$,
+for which no novelty is claimed; it follows the status of part (i) (a candidate, pending a
+literature check; final category undetermined) and has no separate category. The
+conversion described in Subsection~\ref{subsec:prior}: suggested category 3; it is not a result of this paper.
+Lemma~\ref{lem:S1}: expected category 5. Proposition~\ref{prop:W-empty}: category 5 (a
 reproduction of \cite[Theorem~1]{D5}). The numerical values: category 4. Example~\ref{ex:e}: conditional.
 \item \textbf{Parts checked only internally.} Remark~\ref{rem:theta-conv}, Example~\ref{ex:calib}, Proposition~\ref{prop:W-empty},
 Remark~\ref{rem:W-empty}, Example~\ref{ex:e}, Remark~\ref{rem:lean-route}, and the two editorial additions in
 Lemma~\ref{lem:D}(D3) (the value $D(m,-1)=q_m$) and in step (d3) of Subsection~\ref{subsec:d} (the sum is empty for
-$k=1$) were written for this draft; they were checked in one isolated internal audit on 2026-11-28 (artifacts/R6-S2/audit\_*); no external review, which found them correct (Example~\ref{ex:e} as a conditional statement), and have not been checked by anyone outside this project. Example~\ref{ex:e} is conditional on an expansion not proved here.
-\item \textbf{Novelty rests on a negative search.} The cases $W=\varnothing$ and $\alpha=e$ are special cases of
-\cite{P2} and \cite{P2E}. For general $W$ the formula, $\nu(W)$, the examples with $\nu<1$ and $c^*\ge1/2$ were not
-found in the literature consulted, but MathSciNet, zbMATH, the full texts of \cite{KL} and \cite{Stewart} and the
-theorem formulas of \cite{Komatsu99} were not checked, and the relation to Komatsu's constants is open. No
-literature search was made for $m^*(W)\ge1/2$, which may restate classical facts about continuants. See
-Subsection~\ref{subsec:prior}.
+$k=1$) were written for this draft; they were covered by one isolated internal audit on 2026-11-28
+(scripts and outputs in artifacts/R6-S2/audit\_*; changes made afterwards). The verdict, MINOR\_FIX, is recorded in
+the project ledger, not in those files. The auditor's report is not in the repository; the drafting agent's
+README says that the audit found Remark~\ref{rem:theta-conv}, Example~\ref{ex:calib},
+Proposition~\ref{prop:W-empty} and Example~\ref{ex:e} correct (the last as a conditional statement). For that
+audit, no such finding is recorded separately for Remark~\ref{rem:W-empty}, or for Remark~\ref{rem:lean-route} and
+the two editorial additions. According to its notes, the audit of 29 November (next item) also read the passages
+that contain all of these and found no gap. It re-derived the two editorial additions, but did not check
+Remark~\ref{rem:lean-route} against the Lean file. There has been no external review. Example~\ref{ex:e} is conditional on an expansion not proved here.
+% NEW-6 to NEW-14: the item below.
+\item \textbf{Internal audit of the text added on 29 November.} The text added on 29 November 2026 is the
+statements and proofs of Theorems~\ref{thm:C} and~\ref{thm:D} and of Corollary~\ref{cor:twothirds}
+(Sections~\ref{sec:thmC}--\ref{sec:sqrt3}, including Subsection~\ref{subsec:combine} and
+Remark~\ref{rem:no-extension}), and the changes to the abstract, the introduction (including
+Subsection~\ref{subsec:prior}), Subsection~\ref{subsec:numerics}, Section~\ref{sec:lean}, this section and the
+bibliography. An earlier version of this text (sha256 prefix \texttt{661e5330}) was covered by one isolated internal
+audit on 29 November 2026 (notes and scripts in artifacts/R6-S2/audit2). The verdict, MINOR\_FIX, comes from the
+auditor's report and is recorded in the project ledger; the notes do not state it. The audit found no mathematical
+gap in the printed proofs of Theorems~\ref{thm:C} and~\ref{thm:D}, Corollary~\ref{cor:twothirds} and
+Remark~\ref{rem:no-extension}. It was not a blind derivation: the
+auditor had seen the theorem statements and the status of the source proofs. The corrections made after the
+audit, and any review of them, are recorded in artifacts/R6-S2/README.md. There has been no external review.
+This does not change
+the status of the source proofs. The source proofs of Theorem~\ref{thm:C}, Theorem~\ref{thm:D}(i) and
+Theorem~\ref{thm:D}(ii) each passed an isolated internal audit (L2; in the audit for part (i), the check of Step~6
+was not fully blind), and all three results have been formalized
+(L3), with the limits stated in Section~\ref{sec:lean}. Theorem~\ref{thm:D}(iii) is a direct combination; it had
+no audit separate from the audit of 29 November described above, but it is formalized (\texttt{cstarReal\_sqrt3}, \texttt{cstarReal\_sqrt3\_attained},
+\texttt{kappaStar\_eq} and \texttt{kappaStar\_attained\_sqrt3}).
+\item \textbf{Comparisons with the literature rest on negative searches.} The cases $W=\varnothing$ and
+$\alpha=e$ are special cases of \cite{P2} and \cite{P2E}. For general $W$, the formula, $\nu(W)$, the examples with
+$\nu<1$, the bounds $m^*(W)\ge1/2$ and $m^*(W)>2/3$ and the bound $c^*>2/3$ were not found in the literature
+consulted, and neither was the lower bound of Theorem~\ref{thm:D}(i). But MathSciNet, zbMATH, the full texts of
+\cite{KL} and \cite{Stewart}, the original and published versions of \cite{AK} and the theorem formulas of
+\cite{Komatsu99} were not checked, and the relation to Komatsu's constants is open. The search for the finite-word
+inequalities was weak, and they may restate known facts about continuants. The value at $\sqrt3$ has not been
+attributed, because the comparison with \cite{AK} is incomplete. See Subsection~\ref{subsec:prior}.
 \item \textbf{Project manuscripts.} The Lean results of \cite{P2} and \cite{P2E} are author-reported and were not
 re-run for this draft.
 \item \textbf{Formalization.} See Section~\ref{sec:lean} for exactly what is machine-checked.
 \end{itemize}
 
-% TODO before submission: remaining bibliography (PLACEHOLDER-BIB); MathSciNet/zbMATH search; literature
-% search for m* >= 1/2 (R6-S7); full texts of KL 1991, Stewart 1981, Komatsu 1999;
-% independent audit of NEW-1..NEW-5, human check of all proofs, author data.
+% TODO before submission:
+%   * author data, AI-use statement, MSC codes, keywords (all still open; none is filled in);
+%   * remaining bibliography (PLACEHOLDER-BIB): textbook for (F1)-(F3), source for the expansion of e;
+%   * MathSciNet/zbMATH search; a dedicated search on finite continuants (Theorems B and C);
+%   * full texts: Stewart 1981 (Theorem 3; may contain stronger lower bounds, possibly as large as, or
+%     larger than, 1/sqrt 3, results for general alpha, or statements about optimality),
+%     KL 1991 (Theorem 1, Remark 3), Komatsu 1999;
+%   * human comparison of Akiyama-Kaneko (original and published version) with the paraphrases, including
+%     Theorem 4.1, Corollary 4.2, their hypotheses and the range of xi; complete the journal fields of [AK];
+%     then decide the attribution of the value at sqrt 3 (project nodes R9-V1, R9-V2);
+%   * list of works citing [AK];
+%   * review of the corrections made after the internal audit of 2026-11-29 (see README.md for its status);
+%     external check of NEW-1..NEW-14; human check of all proofs.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 
 % Fields checked on 2026-11-28 via Crossref and OpenAlex (prior_art.md b.1 #1); full text not opened in
 % that check (AMS page returned HTTP 403). Statement of Theorem 1 quoted via [D5].
@@ -1186,9 +2399,20 @@ Proc.\ Amer.\ Math.\ Soc.\ \textbf{112} (1991), no.~2, 303--309.
 DOI 10.1090/S0002-9939-1991-1062392-7 (Crossref). The full text was not re-opened in the 2026-11-28
 prior-art check; the content of its Theorem~1 is quoted as read in \cite{D5}.
 
-\bibitem{Larcher} Larcher, \emph{A convergence problem connected with continued fractions},
-Proc.\ Amer.\ Math.\ Soc.\ \textbf{103} (1988), no.~3, 718--722. (Fields taken from the bibliography of
-\cite{D5}, not re-checked on 2026-11-28.)
+% Fields checked on 2026-11-29, via a tool paraphrase, on the record page at research.jku.at
+% (r8_prior_work_20261129.md, Sec. 4.1); full text not read.
+\bibitem{Larcher} G. Larcher, \emph{A convergence problem connected with continued fractions},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{103} (1988), no.~3, 718--722. DOI 10.1090/S0002-9939-1988-0947645-2. (Fields
+checked on 2026-11-29, via a tool paraphrase, on the record page at \texttt{research.jku.at}; full text not read in
+the searches described here.)
+
+% Fields from the arXiv abstract page, read via a tool paraphrase (r7/r8_prior_work_20261129.md). Journal
+% volume, pages, article number and journal DOI NOT checked: do not add them from secondary sources.
+\bibitem{AK} S. Akiyama and H. Kaneko, \emph{Multiplicative analogue of Markoff--Lagrange spectrum and Pisot
+numbers}, arXiv:1911.06170 (v1 14~November 2019, v6 20~June 2021). According to the comment on the arXiv page, it
+is to appear in Advances in Mathematics, and v6 is an erratum to the statement of Theorem~2.2. (Journal volume,
+pages and journal DOI not checked. These fields and all statements of results were obtained through
+machine-generated paraphrases of arXiv pages; neither the original PDF nor the published version was read.)
 
 % Title and authors checked on the real.mtak.hu record page (prior_art.md b.1 #2); Lemma 4.1 not re-checked.
 \bibitem{BDS} A. Bir\'o, J.-M. Deshouillers and V. T. S\'os, \emph{Good approximation and characterization of
@@ -1199,7 +2423,8 @@ be read in the 2026-11-28 check, \cite{D5} read it earlier; Lemma~4.1 not checke
 \bibitem{Stewart} M. Stewart, \emph{Irregularities of uniform distribution},
 Acta Math.\ Acad.\ Sci.\ Hungar.\ \textbf{37} (1981), 185--221.
 DOI 10.1007/bf01904883 (Crossref). Cited only via the reference list and Remark~3 of \cite{KL}, as recorded in \cite{D5};
-\emph{full text not consulted}. (Another source cites different page numbers; unresolved.)
+\emph{full text not consulted}, so the content of its Theorem~3 is known only third-hand. (Another source cites
+different page numbers; unresolved.)
 
 % Fields checked on the journal page jtnb.centre-mersenne.org (10.5802/jtnb.254) and on numdam.org
 % (prior_art.md b.1 #3). Theorem formulas NOT checked (text layer without math).
