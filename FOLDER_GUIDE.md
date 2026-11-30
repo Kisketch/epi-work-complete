@@ -20,6 +20,7 @@ epi_work/
 ├── registry/                    定理与尝试的总注册表 results.csv
 ├── papers/  downloads/          文献落盘说明与下载缓存
 ├── scripts/                     辅助脚本（文献检索探针）
+├── open-math-research-skills/   从上游引入的研究技能与检查脚本（默认不启用，限制见下文）
 ├── .github/workflows/           CI：Lean 构建+公理门禁、Python 核验
 └── .agents/  .claude/  .licenses/  研究纪律规则、技能镜像、第三方许可证
 ```
@@ -48,3 +49,10 @@ epi_work/
 
 - 围攻战役中由用户提供的 Kraaikamp–Liardet 1991、Larcher 1988、Philipp 1967 全文**没有入库**（有版权），仓库里只存已核对的书目与转述。
 - 仓库里已有的 PDF 是此前会话加入的，位于 [verification/reference_pdfs/](verification/reference_pdfs/README.md) 和 [downloads/](downloads/README.md)，各目录 README 列明来源。其中一份是期刊正式版，建议人工确认其分发许可。
+
+## 关于 open-math-research-skills
+
+- **来源**：`Kisketch/open-math-research-skills` 的提交 `a677201baf48bf96c0d038250104c416b57cadd7`（v3.3.1），整个目录逐字节一致，由 CI 核对。许可证见 [LICENSE](open-math-research-skills/LICENSE)。**不要直接修改这个目录**：先在上游修复，再整体更新，并同步修改 CI 中的树哈希。
+- **默认不启用**：没有放进 `.claude/skills/` 或 `.agents/skills/`。
+- **不能代替本项目的门禁**：标签、裁决、派发和查重脚本的结果，都不能用来升级节点或认定 `PASSED_L2`；隔离审计、Lean 公理审计和人工放行仍按 [CLAUDE.md](CLAUDE.md) 和 [AGENTS.md](AGENTS.md) 执行，两者优先。会话编号和运行结果都是自报的；查重只比较文字，会漏掉换了说法的旧路线。
+- **不要用于无人值守**：`math-autopilot` 所需的外部防护程序（如 `net-policy-enforcer`、`fs-guard`）没有包含在内，按其规范必须拒绝启动。`auto_research.py --execute` 没有沙箱，会以当前用户的权限执行命令。
