@@ -1,0 +1,22 @@
+[A] sum|coef| <= (i+j+t)^t : cases 910 failures 0
+[A] NEG bound (i+j+t)^(t/2): fails in 552 of 560 cases with t>=6,j>=1
+[A] k=0 order 4 derivative vs exact formula, err=0.0
+[A] k=1 order 4 derivative vs exact formula, err=7.0e-43
+[A] k=2 order 4 derivative vs exact formula, err=1.41e-37
+[B] k=0: f0^(t)(i pi k), t=0..5, exact ints [1, 2, 8, 40, 240, 1664], max err 0.0
+[B] k=1: f0^(t)(i pi k), t=0..5, exact ints [1, 2, 8, 40, 240, 1664], max err 5.37e-39
+[B] k=3: f0^(t)(i pi k), t=0..5, exact ints [1, 2, 8, 40, 240, 1664], max err 5.8e-37
+[B] NEG at i pi/2: f0 = (0.13533528 + 5.5948475e-44j) (e^{-2}, not 1)
+[C] one-sided sum < x/2, two-sided < x, sum < P log(x+2): tests 59 violations 0
+[C] NEG claim one-sided sum < x/4 for P>=x: violated 11 times (expected >0)
+[C] P=x: gamma/x = [(10, '0.33588'), (40, '0.43947'), (160, '0.47835'), (640, '0.49132')]
+[D] order t=0 at a new point (no derivative height, no Cauchy loss)
+   C=1 c1=1 logT=200 x=188.22 P=189 L0=L2=1638400.0 kappa=2.25e-9 gamma/x=0.4808 grow/gain=0.2681 meas/gain=0.03264 balanced=True h/(T logT)=2.25e-9 tmax/T=4.81e-8 P*tmax/N=5.42e-17
+   C=1 c1=1 logT=500 x=488.22 P=489 L0=L2=4096000.0 kappa=9.33e-10 gamma/x=0.4898 grow/gain=0.2583 meas/gain=0.03195 balanced=True h/(T logT)=9.33e-10 tmax/T=2.07e-8 P*tmax/N=9.65e-18
+   C=1 c1=1 logT=2000 x=1988.2 P=1989 L0=L2=16384000.0 kappa=2.37e-10 gamma/x=0.4949 grow/gain=0.2533 meas/gain=0.03158 balanced=True h/(T logT)=2.37e-10 tmax/T=5.37e-9 P*tmax/N=6.36e-19
+   C=5 c1=2 logT=200 x=185.91 P=186 L0=L2=16384000.0 kappa=2.22e-11 gamma/x=0.4806 grow/gain=0.27 meas/gain=0.03254 balanced=True h/(T logT)=4.44e-11 tmax/T=4.74e-10 P*tmax/N=5.25e-21
+   C=5 c1=2 logT=500 x=485.91 P=486 L0=L2=40960000.0 kappa=9.27e-12 gamma/x=0.4898 grow/gain=0.2589 meas/gain=0.03191 balanced=True h/(T logT)=1.85e-11 tmax/T=2.06e-10 P*tmax/N=9.54e-22
+   C=5 c1=2 logT=2000 x=1985.9 P=1986 L0=L2=1.6384e+8 kappa=2.37e-12 gamma/x=0.4949 grow/gain=0.2535 meas/gain=0.03157 balanced=True h/(T logT)=4.74e-12 tmax/T=5.36e-11 P*tmax/N=6.34e-23
+[D] L2*e^x/(T*x) and L1/T: both must stay bounded: [(200, '0.06641'), (2000, '0.06287')] 1/16
+[E] NEG (i) K=1: [(200, False), (2000, False)]
+[E] NEG (ii) same family but target order t=T (the material's h>>T log T): [(200, False), (500, False), (2000, False)]

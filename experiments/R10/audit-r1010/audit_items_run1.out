@@ -1,0 +1,44 @@
+
+=== ITEM 1 [D] P with deg B<=0: upper bound for log(b^{m2}|F(1)|)/M ; r=4, per-equation log height = 3 M log M, b=7
+ M=1e+04 deg0,K=3: -0.5970 | NEG d=delta with d^2 measure: 2288.1 | NEG m1=m2=1, deg0: 26.941
+ M=1e+06 deg0,K=3: -0.6478 | NEG d=delta with d^2 measure: 3173.5 | NEG m1=m2=1, deg0: 40.753
+ M=1e+08 deg0,K=3: -0.6591 | NEG d=delta with d^2 measure: 4269.3 | NEG m1=m2=1, deg0: 54.569
+ M=1e+12 deg0,K=3: -0.6696 | NEG d=delta with d^2 measure: 6475.7 | NEG m1=m2=1, deg0: 82.200
+
+=== ITEM 2 [E]/[D] points 1-k/Q, Q=2P^{A+1}, target 1
+ [E] gain>=A log P for all k: P=20,A=5,r=2: True ; r=4: True ; NEG r=101/100: False (bound needs 2(r^2-1)/r>=1 up to lower order)
+ [D] C=1 margin/(PM log P): [(1000, 100, 46.51), (1000000, 100, 47.01), (1000000, 200, 97.01)] | NEG A=1: -2.49 | NEG M=e^{P} size (P=200,M=1e200,A=100): 37.99 | original basis, A=200: -302.57
+ [D] C=10 margin/(PM log P): [(1000, 100, 24.76), (1000000, 100, 29.01), (1000000, 200, 79.01)] | NEG A=1: -20.49 | NEG M=e^{P} size (P=200,M=1e200,A=100): -45.15 | original basis, A=200: -3921.48
+ [D] original basis, very small measure constant C=0.05, A=200: 79.42  (sign depends on C => constants must be compared)
+
+=== ITEM 3 [E] interpolation v(k/M)=0, v(1-k/M)=1, 0<=k<p0 : l1 norm of coefficients (exact, shown as float)
+  P=16 M=50: values exact True, l1=7724970.6 (Hermite 580865.0), l1 dist=7.14e+06, log(common denominator)/log M=10.7
+  P=16 M=500: values exact True, l1=738379.7 (Hermite 580865.0), l1 dist=1.58e+05, log(common denominator)/log M=12.0
+  P=16 M=5000: values exact True, l1=594879.0 (Hermite 580865.0), l1 dist=1.4e+04, log(common denominator)/log M=12.5
+  P=16 M=50000: values exact True, l1=582250.5 (Hermite 580865.0), l1 dist=1.39e+03, log(common denominator)/log M=12.9
+  NEG alternating 0/1 inside the cluster at 0 (no Hermite limit): l1 for M=50,500: ['1.06e+13', '2.9e+19']
+ [D] d^1 margin/(M log M), log M=1e4: [(30, 1, 381048), (100, 1, 49647896), (100, 10, 47307896)] | NEG gain O(1) per zero: -250000
+ [D] old requirement P>=delta*log(MP)? K=100, log M=1e4: False ; K=100, log M=1e6: False (fails for M large with K fixed, while the margin stays >0)
+     margin at log M=1e6: 49739078
+
+=== ITEM 5 [D] T=S,E=100,L1=c S^2,L0=8S/c,c=0.005, coefficients Z[i][theta], Delta=delta, one target with deg 0; margin/S^3
+  deg0: [(100, -0.752), (1000, 2.861), (10000, 2.906), (100000, 2.906)]
+  NEG cost d=delta (d^1, C=1): [(1000, '-1.71e+05'), (10000, '-5.11e+07')]
+  NEG E=2000 (growth): [(10000, -3.598), (100000, -3.597)]
+
+=== ITEM 6 [E] number of distinct exponents ip+jq vs min{(m1+1)(m2+1), m1|p|+m2 q+1}
+  violations of the bound: 0 ; cases strictly below it (so it is only an upper bound): 2409 ; NEG bound m1+m2+1 violated: 12583
+
+=== ITEM 7 / low-order W [D] x=log T-log(16K), P=ceil x, L0=L2=ceil(K log T), L1=floor(T/16); units T log T
+  logT=1e+03 K=100: eqs/N(int)=0.3178 vs 32/K=0.3200; gain=0.490 growth=0.125; margins: theta-coeffs d^1 -1.542; NEG int-coeffs d^1 -2.79e+05; int-coeffs, one value deg 0 -1.032
+  logT=1e+04 K=100: eqs/N(int)=0.3198 vs 32/K=0.3200; gain=0.496 growth=0.125; margins: theta-coeffs d^1 -1.547; NEG int-coeffs d^1 -2.82e+06; int-coeffs, one value deg 0 -1.039
+  logT=1e+05 K=100: eqs/N(int)=0.3200 vs 32/K=0.3200; gain=0.497 growth=0.125; margins: theta-coeffs d^1 -1.548; NEG int-coeffs d^1 -2.82e+07; int-coeffs, one value deg 0 -1.040
+  logT=1e+04 K=400: eqs/N(int)=0.0799 vs 32/K=0.0800; gain=0.496 growth=0.125; margins: theta-coeffs d^1 -0.108; NEG int-coeffs d^1 -2.09e+06; int-coeffs, one value deg 0 0.111
+
+=== ITEM 9 [D] Green-kernel sum and multi-round growth in the d^1 model (delta' log T * t_j <= eta * sum_k n_k g(j-k), own point log(x+2))
+  x=10: sum_{j!=0} logcoth(pi^2|j|/4x)/x = 0.6763
+  x=100: sum_{j!=0} logcoth(pi^2|j|/4x)/x = 0.9446
+  x=1000: sum_{j!=0} logcoth(pi^2|j|/4x)/x = 0.9922
+  logT=60 K=2: S/Z after rounds 1,2,12 = 3.86e-03,3.88e-03,3.88e-03;  S/(T/K) = 0.442
+  logT=60 K=10: S/Z after rounds 1,2,12 = 7.50e-04,7.51e-04,7.51e-04;  S/(T/K) = 0.413
+  NEG delta'=0.5 (no delta'->infinity): S/Z rounds 1,2,12 = 1.85e+00,5.29e+00,3.59e+03

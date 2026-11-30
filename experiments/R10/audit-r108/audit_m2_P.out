@@ -1,0 +1,32 @@
+[A] G0'=(1-2z)/(5+z-z^2) matches log series up to k=60: True
+[A] failures of D_k | 5^k lcm(1..k): []
+[A] NEG 5^(k-1) lcm(1..k), #failing k: 10
+[A] NEG 5^k only (no lcm), #failing k: 59
+[A] Taylor at 1 rational, symmetric G0(1+w)=G0(-w): True
+[A] radius (sqrt21-1)/2 = 1.79128784748 ; G0(0),G0(1) = 0 0.0
+[B] |G(1)-pi| = 0.0 ; NEG |16atan(1/5)-4atan(1/238)-pi| = 7.03e-5
+[B] max err of rational Taylor coeffs of G at 1, k=1..8: 7.17e-43
+[B] diag: max_j<=10 log D_60(G^j)/(k(log(j+1)+1)) = 4.605 (includes log(5*239)=7.086 per k)
+[C] dividing by (z-1)^s: degree L0=4s, log(height quotient/height dividend)/L0
+    s=10 L0=40  0.1534
+    s=40 L0=160  0.1683
+    s=80 L0=320  0.1708
+[C] contrast s=0 (no division): growth 0
+[E] one point: m=K log M, kappa set by L0=M/8
+   C=1 c1=1 M=1e30 balanced=True Z/N*delta*logM=0.07999 (Z+T)/N=4.19e-8
+   C=1 c1=1 M=1e100 balanced=True Z/N*delta*logM=0.08 (Z+T)/N=3.77e-9
+   C=1 c1=1 M=1e300 balanced=True Z/N*delta*logM=0.08 (Z+T)/N=4.19e-10
+   C=10 c1=3 M=1e30 balanced=True Z/N*delta*logM=0.002667 (Z+T)/N=4.66e-11
+   C=10 c1=3 M=1e100 balanced=True Z/N*delta*logM=0.002667 (Z+T)/N=4.19e-12
+   C=10 c1=3 M=1e300 balanced=True Z/N*delta*logM=0.002667 (Z+T)/N=4.66e-13
+[E] NEG m=3 fixed, L0=M/2: balanced = False (expected False)
+[F] P points, L0=M, m=K log M, P=floor((m+1)^2/2): claim 'balance forces Z/N << 1/(delta log M)'
+   C=1 c1=1 M=1e30 P/M=3.8e-22 balanced=True Z/N=0.5 Z/N*delta*logM=1.909e+6 T/M=19.99 T*delta*logM/M=7.632e+7 (Z+P*T)/N=10.5
+   C=1 c1=1 M=1e100 P/M=4.2e-91 balanced=True Z/N=0.5 Z/N*delta*logM=2.121e+7 T/M=20.89 T*delta*logM/M=8.859e+8 (Z+P*T)/N=10.94
+   C=1 c1=1 M=1e300 P/M=3.8e-290 balanced=True Z/N=0.5 Z/N*delta*logM=1.909e+8 T/M=21.17 T*delta*logM/M=8.08e+9 (Z+P*T)/N=11.08
+   C=1 c1=1 M=1e1000 P/M=4.2e-989 balanced=True Z/N=0.5 Z/N*delta*logM=2.121e+9 T/M=21.27 T*delta*logM/M=9.021e+10 (Z+P*T)/N=11.13
+   C=10 c1=3 M=1e30 P/M=3.4e-19 balanced=True Z/N=0.5 Z/N*delta*logM=5.726e+7 T/M=19.85 T*delta*logM/M=2.273e+9 (Z+P*T)/N=10.42
+   C=10 c1=3 M=1e100 P/M=3.8e-88 balanced=True Z/N=0.5 Z/N*delta*logM=6.362e+8 T/M=20.84 T*delta*logM/M=2.652e+10 (Z+P*T)/N=10.92
+   C=10 c1=3 M=1e300 P/M=3.4e-287 balanced=True Z/N=0.5 Z/N*delta*logM=5.726e+9 T/M=21.15 T*delta*logM/M=2.422e+11 (Z+P*T)/N=11.08
+   C=10 c1=3 M=1e1000 P/M=3.8e-986 balanced=True Z/N=0.5 Z/N*delta*logM=6.362e+10 T/M=21.26 T*delta*logM/M=2.706e+12 (Z+P*T)/N=11.13
+[F] NEG m=log(M)/4 (K too small), same P rule: balanced = False (expected False)

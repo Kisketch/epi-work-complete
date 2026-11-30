@@ -1,0 +1,19 @@
+4.1(ii): identity and integrality, 3000 random cases passed
+4.1(i): solution sets agree on 144 (B,C) in the box, mismatches: 0
+  negative control, wrong parametrisation (B/g,C/g) for B=4,C=6: False (expected False)
+4.2(ii) step 3 identity and bound, 2000 random (tau,eps) passed
+4.2(ii) chain, exact rational logs: cases 4000 violations 0; control with +eps' violates 2000/2000 (expected > 0)
+4.2(iii),(iv) exponent facts: 0<=(1-tau)/2 < 1/2 for 0<tau<=1: True
+Lemma D, 1500 rational alpha, violations: 0 ; control with 1/(T+2) fails for 25 of 25 alpha=1/(T+1) (expected > 0)
+Lemma N: H+H''=f, symmetry and integrality exact: True ; control (sum stopped at n-1) differs in 6 of 6 (expected 6)
+4.3(i)/(ii) instances (n,C,t,T,||tCe||,t*eta):
+   (1, 1, 1, 2, 0.28171817154095474, 0.14159265358979323)
+   (2, 1, 1, 2, 0.28171817154095474, 0.14159265358979323)
+   (7, 7, 1, 10, 0.02797279921331665, 0.008851424871447331)
+   (20, 7, 1, 10, 0.02797279921331665, 0.008851424871447331)
+   (106, 106, 7, 10, 0.03488328338843536, 0.06174896362658294)
+   (113, 113, 6, 182, 0.004920304767330426, 0.00018086612018432233)
+   (200, 113, 6, 182, 0.004920304767330426, 0.00018086612018432233)
+failed conditions: 0
+  negative control, strict bound 1/T < omega*eta in place of 1/(T+1) < omega*eta, fails in 7 of 7 instances (expected all)
+no limit statement is tested; these are finitely many instances only

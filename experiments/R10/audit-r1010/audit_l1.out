@@ -1,0 +1,4 @@
+rho=6/1 N=16: min over r grid of l1 bound = 9.0469e+18 at r=1.22;  <1: False
+rho=6/1 N=1: min over r grid of l1 bound = 615.789 at r=1.22;  <1: False
+rho=41/7 N=24: min over r grid of l1 bound = 5.71858e+30 at r=1.29;  <1: False
+evaluator control (z^40 with fake M=60, r=4.93): <1: True

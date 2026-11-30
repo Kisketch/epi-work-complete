@@ -1,0 +1,8 @@
+[A] (m,Delta) pairs m<=60: 1770 failures: 0
+[A] random rank tests (mod p): 21 failures: 0
+[A] NEG control Delta=1 (P1 false): pairs m=2..60 with D'<2m+1: 59 of 59 (expected 59)
+[B] images of v and 2v (dependent pair): (0, 0) (0, 0) -> both zero, so independence of the pair is needed
+[B] NEG/positive contrast, independent w: (3, 0) nonzero
+[C] X<=500 minimal points: 7, dependent adjacent pairs: 0
+[C] max L_i*X_{i+1}^2 = 0.7313 (expected <=1)
+[C] NEG control exponent 3: max L_i*X_{i+1}^3 = 145.5 (bound <=1 violated: True)

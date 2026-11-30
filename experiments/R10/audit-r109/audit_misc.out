@@ -1,0 +1,34 @@
+== 1 (exact) Machin points: w(x)=((5+ix)/(5-ix))^8 ((239+ix)/(239-ix))^-2 in {1,-1,i,-i} ==
+ exponents (8,2): {'1': ['0'], '-1': ['-1', '1'], 'i': [], '-i': []}
+ control, wrong exponents (8,1):  {'1': ['0'], '-1': [], 'i': [], '-i': []}  (xi=1 must disappear from '-1')
+
+== 2 (exact) number of distinct exponents ip+jq vs m1|p|+m2 q+1 (item 5) ==
+ m1=5 m2=5 xi=1/1: distinct=11  formula=11  (m1+1)(m2+1)=36
+ m1=5 m2=5 xi=1/2: distinct=16  formula=16  (m1+1)(m2+1)=36
+ m1=5 m2=5 xi=1/50: distinct=36  formula=256  (m1+1)(m2+1)=36
+ m1=5 m2=5 xi=51/50: distinct=36  formula=506  (m1+1)(m2+1)=36
+ m1=3 m2=7 xi=-2/101: distinct=32  formula=714  (m1+1)(m2+1)=32
+
+== 3 (exact) form norm vs product of remainders, n=4 (K=Q(i)) (item 3) ==
+ form norm (tau fixed): coeff of P-tau cross term = (16, 0), of X-tau = (-2, 0) (Gaussian (re,im))
+ product of remainders (tau->-tau): coeff of P-tau cross term = (0, 2), of X-tau = (0, 6) (Gaussian (re,im))
+
+== 4 (exact) T3 dimension count Delta(2m+3-Delta)/2 >= 2m+1 ==
+ violations 2<=Delta<=m<200: []  no-relation case: []  control Delta=1 violates: True
+
+== 5 (diagnostic) item 2 example: gamma, growth, heights in units T log T ==
+ K=100 logT=1e+03: gamma/x=0.4932 gain=0.4895 growth=0.1245 kappa*K^2*logT=15.888 delta'h=0.3178; integer-coeff version: eqs/N=0.3178 (<1), but delta'h=6.36e+04 (control: rejected)
+ K=100 logT=1e+04: gamma/x=0.4966 gain=0.4962 growth=0.1250 kappa*K^2*logT=15.989 delta'h=0.3198; integer-coeff version: eqs/N=0.3198 (<1), but delta'h=6.4e+05 (control: rejected)
+ K=1000 logT=1e+03: gamma/x=0.4931 gain=0.4884 growth=0.1244 kappa*K^2*logT=15.856 delta'h=0.0317; integer-coeff version: eqs/N=0.0317 (<1), but delta'h=6.34e+04 (control: rejected)
+ K=1000 logT=1e+04: gamma/x=0.4966 gain=0.4961 growth=0.1249 kappa*K^2*logT=15.986 delta'h=0.0320; integer-coeff version: eqs/N=0.0320 (<1), but delta'h=6.39e+05 (control: rejected)
+
+== 6 (diagnostic) item 6: iterate extrapolation to a fixed point, all rounds ==
+ K=200 logT=60: first round new/T=0.00009, all rounds=0.00009, rounds=3, K*new/T=0.017, total/N=5.78e-06, active points/x=0.39
+ K=1000 logT=60: first round new/T=0.00004, all rounds=0.00004, rounds=3, K*new/T=0.044, total/N=2.27e-07, active points/x=1.03
+ K=200 logT=100: first round new/T=0.00010, all rounds=0.00010, rounds=3, K*new/T=0.020, total/N=3.68e-06, active points/x=0.37
+ control (degree cost dropped): first=7.697, all rounds=29.669, active/x=9.71 (much larger => iteration can detect growth)
+
+== 7 (diagnostic) item 8.1 random search, log-parameters, constants=1; best min ratio ==
+ full cost, log N>=60:  best log-ratio, (logS,logT,logE,logkappa,logL0,logL1) = (-2.4094226664267167, (0.0, 43.89, 1.11, -46.99, 45.67, 45.2))
+ full cost, log N>=120: (-6.220620475299597, (0.0, 63.87, 2.07, -59.38, 62.2, 61.05))
+ control (degree cost dropped), log N>=60: (92.00268221723297, (98.7, 99.83, 2.17, -31.25, 232.67, 95.82))

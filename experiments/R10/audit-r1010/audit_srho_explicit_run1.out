@@ -1,0 +1,17 @@
+rho=6/1 N=16 K=30 T=150 q=1422  b*(sup upper bound)=0.004653  (b*tail=7.44e-57)  <1: True
+   monomials=710 deg_z=31 deg_x=30 deg_y=1 log10 H(F)=11
+   EXACT b*A_F(x,a/b-x) = {0: '1'}
+   EXACT ord_0 F >= 2N: True  Taylor(F)/z^{2N} agrees with g-series on 6 coeffs: True  g(0)= -3.0517578125e-05
+   time 2.2s
+--- negative controls ---
+NEG1 q=0 (then F(1)=1): bound<1? False 13.064008939608435
+NEG2 q->-q: bound<1? False 2.613e+01
+NEG3 one coefficient +1, ord_0>=2N? False
+NEG4 N=1 (psi^N does not kill rounding errors): bound = 0.2919352204984396  <1? True
+A_F on the WRONG line rho'=5 (must not be constant): #coeffs = 17
+--- second rho from the listed four ---
+rho=41/7 N=24 K=60 T=220 q=-147029  b*(sup upper bound)=0.007101  (b*tail=2.96e-80)  <1: True
+   monomials=1546 deg_z=47 deg_x=46 deg_y=1 log10 H(F)=19
+   EXACT b*A_F(x,a/b-x) = {0: '7'}
+   EXACT ord_0 F >= 2N: True  Taylor(F)/z^{2N} agrees with g-series on 6 coeffs: True  g(0)= -5.364418029785156e-07
+   time 12.7s

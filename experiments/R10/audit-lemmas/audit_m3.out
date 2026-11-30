@@ -1,0 +1,9 @@
+(1) minimality failures: 0 | NEG swapped multipliers: 3540 | identity failures: 0 | NEG AB+A'C: 7080
+(2) exponent failures: 0 | NEG (epsilon'=0) failures: 1600 of 1600
+(3) C, tau_eff, omega, T, t, g=gcd(tC,C), u|Le|, v|Lpi|, ||tC(e+pi)||
+    3157 0.599 11 11 5 3157 0.07866 0.04004 0.1187
+    103148 0.601 32 32 3 103148 0.002126 0.002903 0.0007769
+    10003923 0.344 16 16 10 10003923 0.04203 0.03878 0.08081
+    1000000017 0.278 18 17 3 1000000017 0.009509 0.009395 0.000114
+    inequalities hold: True | NEG bound 1/(20(T+1)) not attained in 4 of 4 cases
+    degenerate C=0: ||0*pi|| = 0.0

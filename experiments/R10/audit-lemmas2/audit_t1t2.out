@@ -1,0 +1,13 @@
+(2.1) b*Lambda = X+Y e, exact, random cases passed: 5000
+(-a,b,b) in ker phi: True
+rank phi = 2 (minor b^2 != 0), hence dim ker = 1: True
+independent pairs inside ker phi (height<=6): 0 of 702 kernel pairs (expected 0)
+  negative control, (-a,b,-b) in ker phi for all cases: False (expected False)
+step 5: exponent difference (-1-eps/2)-(-1-eps)=eps/2 checked for sample eps
+minimal points with max(|B|,|C|)<=160 (N, |Lambda|, v):
+   1 0.14013 (-6, 1, 1)
+   2 0.0014671 (-9, 1, 2)
+   19 4.8611e-5 (-76, 6, 19)
+   94 1.8467e-5 (279, 6, -94)
+largest N_{k+1}^2 * |Lambda_k| (Dirichlet bounds this by 1): 0.560502
+consecutive minimal points linearly independent: True

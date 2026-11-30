@@ -1,0 +1,19 @@
+PASS simple pole, r=1: steps 1-6, k<=160 (exact); pole=True, d=2, roots of Psi in range=[0], k0=1
+PASS simple pole, r=1: final bound with the computed C' (iv), gamma fitted on k<=160 only
+PASS r=0, root of Psi at 3: steps 1-6, k<=160 (exact); pole=False, d=1, roots of Psi in range=[3], k0=4
+PASS r=0, root of Psi at 3: final bound with the computed C' (iv), gamma fitted on k<=160 only
+PASS r=2, beta<0, no pole: steps 1-6, k<=160 (exact); pole=False, d=5, roots of Psi in range=[], k0=1
+PASS r=2, beta<0, no pole: final bound with the computed C' (iv), gamma fitted on k<=160 only
+PASS double pole, r=1: steps 1-6, k<=160 (exact); pole=True, d=2, roots of Psi in range=[0, 1], k0=2
+PASS double pole, r=1: final bound with the computed C' (iv), gamma fitted on k<=160 only
+PASS cancelling example F=e^z-z^5/120: steps 1-6, k<=160 (exact); pole=False, d=0, roots of Psi in range=[], k0=1
+PASS cancelling example F=e^z-z^5/120: final bound with the computed C' (iv), gamma fitted on k<=160 only
+run-1 examples where nu_k does not divide D_k(F): 0
+cancelling example at k=5: nu, D_5(F), Delta_5 = 120 24 120
+DETECTED negative control: step 6 without Delta_k: nu_k | D_k(F)
+DETECTED negative control: single-coefficient denominator of F instead of D_k for clearing VF
+DETECTED negative control: Psi(k)!=0 for every k>=1 (k0=1) in the r=0 example
+DETECTED negative control: U=0 (F=-log(1-z)): the bound k log k-2k fails at some k<=160
+DETECTED negative control: uncancelled pole (U=1/z, r=0) is seen as a nonzero polar part
+SUMMARY fails: []  missed controls: []
+timeout 290 python3 -B $s.py  0.23s user 0.01s system 94% cpu 0.251 total

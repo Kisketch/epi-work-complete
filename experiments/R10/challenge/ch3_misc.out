@@ -1,0 +1,28 @@
+(1) average over k of 2 log tan(theta_k/4), theta_k=2 pi k/n in (0,pi) (pure-log Pade rate per degree)
+  n=10 mean=-1.980320494
+  n=100 mean=-2.257707371
+  n=1000 mean=-2.320539164
+  n=10000 mean=-2.330834062
+  limit -8*Catalan/pi = -2.332487232
+  Schwarz-type average (1/(n-1)) sum_k log(1/|zeta^k-1|) = -log(n)/(n-1):
+   n=10 computed=-0.2558427881 predicted=-0.2558427881
+   n=1000 computed=-0.006914669949 predicted=-0.006914669949
+   n=10000 computed=-0.0009211261498 predicted=-0.0009211261498
+(2) identity holds for 2<=M<=14, 1<=r<=M/2: True
+(3) type-II Pade: deg Q,P1,P2<=2n, Q e^z-P1, Q G-P2 = O(z^{3n+1}); z=1
+  n= 1 nullity=1 log|q|=   28.383 log|q e-p|=   24.755 log|q pi-p'|=   24.638
+  n= 2 nullity=1 log|q|=   77.585 log|q e-p|=   67.195 log|q pi-p'|=   67.459
+  n= 3 nullity=1 log|q|=  166.204 log|q e-p|=  146.139 log|q pi-p'|=  149.461
+  n= 4 nullity=1 log|q|=  260.907 log|q e-p|=  236.925 log|q pi-p'|=  238.084
+  n= 5 nullity=1 log|q|=  396.793 log|q e-p|=  367.657 log|q pi-p'|=  368.698
+  n= 6 nullity=1 log|q|=  564.402 log|q e-p|=  525.006 log|q pi-p'|=  523.204
+  n= 7 nullity=1 log|q|=  766.347 log|q e-p|=  717.120 log|q pi-p'|=  721.768
+  n= 8 nullity=1 log|q|=  983.030 log|q e-p|=  926.026 log|q pi-p'|=  928.675
+  n= 9 nullity=1 log|q|= 1241.280 log|q e-p|= 1173.435 log|q pi-p'|= 1183.084
+  n=10 nullity=1 log|q|= 1512.677 log|q e-p|= 1437.454 log|q pi-p'|= 1446.249
+(4) e = [2;1,2,1,1,4,1,...]
+  n=31 a_{n+1}=22  a_{n+1}loglog q_n/log q_n=2.46737   log q_n/n=0.98267
+  n=301 a_{n+1}=202  a_{n+1}loglog q_n/log q_n=2.48987   log q_n/n=1.67770
+  n=3001 a_{n+1}=2002  a_{n+1}loglog q_n/log q_n=2.43895   log q_n/n=2.43325
+  n=30001 a_{n+1}=20002  a_{n+1}loglog q_n/log q_n=2.39079   log q_n/n=3.19912
+All of the above is category 4.

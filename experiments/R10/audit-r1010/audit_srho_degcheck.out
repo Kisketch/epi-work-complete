@@ -1,0 +1,18 @@
+rho 6 1 N 16 last nonzero k 14
+  k 11 a_k 6630.3653 b_k -2826.4184 -> 6630 -2826
+  k 12 a_k 864.62268 b_k -333.99082 -> 865 -334
+  k 13 a_k 79.694888 b_k -26.805912 -> 80 -27
+  k 14 a_k 4.0935777 b_k -1.0111548 -> 4 -1
+  k 15 a_k -0.026199863 b_k 0.034323652 -> 0 0
+  k 16 a_k -0.010917266 b_k 0.0016109587 -> 0 0
+  coeff of z^{2N}x^0y^0 in F: 0 ; contribution of p~-part: -1 (+1 from z^{2N})
+  max total degree in (z,x) : 32  all total degree-2N terms: {(31, 1, 0): 30, (30, 2, 0): -435}
+rho 41 7 N 24 last nonzero k 22
+  k 19 a_k 32269.628 b_k -11917.588 -> 32270 -11918
+  k 20 a_k 2618.7637 b_k -871.04005 -> 2619 -871
+  k 21 a_k 139.7674 b_k -39.23515 -> 140 -39
+  k 22 a_k 3.126858 b_k -0.5621016 -> 3 -1
+  k 23 a_k -0.0066454816 b_k -0.017528256 -> 0 0
+  k 24 a_k 0.020692523 b_k -0.0088281741 -> 0 0
+  coeff of z^{2N}x^0y^0 in F: 0 ; contribution of p~-part: -1 (+1 from z^{2N})
+  max total degree in (z,x) : 48  all total degree-2N terms: {(47, 1, 0): 46, (46, 2, 0): -1035}

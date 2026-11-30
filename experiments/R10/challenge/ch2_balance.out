@@ -1,0 +1,44 @@
+(b) gain per unit multiplicity in the half-plane, compared with 2c
+ c=  2.0 2c=   4.0  K=1:2.350  K=2:2.690  K=8:3.117  K=32:3.257  K=128:3.294
+ c=  5.0 2c=  10.0  K=1:4.712  K=5:7.560  K=20:8.815  K=80:9.181  K=320:9.275
+ c= 10.0 2c=  20.0  K=2:9.132  K=10:15.656  K=40:18.310  K=160:19.054  K=640:19.244
+ c= 20.0 2c=  40.0  K=5:19.877  K=20:31.843  K=80:37.301  K=320:38.801  K=1280:39.180
+ c= 40.0 2c=  80.0  K=10:39.485  K=40:64.213  K=160:75.283  K=640:78.295  K=2560:79.054
+
+(a) scheme W: best generous ratio over a grid (needs >1 along T->infinity)
+ T=10^6  : max ratio=  0.0004   ratio*sqrt(log T)=   0.002   at (K,L1,L3,cfrac,lambda)=(27, 259, 15, 1.0, 10)
+ T=10^12 : max ratio=  0.0013   ratio*sqrt(log T)=   0.007   at (K,L1,L3,cfrac,lambda)=(55, 115, 51, 1.0, 10)
+ T=10^25 : max ratio=  0.0014   ratio*sqrt(log T)=   0.011   at (K,L1,L3,cfrac,lambda)=(115, 115, 115, 1.0, 10)
+ T=10^50 : max ratio=  0.0012   ratio*sqrt(log T)=   0.013   at (K,L1,L3,cfrac,lambda)=(230, 172, 115, 1.0, 10)
+ T=10^100: max ratio=  0.0009   ratio*sqrt(log T)=   0.014   at (K,L1,L3,cfrac,lambda)=(345, 172, 172, 1.0, 10)
+ T=10^200: max ratio=  0.0007   ratio*sqrt(log T)=   0.015   at (K,L1,L3,cfrac,lambda)=(690, 259, 259, 1.0, 10)
+ T=10^400: max ratio=  0.0005   ratio*sqrt(log T)=   0.015   at (K,L1,L3,cfrac,lambda)=(1842, 389, 389, 1.0, 10)
+
+(c) scheme P: G=16atan(z/5)-4atan(z/239), z=1, radius 5; M=x*n, r=4.5
+    test: (M-n)log r - logH >  C*(2m)*(logH+log n+2m*log(2m)) for C=1 (size only; NON-VANISHING NOT INCLUDED)
+  n=10^5 m=   5: best size ratio=  -0.047 (x=2, logH/n=2.827)
+  n=10^5 m=  23: best size ratio=   0.152 (x=2, logH/n=0.186)
+  n=10^5 m=  92: best size ratio=   0.394 (x=3, logH/n=0.031)
+  n=10^5 m= 368: best size ratio=   0.115 (x=4, logH/n=0.004)
+  n=10^5 m=1473: best size ratio=   0.006 (x=4, logH/n=0.001)
+  n=10^5 m=5894: best size ratio=   0.000 (x=4, logH/n=0.000)
+  n=10^8 m=   9: best size ratio=   0.009 (x=2, logH/n=1.302)
+  n=10^8 m=  36: best size ratio=   0.193 (x=2, logH/n=0.101)
+  n=10^8 m= 147: best size ratio=   0.748 (x=2, logH/n=0.007)
+  n=10^8 m= 589: best size ratio=   2.351 (x=2, logH/n=0.000)
+  n=10^8 m=2357: best size ratio=   1.826 (x=4, logH/n=0.000)
+  n=10^8 m=9431: best size ratio=   0.128 (x=4, logH/n=0.000)
+  n=10^12 m=  13: best size ratio=   0.029 (x=2, logH/n=0.861)
+  n=10^12 m=  55: best size ratio=   0.232 (x=2, logH/n=0.057)
+  n=10^12 m= 221: best size ratio=   0.886 (x=2, logH/n=0.004)
+  n=10^12 m= 884: best size ratio=   3.332 (x=2, logH/n=0.000)
+  n=10^12 m=3536: best size ratio=  12.563 (x=2, logH/n=0.000)
+  n=10^12 m=14147: best size ratio=  37.979 (x=2, logH/n=0.000)
+  n=10^16 m=  18: best size ratio=   0.045 (x=2, logH/n=0.574)
+  n=10^16 m=  73: best size ratio=   0.253 (x=2, logH/n=0.040)
+  n=10^16 m= 294: best size ratio=   0.975 (x=2, logH/n=0.003)
+  n=10^16 m=1178: best size ratio=   3.712 (x=2, logH/n=0.000)
+  n=10^16 m=4715: best size ratio=  14.181 (x=2, logH/n=0.000)
+  n=10^16 m=18862: best size ratio=  54.301 (x=2, logH/n=0.000)
+sampled sup|G| on |z|=4.5: 23.480189  e^3.4 = 29.9641  (sampling only)
+Category 4: heuristic bookkeeping only; neither feasibility nor impossibility is proved.
