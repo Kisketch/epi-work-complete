@@ -60,3 +60,14 @@ jobs:
 
       - name: Run offline verify_refs unit tests (40 tests)
         run: python -m unittest discover -s .agents/skills/mathodology-evidence-search/scripts -v
+
+      # Vendored copy of Kisketch/open-math-research-skills at
+      # a677201baf48bf96c0d038250104c416b57cadd7. Fix it upstream first, then
+      # re-import the whole tree and update the tree hash below.
+      - name: Check that open-math-research-skills matches its pinned upstream tree
+        env:
+          UPSTREAM_TREE: 5f780b3bbbaf10819dd896abffd5ebb42af498a4
+        run: test "$(git rev-parse HEAD:open-math-research-skills)" = "$UPSTREAM_TREE"
+
+      - name: Run open-math-research-skills tests (44 tests)
+        run: python -I -m unittest discover -s open-math-research-skills/tests -v
