@@ -1,0 +1,22 @@
+[1] e-coefficient of x^k equals (-1)^k D_k, constant (-1)^(k+1) k!
+  exact k<=30: True | independent series enclosure overlaps: True
+  NEG control (D_k without sign) agrees for all k: False
+[2] division identity and int 4P/(1+x^2) = 4 int S + u pi + 2 v log2 (mp.quad is diagnostic only)
+  exact division and u=Re P(i), v=Im P(i): True | max quad difference: 7.35e-40
+[3] small degree: solutions of v=0, A=u
+  deg 0 count in box |c|<=3: 6 sample [(-3,), (-2,)]
+  deg 1 count in box |c|<=3: 0 sample []
+  deg 2 count in box |c|<=3: 0 sample []
+  deg 3 count in box |c|<=3: 42 sample [(-3, -3, -3, -3), (-3, -2, -2, -2)]
+[4] P>=0 on [0,1], deg 3..6, all solutions with |c3..c6|<=2 and least admissible c0
+  polynomials: 624 undecided tests skipped: 0 violations: 0 denominator failures: 0
+  min d_(n+1) Lambda >= 61.681506 [0, 1, 1, 1]
+  min n(n+1) d_(n-1) Lambda >= 123.36301 [0, 1, 1, 1]
+[5] NEG control: drop P>=0 and search for 0<d_(n+1)|Lambda|<3
+  P = [-42, -2, 135, -2, -1, 0, -1] v=0 and A=u: True | d_(n+1) Lambda in [0.93100449, 0.93100449] | nonneg: False | nonzero and |.|<3 (control fires): True
+[6] NEG control: P=x^2 has A,u,v = 1 (-1, 0) (rejected since A!=u)
+[7] weight bound e^x+4/(1+x^2)>=3 on [0,1] by interval subdivision; control weight w_c
+  certified lower bound: 4.65003 >=3: True
+  rho=4: rho>1+e: True ; w_c(1)=rho-1-e >0: True
+  rho=3: rho>1+e: False ; w_c(1)=rho-1-e >0: False
+  int w_c = rho-1-(e-1) = rho-e (exact)

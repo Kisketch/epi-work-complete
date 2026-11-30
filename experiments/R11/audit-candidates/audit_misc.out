@@ -1,0 +1,31 @@
+[I2] Siegel row heights; leading coefficients of the standard upper bound in units of n log n (no n!/j! scaling)
+  k=50: log(max raw row entry)/(k log k)=0.75908 ; with n!/j! scaling 0.56371
+  k=100: log(max raw row entry)/(k log k)=0.78985 ; with n!/j! scaling 0.58246
+  k=200: log(max raw row entry)/(k log k)=0.81463 ; with n!/j! scaling 0.60148
+  k=400: log(max raw row entry)/(k log k)=0.83473 ; with n!/j! scaling 0.62003
+  rho : candidate 1+kappa*rho | unscaled, row-weighted kappa*rho/2   (kappa=rho/(2-rho); tail gain needs rho>1)
+  11/10 : 211/90 | 121/180  (>1/2: True)
+  3/2 : 11/2 | 9/4  (>1/2: True)
+  19/10 : 371/10 | 361/20  (>1/2: True)
+[I4] exact: k^(2k+1)/gcd((k!)^2,k^(2k+1)); general lower bound 2k log k - 2k*sum_{p|k} log p/(p-1)
+  bound holds 3<=k<=400: True | prime k gives exactly k^(2k-1): True | min log(den)/(k log k) for 50<=k<=400: 1.26677 at k= 60
+  NEG control: 'cost is the full k^(2k+1)' true at k=210? False
+[I5] e sqrt(pi) - (2e E1 + A) = 0.0 | NEG (drop factor 2): 2.03
+[I6] F_r(z)=(r-e^z-G(z))/(1-z), G(z)=sum_k t_k z^k (radius 2, G(1)=pi): coefficients r - partial sums.
+  r=e+pi (the value making H hold): |a_n|^(1/n) at n=40,80,120: ['0.483951', '0.489882', '0.492426']
+  NEG control r=e+pi+1e-6: |a_n|^(1/n) at n=40,80,120: ['0.707946', '0.841395', '0.891251']
+  log(common denominator of first n coefficients)/n: [(40, '3.77329'), (80, '4.31435'), (120, '4.81113')] (grows: n! denominators; contrast radius gain -> log 2 = 0.69315 )
+[I10] exact c_n = e/pi * int P(x)e^{ix}(1+x^2)^(-n-1) (residue at i); every nonzero q*c_n in Z[i] has |.|>=1
+  P=[1] n=0: c=(1,0) q=1 ; truncated quad - c*pi/e = 0.000151
+  P=[1] n=1: c=(1,0) q=1 ; truncated quad - c*pi/e = 3.7e-8
+  P=[1, 0, 2] n=2: c=(9/8,0) q=8 ; truncated quad - c*pi/e = 7.41e-8
+  P=[0, 3, 0, 0, 1] n=3: c=(1/48,7/16) q=48 ; truncated quad - c*pi/e = 3.7e-8
+  |q c|>=1 in all tests: True | NEG control: q=1 already clears c for all tests? False
+[I11] t_k sum to pi: pi - partial(120) = 1.21e-37
+  polynomial R for rhs k+1 (deg<=12) exists: False | NEG control rhs -k (R=1, the summable term -k/(k+1)!): True
+[N1] lattice Z w1+Z i w1 (g2=4,g3=0): w1=2*int_1^oo dx/sqrt(4x^3-4x), eta1=(pi^2/(3 w1))E2(i)
+  w1 difference (quad vs Gamma): 1.4e-22 | g2 - 4 = -3.21e-40 | eta1*w1 - pi = -4.59e-41 | NEG (E2 replaced by 1): 0.1483
+[3.3] item 6: Q_0=Q_1=1; first j with Q_(j+1)=(4j+3)Q_j and first strict j
+  equality at j in [1] ; <= for 1<=j<59: True ; NEG control '<' for all j: False
+[3.3] item 8: |(1+-sqrt21)/2| = 1.79129 2.79129
+[B] Poisson test: sum_n 1/(1+4 pi^2 n^2) - (e+1)/(2(e-1)) = 2.3e-41 | function (1/2y)... strictly monotone in y, so equality at y=r-e is equivalent to y=pi (paper)

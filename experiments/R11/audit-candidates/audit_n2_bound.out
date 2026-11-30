@@ -1,0 +1,32 @@
+[1] Q_0=2x-1, Q_(k+1)=D^(2^k) Q_k(u): degree, a_(k+1)=3^(2^k)Q_k(-1/3), 2^k sign changes in (0,1)
+  k=0 deg=1 (True) lead ok=True sign changes=1 |a_k|^(1/2^k)=2.0
+  k=1 deg=2 (True) lead ok=True sign changes=2 |a_k|^(1/2^k)=2.2360679775
+  k=2 deg=4 (True) lead ok=True sign changes=4 |a_k|^(1/2^k)=2.32059578711
+  k=3 deg=8 (True) lead ok=True sign changes=8 |a_k|^(1/2^k)=2.35341600647
+  k=4 deg=16 (True) lead ok=True sign changes=16 |a_k|^(1/2^k)=2.36679970256
+  k=5 deg=32 (True) lead ok=True sign changes=32 |a_k|^(1/2^k)=2.37244487042
+  k=6 deg=64 (True) lead ok=True sign changes=None |a_k|^(1/2^k)=2.37488528717
+  k=7 deg=128 (True) lead ok=True sign changes=None |a_k|^(1/2^k)=2.375960098
+  orbit of 1/2 under u: [Fraction(1, 2), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)] => never returns to 1/2, so Q_j,Q_k (j!=k) share no root
+  pairwise gcd degrees mod 2^61-1 (k<=7), lead coeffs nonzero mod p: {0} True
+  NEG control: gcd(Q_3, Q_3*(x^2+1)) degree mod p = 8 (coprimality test detects a common factor)
+  NEG control: map x(1-x) (image [0,1/4]): deg 2 sign changes in (0,1): 0 | all roots in (0,1)? False
+[2] constants (outward rounded)
+  log s0 in [0.865772592245534, 0.865772592245534], s0 ~ 2.37684170626
+  Chebyshev A in [0.921292022934091, 0.921292022934091]; A-log s0 >= 0.055519431 ; A > log s0: True ; log 2 > log s0 (cheap bound d_n>=2^(n-1) enough?): False
+  required saving against d_(n-1)=e^((1+o(1))n) [uses PNT]: e^(theta n), theta=1-log s0 ~ 0.13422741
+  h(t) values over one period 0..29: [0, 1] | h(t+30)=h(t): True
+  NEG control without the /30 term: [-2, -1, 0, 1]
+[3] uniform bound for d_(n-1) Lambda(P), all n>=3
+  explicit psi lower bound holds for 30<=N<=4000: True
+  min over 3<=n<=4000 of max(3/(n(n+1)), 3 d_(n-1) s0^-n/(n+1)^2) >= 0.0034482759 at n=29
+  n>4000: log-bound f(4000) >= 173.85536, f' >= 0.054894524 >0 and increasing => stays above
+[4] spot checks of max|P|>=s0^-n and max P<=(n+1)^2 int P
+  tests 83 | sup violations 0 | L1 violations 0 | largest -log(max)/n = 0.84056699 (10, 4, 2) < log s0
+  NEG control (rational coefficients): monic shifted Chebyshev deg 10, max=2^-19 = 1.9073486328125e-06 < s0^-10 = 0.000173779 | leading coeff of T*_10 = 524288 =2^19: True
+  NEG control (constant 1 instead of (n+1)^2): P=x^4: max 1 <= int = 1/5 ? False
+[5] diagnostic only, no asymptotic claim; size of the true multiplier: 4 int P/(1+x^2)=m+u*pi with P=(x(1-x))^(4k) (pi-part only, no e-condition)
+  k=2 n=16 v=0: log(d_(n-1))/n=0.7997  log(q_int)/n=0.6011  log(q_int/gcd)/n=0.4278  vs log s0=0.8658
+  k=5 n=40 v=0: log(d_(n-1))/n=0.9054  log(q_int)/n=0.7785  log(q_int/gcd)/n=0.7438  vs log s0=0.8658
+  k=10 n=80 v=0: log(d_(n-1))/n=0.9933  log(q_int)/n=0.8444  log(q_int/gcd)/n=0.8184  vs log s0=0.8658
+  k=20 n=160 v=0: log(d_(n-1))/n=0.9796  log(q_int)/n=0.9424  log(q_int/gcd)/n=0.9251  vs log s0=0.8658
