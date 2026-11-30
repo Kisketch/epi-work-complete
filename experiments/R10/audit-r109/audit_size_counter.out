@@ -1,0 +1,69 @@
+== A0 (exact): Siegel system + delta extra equations forcing deg B<=0 ==
+N=36 M=12 M>L0:True delta=4: dim=20 >= N-M-delta=20:True all deg B<=0:True; basis vectors with B!=0: 20 (heights NOT controlled) | control without extra eqs: max deg B=4
+N=54 M=20 M>L0:True delta=4: dim=30 >= N-M-delta=30:True all deg B<=0:True; basis vectors with B!=0: 30 (heights NOT controlled) | control without extra eqs: max deg B=4
+N=60 M=20 M>L0:True delta=5: dim=35 >= N-M-delta=35:True all deg B<=0:True; basis vectors with B!=0: 35 (heights NOT controlled) | control without extra eqs: max deg B=5
+
+== A (diagnostic) 4.1: L0=M/2, m1=m2=m=ceil(K sqrt(log M)), r=2; value/log-scale divided by M ==
+columns: gain-growth-h (d=0, needs >0) ; control (same F, d=delta cost C d^2(h+d))
+C=1 logM=1e+04 m=2000 net/M=0.33658  control d=delta: -1.5984e+5
+C=1 logM=1e+06 m=20000 net/M=0.33657  control d=delta: -1.5998e+7
+C=1 logM=1e+08 m=200000 net/M=0.33657  control d=delta: -1.6e+9
+C=10 logM=1e+04 m=20000 net/M=0.34557  control d=delta: -1.5998e+7
+C=10 logM=1e+06 m=200000 net/M=0.34557  control d=delta: -1.6e+9
+C=10 logM=1e+08 m=2000000 net/M=0.34557  control d=delta: -1.6e+11
+C=100 logM=1e+04 m=200000 net/M=0.34647  control d=delta: -1.6e+9
+C=100 logM=1e+06 m=2000000 net/M=0.34647  control d=delta: -1.6e+11
+C=100 logM=1e+08 m=20000000 net/M=0.34647  control d=delta: -1.6e+13
+
+== B (diagnostic) 4.2: clustered points 1-k/Q, target 1, basis (Q(z-1))^a, d=delta=2 (m1=m2=1) ==
+W=P^(A+1), Q=2W, L0=floor(PM/2); gain-growth vs C*delta^2*(h+delta)
+C enters twice (measure and height), so A must be >> C^2. First run used only A=50C; those rows are kept as a control.
+  [A=50C^2]
+C=1 A=50 logM=1e+02 logP=26.24: (gain-growth)/cost = 12.25
+C=1 A=50 logM=1e+04 logP=35.46: (gain-growth)/cost = 12.25
+C=1 A=50 logM=1e+08 logP=53.88: (gain-growth)/cost = 12.25
+  [A=50C: too small for large C (control)]
+C=10 A=500 logM=1e+02 logP=30.85: (gain-growth)/cost = 1.2475
+C=10 A=500 logM=1e+04 logP=40.06: (gain-growth)/cost = 1.2475
+C=10 A=500 logM=1e+08 logP=58.48: (gain-growth)/cost = 1.2475
+  [A=50C: too small for large C (control)]
+C=100 A=5000 logM=1e+02 logP=35.46: (gain-growth)/cost = 0.12497
+C=100 A=5000 logM=1e+04 logP=44.67: (gain-growth)/cost = 0.12497
+C=100 A=5000 logM=1e+08 logP=63.09: (gain-growth)/cost = 0.12497
+  [A=50C^2]
+C=10 A=5000 logM=1e+02 logP=35.46: (gain-growth)/cost = 12.497
+C=10 A=5000 logM=1e+04 logP=44.67: (gain-growth)/cost = 12.497
+C=10 A=5000 logM=1e+08 logP=63.09: (gain-growth)/cost = 12.497
+  [A=50C^2]
+C=100 A=500000 logM=1e+02 logP=44.67: (gain-growth)/cost = 12.5
+C=100 A=500000 logM=1e+04 logP=53.88: (gain-growth)/cost = 12.5
+C=100 A=500000 logM=1e+08 logP=72.30: (gain-growth)/cost = 12.5
+exact-gain check: sum_k log(W/k) >= P log(W/P):
+  P=10: gain per zero=23.818  (grows like 10 log P; O(1) claim fails)
+  P=100: gain per zero=47.0195  (grows like 10 log P; O(1) claim fails)
+  P=1000: gain per zero=70.0732  (grows like 10 log P; O(1) claim fails)
+control, spread points (gain O(1) per zero, kappa>=1/(m1 m2), point height log P):
+  logP=10: best gain/cost <= C'/10 = 0.1000*C'  (rejected, as item 4.2 says)
+  logP=100: best gain/cost <= C'/100 = 0.0100*C'  (rejected, as item 4.2 says)
+  logP=1000: best gain/cost <= C'/1000 = 0.0010*C'  (rejected, as item 4.2 says)
+
+== C (diagnostic) item 5: two clusters A=k/H, B=1-k/H, v=0 on A, v=1 on B ==
+  n=2 per cluster, H=1e3,1e6,1e12,1e24: sampled sup_|z|=1.5 |v| = ['13.6359', '13.5001', '13.5', '13.5']
+  n=4 per cluster, H=1e3,1e6,1e12,1e24: sampled sup_|z|=1.5 |v| = ['2029.55', '1954.2', '1954.13', '1954.12']
+  n=6 per cluster, H=1e3,1e6,1e12,1e24: sampled sup_|z|=1.5 |v| = ['378139.0', '348052.0', '348023.0', '348023.0']
+control, spread alternating 0/1 nodes on [-1,1]: sup must grow
+  P=4: 10.3161
+  P=8: 2552.07
+  P=16: 2.31762e+8
+  P=32: 2.7354e+18
+balance, H=M, g~log M, V=1, m1=m2=K^2, P=K^4 (fixed!), half the points zeros, kappa=1/4
+C=1 K=100: gain/(C delta h)=937.5, T/M=312.5 (needs >=4) -> total zeros reach N:True; P fixed while delta*log(MP)->infinity
+C=10 K=1000: gain/(C delta h)=937.5, T/M=3125 (needs >=4) -> total zeros reach N:True; P fixed while delta*log(MP)->infinity
+C=100 K=10000: gain/(C delta h)=937.5, T/M=3.125e+04 (needs >=4) -> total zeros reach N:True; P fixed while delta*log(MP)->infinity
+NOT counted: arithmetic height/denominators of v_P and G_P (the material does not count them either).
+
+== D (diagnostic) 8.1 with the value at ONE target forced to degree 0 ==
+T=S, E=100, c=0.005, L1=c S^2, L0=8S/c, Z=S^3; units of S^3
+  logS=20: net/S^3=1.78759; control delta*h cost: -7.77106e+13
+  logS=50: net/S^3=1.78759; control delta*h cost: -2.07634e+27
+  logS=200: net/S^3=1.78759; control delta*h cost: -1.15758e+93

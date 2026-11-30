@@ -1,0 +1,11 @@
+enclosures of e, pi: width < 1e-100; iv outward conversion self-test OK
+S1 (1.1)-(1.4), determinant: exact for j<60 OK; NEG coefficient 4j+1 detected: True
+S1 lower bound: 49200 interval checks OK, (1.5)+steps 6-7: 910 OK; NEG constants detected: True True
+c_1 = 1/152
+T2/2.1 steps 2,3,5,6: kernel exact (10985 vectors), 21932 interval lower bounds; NEG kernel vectors violate bound: 28, perturbed kernel vectors detected: 5
+T2 step 5 / 2.1 step 7 threshold: 96 checks, sharp on both sides (below-threshold case is the NEG control)
+E-T1 step 2: n<=300 nonzero and <=1/(n+1) OK; NEG alpha=22/7 nonvanishing fails: True
+E-T2 steps 8-13: R<=400, records [1, 2, 19, 94, 199, 205, 271], ties/undecided comparisons 0; all OK
+   NEG bound/20 violated: True ; NEG dependent pi~=7/2-e gives lambda not certified >0: True
+E-T2 step 14 threshold: 6 checks; NEG eps=1 never satisfied (sample): True
+ALL OK
