@@ -1,0 +1,23 @@
+PASS (2.3) identity on 4000 random cases (exact, specialising e to a rational)
+PASS (2.1) identity on 4000 random cases (exact)
+PASS kernel of phi_0/phi is the stated line on samples (exact)
+PASS |Y| bounds in (2.2),(2.4) on samples (exact)
+DETECTED negative control: phi with sign error Y=b(B+C)
+PASS scaled e,pi are within 2 units of the enclosures
+PASS 0<lambda(R)<=(R+1)^-2 for R<=1200 (rigorous integers)
+PASS no undecidable comparison between distinct values
+records R_k: [1, 2, 19, 94, 199, 205, 271, 538]
+records v_k: [(-6, 1, 1), (-9, 1, 2), (-76, 6, 19), (-279, -6, 94), (-742, 199, 64), (-463, 205, -30), (-1376, 193, 271), (-1084, -223, 538)]
+PASS nu(v_k)=R_k
+PASS values strictly decrease
+PASS consecutive records are linearly independent (exact cross product)
+PASS both values <= R_(k+1)^-2 (rigorous)
+PASS heights <= kappa_0 R_(k+1) (rigorous)
+PASS step 14: the two forms of the inequality agree on all pairs, eps=1/10; holds at pairs [False, True, True, True, True, True, True]
+PASS step 14: the two forms of the inequality agree on all pairs, eps=1/4; holds at pairs [False, False, True, True, True, True, True]
+PASS step 14: the two forms of the inequality agree on all pairs, eps=1/2; holds at pairs [False, False, False, False, False, False, True]
+DETECTED negative control: dependent triple (pi:=1+e) gives lambda=0
+DETECTED negative control: bound (R+1)^-2 replaced by (R+1)^-2/20
+DETECTED negative control: linear independence test accepts v and 2v
+SUMMARY fails: []  missed controls: []
+timeout 280 python3 -B $s.py  0.75s user 0.00s system 98% cpu 0.771 total

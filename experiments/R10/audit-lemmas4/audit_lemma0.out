@@ -1,0 +1,28 @@
+PASS f''_(j+1)=f_(j-1)-(4j+2)f_j, 1<=j<=40 (exact)
+DETECTED negative control: 4j+2 replaced by 4j+1
+PASS f_(j+1), f'_(j+1) vanish at 0 and 1 for j>=1
+DETECTED negative control: f'_1 vanishes at 0 (j=0 boundary)
+PASS (1.2) Q_j e-P_j=(-1)^j J_j from independent moments, 0<=j<=40 (exact in Q+Qe)
+DETECTED negative control: (1.2) with recurrence 4j+1
+PASS W_1=2, W_(j+1)=-W_j for j<BIG
+PASS (1.3) and monotonicity
+PASS (1.4) Q_j J_(j-1)+Q_(j-1)J_j=2 exact in Q+Qe, j<=Jmax
+PASS J_j>0 and strictly decreasing for j<BIG (rigorous enclosure)
+PASS 2<e<3, J_0>1
+PASS j>=1 and Q_j<4|Y| on 20476 values of Y (up to about 10^138)
+PASS step 5: |L|>=1/(2Q_(j+1))
+PASS (1.5)
+smallest tested |X+Ye|*|Y| ~ 0.0071940583961807155 at Y with 139 digits
+PASS Lemma 0 bound, eps=1/100 (iv)
+PASS step 7 4j+3<=(15+4/eps)|Y|^eps, eps=1/100 (iv)
+PASS Lemma 0 bound, eps=1/10 (iv)
+PASS step 7 4j+3<=(15+4/eps)|Y|^eps, eps=1/10 (iv)
+PASS Lemma 0 bound, eps=1/1 (iv)
+PASS step 7 4j+3<=(15+4/eps)|Y|^eps, eps=1/1 (iv)
+PASS Lemma 0 bound, eps=10/1 (iv)
+PASS step 7 4j+3<=(15+4/eps)|Y|^eps, eps=10/1 (iv)
+DETECTED negative control: c_1 replaced by 1
+PASS c_1=1/152 (exact)
+PASS log2<1, log6>1 (iv)
+SUMMARY fails: []  missed controls: []
+timeout 280 python3 -B $s.py  2.97s user 0.02s system 99% cpu 2.998 total

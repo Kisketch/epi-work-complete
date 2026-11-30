@@ -1,0 +1,61 @@
+PASS z0=1/1 log (p,d,s)=(4,0,4): d=0 M=10 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=1/1 log (p,d,s)=(3,3,3): d=3 M=11 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=1/1 log (p,d,s)=(0,5,4): d=5 M=11 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=1/1 atan,binom (p,d,s)=(4,0,4): d=0 M=15 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=1/1 atan,binom (p,d,s)=(3,3,3): d=3 M=15 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=1/1 atan,binom (p,d,s)=(0,5,4): d=5 M=16 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=1/1 3 functions (p,d,s)=(4,0,4): d=0 M=20 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=1/1 3 functions (p,d,s)=(3,3,3): d=3 M=19 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=1/1 3 functions (p,d,s)=(0,5,4): d=5 M=21 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=-2/3 log (p,d,s)=(4,0,4): d=0 M=10 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=-2/3 log (p,d,s)=(3,3,3): d=3 M=11 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=-2/3 log (p,d,s)=(0,5,4): d=5 M=11 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=-2/3 atan,binom (p,d,s)=(4,0,4): d=0 M=15 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=-2/3 atan,binom (p,d,s)=(3,3,3): d=3 M=15 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=-2/3 atan,binom (p,d,s)=(0,5,4): d=5 M=16 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=-2/3 3 functions (p,d,s)=(4,0,4): d=0 M=20 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=-2/3 3 functions (p,d,s)=(3,3,3): d=3 M=19 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=-2/3 3 functions (p,d,s)=(0,5,4): d=5 M=21 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=5/2 log (p,d,s)=(4,0,4): d=0 M=10 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=5/2 log (p,d,s)=(3,3,3): d=3 M=11 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=5/2 log (p,d,s)=(0,5,4): d=5 M=11 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=5/2 atan,binom (p,d,s)=(4,0,4): d=0 M=15 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=5/2 atan,binom (p,d,s)=(3,3,3): d=3 M=15 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=5/2 atan,binom (p,d,s)=(0,5,4): d=5 M=16 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=5/2 3 functions (p,d,s)=(4,0,4): d=0 M=20 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=5/2 3 functions (p,d,s)=(3,3,3): d=3 M=19 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=5/2 3 functions (p,d,s)=(0,5,4): d=5 M=21 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=4/6 log (p,d,s)=(4,0,4): d=0 M=10 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=4/6 log (p,d,s)=(3,3,3): d=3 M=11 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=4/6 log (p,d,s)=(0,5,4): d=5 M=11 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=4/6 atan,binom (p,d,s)=(4,0,4): d=0 M=15 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=4/6 atan,binom (p,d,s)=(3,3,3): d=3 M=15 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=4/6 atan,binom (p,d,s)=(0,5,4): d=5 M=16 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=4/6 3 functions (p,d,s)=(4,0,4): d=0 M=20 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=4/6 3 functions (p,d,s)=(3,3,3): d=3 M=19 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=4/6 3 functions (p,d,s)=(0,5,4): d=5 M=21 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=3/101 log (p,d,s)=(4,0,4): d=0 M=10 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=3/101 log (p,d,s)=(3,3,3): d=3 M=11 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=3/101 log (p,d,s)=(0,5,4): d=5 M=11 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=3/101 atan,binom (p,d,s)=(4,0,4): d=0 M=15 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=3/101 atan,binom (p,d,s)=(3,3,3): d=3 M=15 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=3/101 atan,binom (p,d,s)=(0,5,4): d=5 M=16 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=3/101 3 functions (p,d,s)=(4,0,4): d=0 M=20 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=3/101 3 functions (p,d,s)=(3,3,3): d=3 M=19 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+PASS z0=3/101 3 functions (p,d,s)=(0,5,4): d=5 M=21 X!=0:True step1-4 (exact/rigorous), (R10.1) eps=1: True
+relations tested: 45
+DETECTED negative control: D_(M-1) replaced by 1
+DETECTED negative control: coefficient q_M cleared by D_(M-1) (one index too far)
+diagnosis, b in {2,3,6}, d>=1: cases 18 ; b^(d-1) nonintegral with D: 0 ; nonintegral without D: 1
+PASS 101 does not divide D_(M-1) in the b=101 relations
+MISSED negative control: X with b^(d-1), b=101, d>=1
+MISSED negative control: Y with b^(M-2), b=101
+PASS X=0 branch is attained: (z-1)e^z+G=0, z0=1, M=30
+PASS step 6 log m!>=cN/2 for c in {e,5,20} and the listed N (iv)
+DETECTED negative control: step 6 with c=1 (<e)
+PASS loglogN<=logN/e, logN<=N/e on listed N (iv; N=3 checked separately)
+PASS step 6: 1-1/e >= 1/2 (iv)
+PASS steps 7-8: worst-case log E<=A N and final strict inequality, 2000 random parameter sets (iv)
+DETECTED negative control: step 8 constant without 2+log152
+SUMMARY fails: []  missed controls: ['X with b^(d-1), b=101, d>=1', 'Y with b^(M-2), b=101']
+timeout 280 python3 -B audit_r10a.py  0.51s user 0.00s system 97% cpu 0.529 total

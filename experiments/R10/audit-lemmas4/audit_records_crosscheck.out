@@ -1,0 +1,9 @@
+evaluations 721200 expected 721200 PASS
+records R_k [1, 2, 19, 94, 199, 205, 271, 538]
+records (B,C) [(1, 1), (1, 2), (6, 19), (-6, 94), (199, 64), (-205, 30), (193, 271), (-223, 538)]
+(2.5) PASS
+(2.6) lambda(R_(k+1)-1)=lambda(R_k) PASS
+control (2.6) off by one lambda(R_(k+1))=lambda(R_k): DETECTED
+control count with C=0,B<=0 not removed: DETECTED
+elapsed 0.19 s
+timeout 280 python3 -B $s.py  0.21s user 0.00s system 94% cpu 0.223 total

@@ -1,0 +1,32 @@
+PASS e^-t sin t coefficients = s_k/k!, k<=120 (exact), s_0=0, s_1=1
+DETECTED negative control: (a) with Re instead of Im
+PASS F coefficients = 4 s_k/(k k!) (exact)
+PASS (5.1) on coefficients 0..K-5 (exact)
+DETECTED negative control: (5.1) with F' coefficient 2+z
+PASS (E2) with C=16, k<=120 (exact)
+DETECTED negative control: (E2) with d_k=k
+PASS Lemma P both bounds, n<=5000 (exact)
+DETECTED negative control: lcm(1..n)<=2^n
+PASS binom(2m+1,m)<=4^m and prod of primes in (m+1,2m+1] divides it, m<=300 (exact)
+DETECTED negative control: prime range started at m+1 inclusive
+PASS sqrt(n) log n<=n log 4, n<=5000 (iv), log2>=1/2>1/e
+PASS (d), 1<=N<=60 (rigorous iv)
+DETECTED negative control: (d) with constant 1
+PASS (e), 1<=N<=60 (rigorous iv)
+DETECTED negative control: (e) with 0.1/N
+extra: blind-derivation bound |r_N|<=1/N on 1<=N<=60: True
+PASS (c) consequence: pi-F(60) lies within 4e^-60/60 (rigorous iv)
+DETECTED negative control: (c) with pi/4 replaced by pi/3
+PASS (f) conclusion directly: for 3<=N<=59 one of pi-F(N), pi-F(N+1) is certified nonzero
+PASS (f) sin lower bound for neighbours, 1<=N<=5000 (iv)
+DETECTED negative control: (f) sin(1/2) replaced by sin(6/10)
+PASS (f) rational comparisons 1/2-1/48=23/48, 2*16^2<23^2 (exact)
+DETECTED negative control: (f) comparison at N=2 would be sqrt2/2<23/48
+PASS |e^x-1-x|<=x^2/2 e^|x| on grid (iv)
+DETECTED negative control: same without e^|x|
+PASS (5.3) at x=N,s=1: Im(e^((-1+i)N)/(1-i)) matches (sqrt2/2)e^-N sin(N+pi/4), N<=20 (iv overlap, width<1e-90)
+PASS F1 (partial sums + tail, m<=40), F2 (m<=300), F3 (grid), F4
+note: F1 at m=0 and F3 at u=e are equalities; they are checked on paper, not by strict interval comparison
+DETECTED negative control: F1 with 1/m! instead of e/m!
+SUMMARY fails: []  missed controls: []
+timeout 290 python3 -B $s.py  1.55s user 0.01s system 99% cpu 1.567 total

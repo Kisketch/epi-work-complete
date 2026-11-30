@@ -1,0 +1,6 @@
+(a) |det|=2 for j=1..40: True
+(b) identity j=1..20: True | NEG shift 4j+3 fails: True
+(c) bound verified for Y=1..20000 (nearest X): True | NEG bound 1/(2Y) violated by 10 values of Y
+(d) kernel == span(-a,b,b) on 78125 vectors: True | NEG span(a,b,b) mismatches: 40
+(d') identity failures: 0 | NEG with B+C failures: 3888
+(e) example of nonzero image with Y=0: (101, 0)

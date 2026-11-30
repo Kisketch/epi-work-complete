@@ -27,7 +27,7 @@
 | 编号 | 障碍 | 精确内容 | 被它挡住的路线 | 来源 |
 |---|---|---|---|---|
 | B13 | **$Q_j$ 尺度的 π 专属下界缺失**（修正 B8） | 由 THM-0003（K2），对任意 $z$：$z\notin\mathcal L\iff j\lVert Q_jz\rVert\not\to0\iff\limsup_j j\lVert Q_jz\rVert\ge1/4$；THM-0005 说明 1/4 尖锐可达。配合 prop:rational-span，P1 $\iff\forall B\ge1\ \exists c_B>0$：$\lVert BQ_j\pi\rVert\ge c_B/j$ 对无穷多 $j$ 成立。这是**等价改写（类别 3）**，不是降难度。要证它，必须提供一个关于 π 在稀疏尺度 $BQ_j$ 上的下界事实，而这类事实对 π 全部未知。**B8 的两处修正**：(a) 阶乘窗口 $\{n!\pi\}$ 只针对斜率 $-1$（即 $e+\pi\notin\mathbb Q$，Paper 1 thm:factorial-quantization 取 $k=1$），不针对整个 $\mathcal L$ 或 P1；(b) “与 $\{(3/2)^n\}$ 同难度”只是启发式类比（Paper 1 也只这样表述），**并无已证的难度等价**，不得当定理引用 | D7、D9；一切“先证 π 的稀疏下界”路线 | THM-0003/0005；Paper 1 §lean-escape、thm:factorial-quantization；strategist 复核 |
-| B14 | **测度信息的尺度错配**（修正 B9） | 任何形如 $\operatorname{irr}(\pi)\le\mu_0$ 的结论（Paper 1 引 ZZ2020 的 $\mu_0\approx7.1032$；即便是未核实的 $\mu_0=2$）只能给出 $\lVert q\pi\rVert\ge q^{1-\mu_0-\varepsilon}$（$q$ 充分大）。这是 $q$ 的**多项式**衰减；而 B13 要求在 $q=BQ_j$ 处有 $\gg1/j$。由递推 $Q_{j+1}<(4j+3)Q_j$ 且 $Q_j$ 至少指数增长（Paper 1 §lean-escape），$j$ 相对 $\log Q_j$ 只是次线性增长，所以无论 $\mu_0$ 取何值、有效与否，测度型下界都远小于所需量。**B9 的错误**：原文“非有效”被当成障碍的原因。已发表上界是否有效，本条**未核到**，而且与障碍无关；真正的原因是尺度与类型不对。另外，测度结论对 $r-e$ 同样成立（见 B16），本来就无法把 π 与 $\mathbb Q-e$ 分开。对 adaptive strip（Paper 1 thm:adaptive-strip）同理：它需要在指定尺度上有**收敛分数级**质量的 π 逼近，Padé 型 $q^{-\tau}$（$\tau<1$）不够（D16） | 测度路线；$\operatorname{irr}(\pi)$ 上界程序；用 Padé 逼近填 strip（D16） | Paper 1 §feasibility、§lean-escape “three-route survey”、thm:measure-reduction；strategist 推导 |
+| B14 | **测度信息的尺度错配**（修正 B9） |[见 R10.9 第 8 条更正] 任何形如 $\operatorname{irr}(\pi)\le\mu_0$ 的结论（Paper 1 引 ZZ2020 的 $\mu_0\approx7.1032$；即便是未核实的 $\mu_0=2$）只能给出 $\lVert q\pi\rVert\ge q^{1-\mu_0-\varepsilon}$（$q$ 充分大）。这是 $q$ 的**多项式**衰减；而 B13 要求在 $q=BQ_j$ 处有 $\gg1/j$。由递推 $Q_{j+1}<(4j+3)Q_j$ 且 $Q_j$ 至少指数增长（Paper 1 §lean-escape），$j$ 相对 $\log Q_j$ 只是次线性增长，所以无论 $\mu_0$ 取何值、有效与否，测度型下界都远小于所需量。**B9 的错误**：原文“非有效”被当成障碍的原因。已发表上界是否有效，本条**未核到**，而且与障碍无关；真正的原因是尺度与类型不对。另外，测度结论对 $r-e$ 同样成立（见 B16），本来就无法把 π 与 $\mathbb Q-e$ 分开。对 adaptive strip（Paper 1 thm:adaptive-strip）同理：它需要在指定尺度上有**收敛分数级**质量的 π 逼近，Padé 型 $q^{-\tau}$（$\tau<1$）不够（D16） | 测度路线；$\operatorname{irr}(\pi)$ 上界程序；用 Padé 逼近填 strip（D16） | Paper 1 §feasibility、§lean-escape “three-route survey”、thm:measure-reduction；strategist 推导 |
 | B15 | **逻辑方向：预期为真的必要条件驳不倒**（修正 B12） | B12 把 $\operatorname{irr}(\pi)>2$、Flint Hills 级数发散、$\pi\in S$ 称作“预期为假的**必要**条件”，这是**标签方向错误**。正确表述有两种，彼此等价：(i) 它们是方向 I 的**充分**条件，且预期为**假**，所以无法证明；(ii) 等价地，它们的否定（$\operatorname{irr}(\pi)=2$、级数收敛、$\pi\notin S$）是“$e+\pi\in\mathbb Q$”的**必要**条件，且预期为**真**，所以无法被驳倒、导不出矛盾。可用的必要条件必须在导出矛盾的方向上预期为假，例如“π 是 Hurwitz 数”“$\pi\in\mathbf E$”“$e\in\mathbf G$”，但它们都被 B4/B13/B16 挡住。另外，$\pi\in S$ 一支依赖未审预印本 Bertolin2026，属**类别 2** | D12 | Paper 1 §expected-false、§“Surviving targets”；strategist 复核 |
 | B16 | **可数集分离 / 迁移障碍** | 方向 I $\iff\pi\notin\mathbb Q-e$；P1 $\iff\pi\notin\mathbb Q+\mathbb Qe$。两者都是可数集。证明必须用到某个性质 $\mathsf P$，满足 $\mathsf P(\pi)$ 为真，且对**每个** $x=r-e$（或 $r+se$）$\mathsf P(x)$ 为假。**迁移检验**：把 π 的每个已证性质搬到 $r-e$ 上看——① $\operatorname{irr}(\pi)\le7.1032$ 对应 $\operatorname{irr}(r-e)=2$，已知为真，无用；② π 超越对应 $r-e$ 超越，已知为真，无用；③ Nesterenko（π、$e^\pi$、$\Gamma(1/4)$ 代数无关）对应“$e,e^e,\Gamma(1/4)$ 代数无关”（Paper 1 prop:nest-transfer），公开且**预期为真**，导不出矛盾；④ $\pi\in\mathbf G$（Paper 1 引 FR2014）对应 $e\in\mathbf G$，公开且**预期为假**（由 $\mathbf E\cap\mathbf G=\overline{\mathbb Q}$ 猜想推出）。④ 是一根“好杠杆”，但被 B4 的对偶挡住：没有任何已知技术能证明某个具体数 $\notin\mathbf G$。另有 EscapeBoundary.lean（Paper 1 自报，未复跑）：把 π 换成 $A/B-e$ 后，递推、取整等通用条件仍然成立，因而这类条件不能单独推出结论 | 一切只输入“通用性”或“测度型”信息的路线；D7、D9、D13 族 | Paper 1 lem:invariance、lem:mue、prop:nest-transfer、§expected-false、§lean-escape；strategist 推导 |
 | B17 | **校准障碍：稀疏 / CF 尺度事实只作为“输出”出现** | Toy T1（见 PLAN_GRAPH）：对 $x\in\{e^{\sqrt2},\cos1\}$，Lindemann–Weierstrass 给出 $1,e,x$ 线性无关，再经 THM-0003 推出 $\forall B:\limsup_j j\lVert BQ_jx\rVert\ge1/4$（R6-N2）。可见这类稀疏事实可以作为线性无关定理的**推论**得到。但在项目记录中，我们没有见到哪个非 Hurwitz 型经典常数，其 $Q_j$ 尺度或 CF 尺度事实是**直接**从它自身的解析定义证出来的（**文献负搜索未做**，检索范围仅限本仓库 Paper 1/2 与 logs/evidence）。推论：B8/B13 族路线要成功，就得成为稀疏事实的**新来源**；它们在信息上被 B1 型工具支配。B8 不是本质障碍，只是 B1 的症状 | D7、D9、cor:strip-escape 一族作为“主攻”的资格 | strategist 推导（Toy T1）；THM-0003；LW（经典，本条未核原文页码） |
@@ -80,6 +80,38 @@
   - 即使 R9-V1 通过审计，也只核对了 $\sqrt3$ 处的一种换算，**不能**据此清除 B23。
 - **与旧记录的不一致**：R7 第一轮报告（`research/r7_prior_work_20261129.md`，未改）漏掉了 AK 定理 4.1、推论 4.2，以及开放问题中的 $(3+\sqrt5)/2$。PLAN_GRAPH 中需要更正的旧说法见该文件 §R9.5。
 
+## R10 Step 1 strategist 追加（2026-11-29；主轨）
+
+以下两条都是 strategist 纸面推导，**未经 skeptic 复核**，没有使用代码验证，也没有新增书目。它们只说明所列构造的限制，不是一般性的不可能定理。B1–B27 均未改动。完整推导见 PLAN_GRAPH §R10。
+
+| 编号 | 障碍 | 精确内容 | 被它挡住的路线 | 来源 |
+|---|---|---|---|---|
+| B28 | **单点混合 E/G 形式的系数代价** |[见 R10.8 第 8 条更正] 取 $\beta z_0=1$，$P+Qe^{\beta z}+SG=O(z^M)$，$d=\deg Q<M$，$G$ 的公分母 $D_m$ 至多指数增长。引理 R10-A：若 $\lVert Q\rVert_\infty$ 也至多是指数级，$d,M=O(N)$，且 $M-d\ge cN/\log N$，则 $Q(z_0)=0$，取值后的形式不含 $e$。[见 R10.8 第 8 条更正]一般地，$Q(z_0)=0$ 或 $(M-d)!\ll_\varepsilon E^{2+\varepsilon}$（(R10.1)，$E$ 包含 $D_{M-1}$、$b^L$ 和 $\lVert Q\rVert_\infty$）。所以当 $M-d\asymp N$ 且 $e$ 的系数非零时，要付出阶乘级的系数代价；而 $G$ 的收敛半径有限，当 $M=O(N)$ 时，固定圆上的 Schwarz 估计只能得到 $e^{-O(N)}$ 的收益。后一句是对已知估计方法的分析，**不是**余项的下界定理。**没有覆盖** $M-d<cN/\log N$、$Q(z_0)$ 或余项的异常抵消、多点 Padé、type II 逼近和 $G$ 的延拓。本条是 B7 在这一族中的定量化，不替代 B7 | D22；R-H 中的 $k!$ 分母与有限半径错配与本条同源（D24） | strategist 推导（R10.1、R10.2、R10.4）；M1a、M1b；Paper 1 lem:mue |
+| B29 | **极限表示缺少增长点处的一致下界** |[见 R10.8 第 7 条更正] $F(z)=4\int_0^ze^{-t}\frac{\sin t}t\,dt$ 是 E-函数，且 $\lvert\pi-F(N)\rvert\le4e^{-N}/N$。因此，排除 $e+\pi=a/b$（$b\ge1$）等价于证明 $\lvert a-be-bF(N)\rvert>4be^{-N}/N$ 对无穷多个 $N$ 成立（类别 3）。对固定代数点成立的定性线性无关结论，不给出对增长点 $z=N$ 一致的下界。在 0 处的 Taylor/Padé 构造要付出 $k!$（$k\gg N$）的代价，按这种估计通常只得到 $e^{-cN\log N}$ 的下界，小于所需的 $e^{-N}$。它与 $\lVert e^N\rVert$ 的下界问题类似，但这只是**凭记忆、未核到**的类比，不是难度等价 | D23；把 π 写成 E-函数在无穷远处的极限，再使用固定点定理的路线 | strategist 推导（R10.3） |
+
+### R10 第 1 轮修订追加（2026-11-29 strategist；主轨）
+
+以下是 strategist 推导，**未经 skeptic 复核**。B28、B29 的原文保留，更正如下：
+- **B28**：$D_m$ 可取任意公分母；结论是**取值后 $e$ 的系数 $Q(z_0)$ 为零**，不是“不含 $e$”，也没有说明 $S(z_0)G(z_0)$ 与 $e$ 无关。(R10.1) 的前提是 $M>d$。它只处理给出的单点一次混合形式，不能直接套用于 P 或 type II；type II 须用相应的公分母，数域形式见 R10-A′。尾项相消、窗口和异常高形式仍未排除。
+- **B29**：所需的一致性只到无穷多次满足 (R10.2) 的强度，不是所有 $N$ 的一致线性形式下界。没有证明 $F(N)$ 是无理数，只是没有恢复整性的逼近。对固定分数 $a/b$ 证明只能排除该分数；对所有 $(a,b)$ 证明才与方向 I 等价（类别 3）。
+
+| 编号 | 障碍 | 精确内容 | 被它挡住的路线 | 来源 |
+|---|---|---|---|---|
+| B30 | **函数侧的迁移对照（常数未指定的论证）** |[见 R10.9 第 9 条更正] 对 P，$G_0=\log(1+z(1-z)/5)$ 满足：公分母至多指数增长，收敛半径大于 1，$G_0'\in\mathbb Q(z)$，在 1 处的各阶 Taylor 系数有理，且 $z,e^z,G_0$ 代数无关；同时 $G_0(1)=0$ 是真关系。对 W，以 $\exp(e^{2w}-1)$ 代替 $\exp(e^w)$，在 $w=i\pi k$ 处的各阶导数值都在 $\mathbb Q(i\pi)$ 中，所以值域的真实超越次数为 1。因此，若论证在**常数未指定**时对目标和对照**同样适用**，并据此推出相应关系不可能（P），或值域的超越次数至少为 2（W），就会在对照例中推出假结论。**范围**：它不排除依赖具体半径、分母常数、高、具体关系或其他专属性质的论证；W 中若使用 $e$ 的专属测度，不能直接迁移到 π。它也不说明一切耦合 Padé 路线不可能 | D25、D26 中的相应论证 | strategist 推导（R10-P、R10-W；PLAN_GRAPH §R10.8 第 2、3 条） |
+
+### R10 第 2 轮修订追加（2026-11-29 strategist；主轨）
+
+以下是 strategist 推导，**未经 skeptic 复核**；没有新增障碍，原文都保留。
+- **B14 说明**：[见 R10.10 第 4 条更正]普通的无理性指数仍无法区分 π 与 $r-e$。但在对数尺度上，若 $e$ 的相应下界最终核实，$\liminf q\lVert q\pi\rVert\log q/\log\log q=0$ 会推出 P1；这一条件预期为真，但没有关于 π 的证明。因此 B14 **不能单独排除**对数尺度的输入；目前的缺口是 π 的大部分商，归入 B13、B17。见 PLAN_GRAPH §R10.9 第 8 条。
+- **B30 范围**：单点 P 的对照没有变化。d² 测度的论证只有在对目标和对照同样适用时，才受它限制。多点情形中，$G_0$ 只提供 0、1 两个有相应性质的点，不能覆盖一般点列、随 $P$ 变化的函数族或测度。W 的对照只覆盖同时适用于两个系统、且推出“值域的超越次数至少为 2”的论证；使用 $e$ 专属测度的论证不在范围内。B30 不说明 P、W 或其他混合构造普遍不可能。
+
+### R10 第 3 轮修订追加（最后一轮；2026-11-29 strategist；主轨）
+
+以下是 strategist 推导，**未经 skeptic 复核**；没有新增障碍，原文保留。标 **[SK]** 的内容是 skeptic 推导，未经第二次审计。
+- **B14 说明的更正**：使用对数尺度条件推出 P1 时，须先用 π 的无理性排除 $\pi=r+se$ 中 $s=0$ 的情形；该定理的引用原文未核。条件本身仍没有关于 π 的证明，反向未定。
+- **B1、B10 与 $\mathsf S_\rho$ 的关系**：sup 读法下，“∀ρ $\mathsf S_\rho$”与方向 I 等价，归类别 3（反向为 [SK]，正向一般以 N–W 为条件；限定 $d=0$ 时两个方向都不用 N–W）。$\ell^1$ 读法的反向未定。两种读法都没有绕过 B1，也没有降低难度。
+- **B28、B30**：不能与“$d\asymp\delta$”等没有声明的前提合并，用来排除整个 P、W 或多点 P。次数压到 0 的做法几乎等于要求取值为零，$B\ne0$ 仍未证，不算进展。见 PLAN_GRAPH §R10.10。
+
 ## 变更记录
 - 2026-11-27：初版 B1–B12（R6 bootstrap，由总控从仓库记录整理；尚未经 strategist 复核）。
 - 2026-11-27（R6 Step 1 strategist）：复核 B1–B12。B8、B9、B12 标 `[SUPERSEDED]`，修正版为 B13（阶乘判据只针对斜率 −1；“同难度”降为启发式）、B14（“非有效”不是障碍原因，改为尺度与类型错配）、B15（必要/充分条件的标签方向更正，并标出 $\pi\in S$ 一支属类别 2）。新增 B16（可数集分离/迁移）、B17（校准，来自 Toy T1）、B18（CM 点）、B19（乘性分离）。B16–B19 中的推导均为纸面分析，待 skeptic 复核。
@@ -87,3 +119,7 @@
 - 2026-11-28（R7 Step 1 strategist）：新增 B23（Perron / 非齐次 Lagrange 型结构带来的新颖性障碍，书目未核到）与 B24（单指标论证天花板；有限搜索不能判定下确界）。两条都只针对旁支路线 D，与 ROOT 无关；B1–B22 未改动。
 - 2026-11-29 R8 Step 1 strategist：新增 B25（单指标论证的上限 1/3）、B26（有限词左边界不能迁移）、B27（有限计算、局部证书与临界点的限制）。三条都只针对旁支路线 E，与 ROOT 无关，待 skeptic 复核；B1–B24 未改动。
 - 2026-11-29 R9 Step 1 strategist：只为 B21、B23 追加说明（AK 推论 4.2 的 $\sqrt3$ 先例线索、Stewart 1981 仍是缺口、第二轮检索的范围），两条都**未清**。记录与旧文字的不一致：B23 把 Pinner 与 Paudel–Pinner 列为“未打开”，这一点已过时（两轮报告都有阅读记录）；R7 报告漏掉了推论 4.2。B1–B27 的原文都未改，没有新增 Bk。
+- 2026-11-29 R10 Step 1 strategist（主轨）：新增 B28（单点混合 E/G 形式的系数代价）、B29（极限表示缺少增长点处的一致下界），待 skeptic 复核；B1–B27 未改动。其他候选只与旧条目交叉引用，见 PLAN_GRAPH §R10。
+- 2026-11-29 R10 第 1 轮修订 strategist：为 B28、B29 加更正标注和说明，新增范围有限的 B30。原文未删改，全部推导待 skeptic 复核。路线判断改为 UNRESOLVED，见 PLAN_GRAPH §R10.8。
+- 2026-11-29 R10 第 2 轮修订 strategist：限定 B14、B30 的适用范围，没有新增 Bk；原文未删改，全部推导待 skeptic 复核。路线仍为 UNRESOLVED，见 PLAN_GRAPH §R10.9。
+- 2026-11-29 R10 第 3 轮修订（最后一轮）strategist：只更正 B14 的说明，以及 B1、B10、B28、B30 在 R10 中的引用范围；没有新增 Bk，原文未删改。路线仍为 UNRESOLVED，见 PLAN_GRAPH §R10.10。

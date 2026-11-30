@@ -1,0 +1,3 @@
+theta=0.735601; lower bound min_|z|=2 |phi| = 1.134808; winding=2; max step angle=9.15e-05; PASS=True
+control R=9 (encloses the next zeros near 2.09+-7.46i): winding=4; PASS=False (must be False)
+control R=1.2: lower bound=0.501031; PASS=False (must be False)

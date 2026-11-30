@@ -1,0 +1,14 @@
+forms: 625 (Q=0 skipped: 0 )
+X,Y integral: 625 | tail identity: 625 | |X|<=E and |Xe+Y|<=eE/(M-d)!: 625
+NEG D_{M-2} instead of D_{M-1} detected: 196 | NEG b^(L-1) (T only) detected: 0 (0 = control has no power here) | NEG b^(d-1) detected: 127 of 399 | NEG tail from k=M+1 detected: 625 | NEG bound E/(100(M-d+2)!) violated: 449
+step4 c=e: failures/grid = (0, 201)
+step4 c=5: failures/grid = (0, 201)
+step4 c=NEG 1/10: failures/grid = (201, 201)
+Pade boundary test (S=0, z0=1, Gamma=e, K=2): n, log||Q||, N, (M-d)logN/N, Q(1)!=0
+   5 10.32 11 1.3079 True
+   10 27.23 28 1.3091 True
+   20 67.99 68 1.3031 True
+   40 163.35 164 1.275 True
+   80 381.81 382 1.2607 True
+   160 874.18 875 1.2465 True
+   320 1969.82 1970 1.2361 True

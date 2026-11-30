@@ -1,0 +1,14 @@
+rigorous certificate: B = b, d=0, need  b * r^-M * sup_{|z|=r}|F| < 1 (r=101/100)
+rho=6/1: ok=True N=4 ord_0F=8 q=27 terms=3 bound<0.222754  diag b*F(1)=-0.0070719811
+   (A_j,B_j) = [(-118, -27), (-3, -3), (2, -1)]
+rho=5/1: ok=True N=4 ord_0F=8 q=-4 terms=3 bound<0.346894  diag b*F(1)=0.084465804
+   (A_j,B_j) = [(33, -6), (8, -4), (1, -1)]
+rho=41/7: ok=True N=8 ord_0F=16 q=-738 terms=7 bound<0.990360  diag b*F(1)=0.0010556266
+   (A_j,B_j) = [(25352, 3055), (2650, -834), (753, -541), (388, -222), (116, -57), (22, -10), (3, -1)]
+rho=88/15: ok=True N=16 ord_0F=32 q=1955 terms=15 bound<0.315644  diag b*F(1)=0.0011889493
+   (A_j,B_j) = [(-77190, -304032), (1227145, -2180548), (4945266, -5968973), (9231308, -8839530), (10394752, -8445458), (7997758, -5721827), (4514420, -2908476), (1951985, -1148480), (663541, -359561), (179709, -90060), (38854, -18007), (6630, -2826), (865, -334), (80, -27), (4, -1)]
+--- negative controls (must be rejected) ---
+perturb q by 200: bound=183.4719 rejected=True
+perturb q by -200: bound=183.0476 rejected=True
+perturb A_0 by 200: bound=34.1718 rejected=True
+control G0 (true relation, F(1)=1): min truncated-l1 bound over 20 random choices = 1.5771 (diagnostic, must be >=1 up to truncation)
